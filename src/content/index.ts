@@ -23,14 +23,19 @@ export let site = dictionaries[locale]!;
 export let page = "home";
 export let contentId = "";
 export let relativeRoot = "./";
-export function configurePage(language: string, kind: string, id = "") {
+export function configurePage(
+  language: string,
+  kind: string,
+  id = "",
+  root?: string,
+) {
   if (!dictionaries[language]) throw new Error(`Missing locale: ${language}`);
   const path = routePath(config, language, kind, id);
   locale = language;
   site = dictionaries[language]!;
   page = kind;
   contentId = id;
-  relativeRoot = rootPrefix(path);
+  relativeRoot = root ?? rootPrefix(path);
 }
 if (typeof document !== "undefined") {
   const data = document.documentElement.dataset;
@@ -38,6 +43,7 @@ if (typeof document !== "undefined") {
     document.documentElement.lang,
     data.page ?? "home",
     data.contentId ?? "",
+    data.root,
   );
 }
 export type { Collection } from "./types";

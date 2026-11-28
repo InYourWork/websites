@@ -32,6 +32,20 @@ try {
   }
   await symlink(resolve("node_modules"), join(fixture, "node_modules"), "dir");
   const config = await readJson("src/content/config.json");
+  const alternate = config.locales.find(
+    (entry) => entry.code !== config.defaultLocale,
+  );
+  if (alternate) {
+    config.defaultLocale = alternate.code;
+    await writeJson("src/content/config.json", config);
+    const result = spawnSync("pnpm", ["build"], {
+      cwd: fixture,
+      encoding: "utf8",
+    });
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+    const html = await readFile(join(fixture, "dist/index.html"), "utf8");
+    assert.ok(html.includes(`lang="${alternate.code}"`));
+  }
   const language = config.defaultLocale;
   config.locales = config.locales.filter((entry) => entry.code === language);
   await writeJson("src/content/config.json", config);
@@ -61,6 +75,11 @@ try {
     title: "story.title",
   });
   await writeJson("src/pages/registry.json", registry);
+  const manifest = await readJson("template.json");
+  manifest.pages = Object.fromEntries(
+    registry.map((entry) => [entry.id, `/${entry.path}`]),
+  );
+  await writeJson("template.json", manifest);
   await writeFile(
     join(fixture, "src/pages/AboutPage.tsx"),
     `import { site } from '../content';
@@ -102,7 +121,7 @@ export function AboutPage() { return <section><h1>{site.story.title}</h1><p>{sit
     ).includes("Added collection"),
   );
   console.log(
-    "PASS: single-language build, removed translation, configured email, reordered navigation, replaced brand, added collection and registered page.",
+    "PASS: changed default language, single-language build, removed translation, configured email, reordered navigation, replaced brand, added collection and registered page.",
   );
 } finally {
   await rm(fixture, { recursive: true, force: true });

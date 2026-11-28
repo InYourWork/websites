@@ -15,8 +15,8 @@ Read `README.md`, `DESIGN.md` and `template.json` before editing.
 - Use pnpm and keep its generated pnpm-lock.yaml. Never fabricate a lockfile.
   使用 pnpm，保留生成的 pnpm-lock.yaml，不手写 lockfile。
 
-- Store assets locally in public and record their sources. Do not require visitor authorization to load assets.
-  素材保存在 public 并记录来源，不使用需要访客授权才能加载的素材。
+- Store images locally in public and record their sources. Videos are optional public HTTPS links; do not download them into the template. Keep an image fallback when a video is missing or unavailable.
+  图片保存在 public 并记录来源；视频使用可选的公开 HTTPS 外链，不下载到模板中，未配置或不可用时保留图片。
 
 - Do not add credentials, .env files, invented client claims or simulated successful business operations.
   不添加凭据、.env、虚构客户信息或模拟成功的业务操作。

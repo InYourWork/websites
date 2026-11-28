@@ -1,17 +1,21 @@
 :root {
   color-scheme: light;
-  --color-ink: #30322d;
-  --color-muted: #77776c;
-  --color-accent: #957947;
-  --color-accent-hover: #765c30;
-  --color-line: #d7d3c8;
-  --color-surface: #f7f5ef;
-  --color-soft: #efede5;
-  --color-tint: #e7e3d8;
+  /* Black-and-white editorial palette with a rose-nude accent, echoing the reference lookbook.
+     黑白杂志审美，搭配玫瑰裸粉强调色，呼应参考 Lookbook 实测的标题色。 */
+  --color-ink: #1a1a1a;
+  --color-muted: #6f6a68;
+  --color-accent: #b58a8a;
+  --color-accent-hover: #977070;
+  --color-line: #e6e1dd;
+  --color-surface: #ffffff;
+  --color-soft: #f7f4f2;
+  --color-tint: #efeae6;
+  /* Soft rose-blush band used behind the look detail hero / Look 详情页首屏的浅玫瑰粉底 */
+  --color-blush: #f3e9e8;
   --font-sans: Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
   --font-serif: Georgia, "Times New Roman", "Songti SC", serif;
-  --width-page: 1360px;
-  --gutter: clamp(24px, 5vw, 80px);
+  --width-page: 1440px;
+  --gutter: clamp(24px, 5vw, 96px);
   --space-section: clamp(70px, 9vw, 140px);
   --radius: 2px;
 }

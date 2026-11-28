@@ -43,9 +43,20 @@ export function LanguageMenu() {
           <path d="M3 12h18" />
         </svg>
         {locales.find((item) => item.code === locale)?.label}
-        <span className="language-chevron" aria-hidden="true">
-          ⌄
-        </span>
+        <svg
+          className="language-chevron"
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6" />
+        </svg>
       </button>
       {open && (
         <ul

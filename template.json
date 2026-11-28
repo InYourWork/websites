@@ -1,40 +1,67 @@
 {
   "schemaVersion": 1,
-  "id": "brand",
+  "id": "dtc-beauty-lookbook",
   "category": "brand",
   "name": {
-    "en-US": "AUREL · Brand presentation",
-    "zh-CN": "AUREL · 品牌展示",
-    "ko-KR": "AUREL · 브랜드 소개"
+    "en-US": "LUMIÈRE · Beauty lookbook",
+    "zh-CN": "LUMIÈRE · 美妆妆容手册",
+    "ko-KR": "LUMIÈRE · 뷰티 룩북"
   },
   "description": {
-    "en-US": "An editorial lifestyle brand with collections, visual stories and a brand story.",
-    "zh-CN": "编辑式生活方式品牌展示，包含系列选集、内容详情与品牌故事。",
-    "ko-KR": "세심한 라이프스타일 브랜드 소개. 고요한 형태, 일상의 의식, 여유로운 시선을 만나보세요."
+    "en-US": "An editorial DTC beauty lookbook with signature looks, application steps and related products.",
+    "zh-CN": "编辑式美妆 DTC 妆容手册，包含标志性妆容、复刻步骤与关联产品。",
+    "ko-KR": "시그니처 룩, 재현 단계, 관련 제품을 담은 편집적인 DTC 뷰티 룩북."
   },
   "repository": "https://github.com/InYourWork/websites",
-  "branch": "templates/brand",
+  "branch": "templates/dtc-beauty-lookbook",
   "stack": "react-vite",
   "contentEntry": "src/content/locales/",
   "styleEntry": "src/styles/tokens.css",
   "outputDirectory": "dist",
   "features": [
     "responsive-navigation",
+    "announcement-bar",
+    "lookbook-grid",
     "collection-filter",
+    "look-detail",
+    "look-detail-hero",
+    "shop-plp",
+    "product-pdp",
+    "category-filter",
+    "add-to-bag-prototype",
+    "product-to-looks-relation",
+    "application-steps",
+    "related-products",
+    "social-grid",
+    "shoppable-social-lightbox",
+    "fan-faves-carousel",
+    "autoplay-video-carousel",
+    "layered-video-player",
+    "email-signup-prototype",
     "brand-story",
     "faq",
     "email-contact",
     "multilingual",
-    "collection-detail"
+    "shopping-bag-drawer",
+    "checkout-prototype",
+    "persistent-cart",
+    "custom-404-page",
+    "footer-navigation",
+    "per-page-seo-meta",
+    "optional-external-video"
   ],
   "requiredRuntimeCapabilities": [],
-  "designReference": "https://designmd.ai/chef/marblecrest",
+  "designReference": "https://kyliecosmetics.com/en-cn/pages/kylies-looks",
   "localeConfig": "src/content/config.json",
   "pages": {
     "home": "/",
-    "collection": "/collections/",
-    "content": "/collections/{id}/",
-    "story": "/story/"
+    "collections": "/collections/",
+    "shop": "/shop/",
+    "product": "/products/{id}/",
+    "collection": "/collections/{id}/",
+    "story": "/story/",
+    "checkout": "/checkout/",
+    "notfound": "/404/"
   },
   "rendering": "static-generation"
 }

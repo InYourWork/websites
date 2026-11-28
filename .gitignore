@@ -1,8 +1,7 @@
 node_modules/
 dist/
+.ssg/
 .env
 .env.*
 *.tsbuildinfo
 .DS_Store
-
-.ssg/

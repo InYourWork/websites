@@ -111,3 +111,18 @@ test("single language, collection additions and new pages derive from configurat
     "about/",
   );
 });
+
+test("template identity and advertised routes match the source project", async () => {
+  const manifest = JSON.parse(
+    await readFile(new URL("../template.json", import.meta.url), "utf8"),
+  );
+  const pkg = JSON.parse(
+    await readFile(new URL("../package.json", import.meta.url), "utf8"),
+  );
+  assert.equal(manifest.branch, `templates/${manifest.id}`);
+  assert.equal(pkg.name, `@website-template/${manifest.id}`);
+  assert.deepEqual(
+    manifest.pages,
+    Object.fromEntries(registry.map((entry) => [entry.id, `/${entry.path}`])),
+  );
+});

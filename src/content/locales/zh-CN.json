@@ -1,14 +1,230 @@
 {
   "brand": {
-    "name": "AUREL",
-    "english": "器物与日常",
-    "descriptor": "为慢一点的生活，留一些空间。",
-    "copyright": "AUREL · 品牌展示示例"
+    "name": "LUMIÈRE",
+    "english": "流动之美",
+    "descriptor": "值得复刻的妆容。",
+    "copyright": "LUMIÈRE · 品牌展示示例"
+  },
+  "announcement": "全场妆容，顺丰包邮",
+  "tryOn": {
+    "eyebrow": "妆容灵感",
+    "title": "发现你的下一款妆容。",
+    "description": "浏览精选妆容与上妆步骤，寻找喜欢的色彩和质感。",
+    "link": "探索妆容",
+    "image": "images/look-dewy.jpg",
+    "imageAlt": "展示柔和有色唇妆的模特"
+  },
+  "social": {
+    "eyebrow": "入手同款妆容",
+    "title": "来自社群的真实演绎。",
+    "handle": "@lumiere.beauty",
+    "shopLabel": "加入购物袋",
+    "closeLabel": "关闭",
+    "prevLabel": "上一个",
+    "nextLabel": "下一个",
+    "sourceLabel": "来源",
+    "items": [
+      {
+        "image": "images/look-soft-glam.jpg",
+        "alt": "模特呈现自然柔雾妆容与水光肌",
+        "size": "wide",
+        "caption": "柔和的由内而外光泽，我的日常首选。",
+        "source": "演示妆容",
+        "productIds": ["skin-tint", "eyeshadow-palette", "highlighter"],
+        "hotspots": [
+          {
+            "x": 48,
+            "y": 38,
+            "product": "eyeshadow-palette"
+          },
+          {
+            "x": 60,
+            "y": 52,
+            "product": "highlighter"
+          }
+        ]
+      },
+      {
+        "image": "images/look-sunset.jpg",
+        "alt": "模特呈现暖铜色眼影与光泽肌肤",
+        "size": "square",
+        "caption": "黄金时刻眼妆配玻璃唇，太爱了。",
+        "source": "演示妆容",
+        "productIds": ["eyeshadow-palette", "blush", "lip-gloss"],
+        "hotspots": [
+          {
+            "x": 50,
+            "y": 37,
+            "product": "eyeshadow-palette"
+          },
+          {
+            "x": 50,
+            "y": 63,
+            "product": "lip-gloss"
+          }
+        ]
+      },
+      {
+        "image": "images/look-red-lip.jpg",
+        "alt": "模特呈现经典正红唇与精致轮廓底妆",
+        "size": "tall",
+        "caption": "红唇从不出错，大胆又经典。",
+        "source": "演示妆容",
+        "productIds": ["lip-liner", "lip-gloss", "mascara"],
+        "hotspots": [
+          {
+            "x": 50,
+            "y": 62,
+            "product": "lip-gloss"
+          },
+          {
+            "x": 48,
+            "y": 38,
+            "product": "mascara"
+          }
+        ]
+      },
+      {
+        "image": "images/look-smoky.jpg",
+        "alt": "模特呈现深邃炭黑白眼妆与裸色唇",
+        "size": "square",
+        "caption": "夜晚外出的性感烟熏眼。",
+        "source": "演示妆容",
+        "productIds": ["eyeshadow-palette", "mascara", "lip-oil"],
+        "hotspots": [
+          {
+            "x": 48,
+            "y": 37,
+            "product": "eyeshadow-palette"
+          },
+          {
+            "x": 51,
+            "y": 63,
+            "product": "lip-oil"
+          }
+        ]
+      },
+      {
+        "image": "images/look-editorial.jpg",
+        "alt": "模特呈现高对比度杂志感宣言妆容",
+        "size": "square",
+        "caption": "秀场感线条，日常也能驾驭。",
+        "source": "演示妆容",
+        "productIds": ["highlighter", "mascara", "lip-liner"],
+        "hotspots": [
+          {
+            "x": 60,
+            "y": 50,
+            "product": "highlighter"
+          },
+          {
+            "x": 50,
+            "y": 62,
+            "product": "lip-liner"
+          }
+        ]
+      },
+      {
+        "image": "images/look-dewy.jpg",
+        "alt": "模特呈现水润伪素颜妆容与有色唇",
+        "size": "tall",
+        "caption": "清透水光肌，苹果肌扫上腮红。",
+        "source": "演示妆容",
+        "productIds": ["skin-tint", "blush", "lip-oil"],
+        "hotspots": [
+          {
+            "x": 58,
+            "y": 52,
+            "product": "blush"
+          },
+          {
+            "x": 50,
+            "y": 63,
+            "product": "lip-oil"
+          }
+        ]
+      }
+    ]
+  },
+  "fanFaves": {
+    "eyebrow": "人气妆容",
+    "title": "值得探索的精选妆容。",
+    "description": "精选演示妆容，提供搭配灵感。",
+    "shopLabel": "入手本妆",
+    "watchLabel": "观看妆容",
+    "playLabel": "播放",
+    "pauseLabel": "暂停",
+    "muteLabel": "开启声音",
+    "closeLabel": "关闭",
+    "prevLabel": "上一个",
+    "nextLabel": "下一个",
+    "sourceLabel": "来源",
+    "items": [
+      {
+        "image": "images/look-soft-glam.jpg",
+        "alt": "模特呈现自然柔雾妆容与水光肌",
+        "label": "柔雾日常",
+        "video": null,
+        "source": "",
+        "lookId": "soft-glam"
+      },
+      {
+        "image": "images/look-sunset.jpg",
+        "alt": "模特呈现暖铜色眼影与光泽肌肤",
+        "label": "落日妆",
+        "video": null,
+        "source": "",
+        "lookId": "sunset-glam"
+      },
+      {
+        "image": "images/look-red-lip.jpg",
+        "alt": "模特呈现经典正红唇与精致轮廓底妆",
+        "label": "红毯妆",
+        "video": null,
+        "source": "",
+        "lookId": "red-carpet"
+      },
+      {
+        "image": "images/look-smoky.jpg",
+        "alt": "模特呈现深邃炭黑白眼妆与裸色唇",
+        "label": "暗夜烟熏",
+        "video": null,
+        "source": "",
+        "lookId": "smoky-night"
+      },
+      {
+        "image": "images/look-dewy.jpg",
+        "alt": "模特呈现水润伪素颜妆容与有色唇",
+        "label": "水光裸感",
+        "video": null,
+        "source": "",
+        "lookId": "dewy-fresh"
+      },
+      {
+        "image": "images/look-editorial.jpg",
+        "alt": "模特呈现高对比度杂志感宣言妆容",
+        "label": "杂志大片",
+        "video": null,
+        "source": "",
+        "lookId": "editorial"
+      }
+    ]
+  },
+  "newsletter": {
+    "title": "第一时间获取新妆容。",
+    "description": "新妆容、新色号与上妆心得，直达你的邮箱。",
+    "placeholder": "邮箱地址",
+    "button": "订阅",
+    "note": "仅为原型演示 — 此表单不会发送或存储任何信息。"
   },
   "nav": [
     {
-      "label": "探索系列",
+      "label": "妆容手册",
       "href": "collections"
+    },
+    {
+      "label": "商店",
+      "href": "shop"
     },
     {
       "label": "品牌故事",
@@ -20,94 +236,291 @@
     }
   ],
   "hero": {
-    "eyebrow": "让生活，多一分从容",
-    "title": ["少一点，", "更有意义。"],
-    "description": "简洁的形态，安静的质感。让日常器物，成为认真生活的小小提醒。",
-    "primary": "探索作品系列",
-    "image": "images/still-life.jpg",
-    "imageAlt": "柔和光线下，白色陶器、干花与书本组成的静物",
-    "caption": "为真正重要的事物，留一点空间。",
-    "note": "日常，也是一门艺术"
+    "eyebrow": "妆容手册",
+    "title": ["每一种妆容，", "都是一套仪式。"],
+    "description": "精选标志性妆容合集，每一个都搭配可完整复刻的对应产品。",
+    "primary": "探索妆容",
+    "image": "images/hero.jpg",
+    "imageAlt": "特写杂志感模特肖像，呈现柔和光泽的妆容",
+    "caption": "复刻妆容，入手同款仪式。",
+    "note": "第一辑"
   },
   "manifesto": {
-    "eyebrow": "AUREL 的视角",
-    "title": "不必拥有更多，\n只需多一点意义。",
-    "description": "一只熟悉的杯子，一枝散步时拾来的花，午后的光掠过桌面。我们在意那些微小的事物，让一个空间慢慢有了自己的样子。"
+    "eyebrow": "LUMIÈRE 的视角",
+    "title": "不是更多彩妆，\n而是更有想法。",
+    "description": "利落的眉形、被点亮的高光、收束整个妆容的唇色。我们把每一个妆容设计成完整的仪式，再告诉你复刻它所需的一切。"
   },
   "collections": {
-    "eyebrow": "系列选集",
-    "title": "发现日常之美。",
-    "pageTitle": "探索系列",
-    "intro": "从形态、质感与日常仪式出发，探索三个视觉方向。以下为展示系列，使用已记录来源的摄影素材。",
-    "allLabel": "全部系列",
+    "eyebrow": "标志性妆容",
+    "title": "可日常的美妆研究。",
+    "pageTitle": "妆容手册",
+    "intro": "从妆效、色彩与情绪出发，探索六个视觉方向。以下为展示妆容，使用已记录来源的摄影素材，并搭配相关单品。",
+    "allLabel": "全部妆容",
     "items": [
       {
-        "id": "quiet-forms",
-        "name": "静物之形",
-        "category": "雕塑器物",
-        "summary": "柔和的轮廓，让空间呼吸。",
-        "image": "images/vessels.jpg",
-        "imageAlt": "一组具有雕塑感的白色陶器",
-        "detail": "圆润的肩线、收拢的开口、器物之间的留白。「静物之形」探索形态与空间的关系，为光线与思绪留下一处安静的角落。",
-        "highlights": [
-          "柔和而富有雕塑感的轮廓",
-          "克制的象牙白色调",
-          "光与影之间的层次"
-        ]
+        "id": "soft-glam",
+        "name": "柔雾日常",
+        "category": "日常",
+        "summary": "贴肤的柔雾底妆，由内而外的光感。",
+        "image": "images/look-soft-glam.jpg",
+        "imageAlt": "模特呈现自然柔雾妆容与水光肌",
+        "detail": "柔雾日常是品牌的日常标志：雾面贴肤的底妆、一抹暖调中性眼影，以及贴近肌肤的光泽。镜头前精致得体，日光下毫不费力。",
+        "highlights": ["贴肤雾面底妆", "暖调中性眼影", "由内而外的柔光"],
+        "steps": [
+          "用轻薄肤色乳均匀全脸，向外晕染。",
+          "将中性色眼影扫过眼窝并向眼褶晕开。",
+          "在颧骨高点轻点高光。",
+          "以裸色唇油收尾，滋润双唇。"
+        ],
+        "productIds": [
+          "skin-tint",
+          "eyeshadow-palette",
+          "highlighter",
+          "lip-oil"
+        ],
+        "shopLabel": "入手本妆"
       },
       {
-        "id": "daily-rituals",
-        "name": "日常仪式",
-        "category": "餐桌时光",
-        "summary": "为平常的一刻，多花一点心思。",
-        "image": "images/bowls.jpg",
-        "imageAlt": "浅色背景上摆放的四只白色陶碗",
-        "detail": "餐桌不仅是一块平面，也是一处停留、分享与重新开始的地方。「日常仪式」探索简单器物与生活片刻之间的关系。",
-        "highlights": [
-          "适合围坐与分享的组合",
-          "细微而自然的质感变化",
-          "安静、有序的节奏"
-        ]
+        "id": "sunset-glam",
+        "name": "落日妆",
+        "category": "晚宴",
+        "summary": "暖铜与金调，重现黄昏时分的红润。",
+        "image": "images/look-sunset.jpg",
+        "imageAlt": "模特呈现暖铜色眼影与光泽肌肤",
+        "detail": "落日妆把黄昏的光留在脸上：铜金渐变眼影、暖调腮红与裸色亮泽唇妆，为夜晚的灯光与烛光而生。",
+        "highlights": ["铜金渐变眼影", "暖调红润腮红", "裸色亮泽唇妆"],
+        "steps": [
+          "将铜色眼影按压上眼并向上晕染。",
+          "在眼皮中央叠加金色细闪。",
+          "用蜜桃色腮红扫出暖调气色。",
+          "勾勒并填满唇形，再叠透明唇釉。"
+        ],
+        "productIds": ["eyeshadow-palette", "blush", "lip-liner", "lip-gloss"],
+        "shopLabel": "入手本妆"
       },
       {
-        "id": "still-life",
-        "name": "生活静景",
-        "category": "生活空间",
-        "summary": "小小的构图，长久的感受。",
-        "image": "images/still-life.jpg",
-        "imageAlt": "带有干花枝条的陶瓶与叠放的书本",
-        "detail": "一只花器、几根枝条、一本翻开的书。「生活静景」关注熟悉的物件如何成为个人表达，随着季节和生活方式悄然变化。",
-        "highlights": [
-          "自然舒展的构图",
-          "层层相叠的中性质感",
-          "留给个人表达的空间"
-        ]
+        "id": "red-carpet",
+        "name": "红毯妆",
+        "category": "活动",
+        "summary": "利落雕塑底妆之上的一抹正红。",
+        "image": "images/look-red-lip.jpg",
+        "imageAlt": "模特呈现经典正红唇与精致轮廓底妆",
+        "detail": "永恒的红毯公式：无瑕雕塑底妆、克制的眼妆，以及作为唯一焦点的精准红唇。",
+        "highlights": ["无瑕雕塑底妆", "柔和的眼部轮廓", "高冲击力的精准红唇"],
+        "steps": [
+          "打造平滑均匀底妆并定妆 T 区。",
+          "以浓密睫毛膏勾勒睫毛线。",
+          "用唇线笔描出清晰唇形。",
+          "填满正红并轻抿，持色更久。"
+        ],
+        "productIds": ["skin-tint", "mascara", "lip-liner", "lip-gloss"],
+        "shopLabel": "入手本妆"
+      },
+      {
+        "id": "dewy-fresh",
+        "name": "水光裸感",
+        "category": "伪素颜",
+        "summary": "水润通透的淡颜，配一抹有色唇。",
+        "image": "images/look-dewy.jpg",
+        "imageAlt": "模特呈现水润伪素颜妆容与有色唇",
+        "detail": "水光裸感是「伪素颜」妆：水润的肌肤、梳理的眉形、一抹红晕，以及看似本色却更明亮的有色唇。",
+        "highlights": ["水润玻璃肌", "自然毛流眉", "柔和有色唇"],
+        "steps": [
+          "仅在需要的部位用轻薄肤色乳均匀。",
+          "向上梳理眉形，呈现自然毛流。",
+          "在颧骨高处点按膏状腮红。",
+          "把唇釉点涂在唇中并向外晕开。"
+        ],
+        "productIds": ["skin-tint", "blush", "lip-oil"],
+        "shopLabel": "入手本妆"
+      },
+      {
+        "id": "smoky-night",
+        "name": "暗夜烟熏",
+        "category": "晚宴",
+        "summary": "深邃晕染的炭黑白眼妆，配柔雾唇。",
+        "image": "images/look-smoky.jpg",
+        "imageAlt": "模特呈现深邃炭黑白眼妆与裸色唇",
+        "detail": "暗夜烟熏把戏剧感留给眼睛：晕染的炭黑渐变、贴根内眼线，以及安静的裸色唇，让眼神成为全部焦点。",
+        "highlights": ["晕染炭黑渐变", "贴根内眼线", "平衡的安静裸唇"],
+        "steps": [
+          "以哑光色铺满眼窝打底。",
+          "将炭黑晕入眼褶与眼尾。",
+          "贴近睫毛根部描线并刷睫毛膏。",
+          "以滋润裸色唇油保持唇部柔和。"
+        ],
+        "productIds": ["eyeshadow-palette", "mascara", "lip-oil"],
+        "shopLabel": "入手本妆"
+      },
+      {
+        "id": "editorial",
+        "name": "杂志大片",
+        "category": "秀场",
+        "summary": "高对比度的可上杂志宣言妆。",
+        "image": "images/look-editorial.jpg",
+        "imageAlt": "模特呈现高对比度杂志感宣言妆容",
+        "detail": "秀场宣言：利落的线条、雕塑般的光影与出人意料的妆效。杂志大片是品牌实验的所在，再把它凝练成你也能复刻的样子。",
+        "highlights": ["利落的雕塑线条", "高对比光影", "标志性的宣言妆效"],
+        "steps": [
+          "以修容与高光雕塑面部轮廓。",
+          "沿眼部画出利落的图形线条。",
+          "叠加睫毛膏营造浓密与翘度。",
+          "选定一个大胆焦点，其余保持精致。"
+        ],
+        "productIds": ["highlighter", "mascara", "lip-liner", "lip-gloss"],
+        "shopLabel": "入手本妆"
       }
     ]
   },
+  "products": [
+    {
+      "id": "skin-tint",
+      "name": "轻透肤色乳",
+      "category": "脸部",
+      "price": "¥180",
+      "shade": "6 个色号",
+      "image": "images/product-skin-tint.jpg",
+      "imageAlt": "中性背景上的轻透肤色乳瓶身",
+      "description": "轻薄可叠涂的润色粉底，柔焦瑕疵，打造第二层肌肤般光泽。",
+      "highlights": ["轻薄可叠涂遮瑕", "柔焦毛孔与细纹", "水润持妆 24 小时"],
+      "sizes": ["30 毫升", "50 毫升"],
+      "howToUse": "用指腹温热后，由面部中央向外按压上妆。",
+      "ingredients": "水、环五聚二糖硅氧烷、甘油、烟酰胺、透明质酸钠。"
+    },
+    {
+      "id": "eyeshadow-palette",
+      "name": "落日眼影盘",
+      "category": "眼部",
+      "price": "¥300",
+      "shade": "12 色",
+      "image": "images/product-palette.jpg",
+      "imageAlt": "十二色暖调中性眼影盘",
+      "description": "12 色暖调至中性，从哑光过渡到金属高光一应俱全。",
+      "highlights": [
+        "12 色可晕染暖调/中性色",
+        "哑光、缎光、金属质地混搭",
+        "附带化妆镜与双头刷"
+      ],
+      "sizes": ["12 × 1.5 克", "12 × 2 克"],
+      "howToUse": "先在眼窝晕染过渡色，再于眼皮铺深调、内眼角点亮。",
+      "ingredients": "滑石粉、云母、硬脂酸锌、聚二甲基硅氧烷、氧化铁。"
+    },
+    {
+      "id": "highlighter",
+      "name": "水光液体高光",
+      "category": "脸部",
+      "price": "¥210",
+      "shade": "香槟色",
+      "image": "images/product-highlighter.jpg",
+      "imageAlt": "带滴管的液体高光，呈现光泽妆效",
+      "description": "融入肌肤的液态高光，打造由内而外的光泽。",
+      "highlights": [
+        "水润无颗粒液态光泽",
+        "由浅到深可叠涂",
+        "粉底前后皆可无缝晕染"
+      ],
+      "sizes": ["15 毫升", "30 毫升"],
+      "howToUse": "点涂于颧骨，用指腹或海绵拍开，可单用或叠在粉底上。",
+      "ingredients": "水、异十二烷、甘油、云母、聚二甲基硅氧烷交联聚合物。"
+    },
+    {
+      "id": "blush",
+      "name": "柔焦膏状腮红",
+      "category": "脸部",
+      "price": "¥190",
+      "shade": "花瓣粉",
+      "image": "images/product-blush.jpg",
+      "imageAlt": "柔和花瓣粉的膏状腮红",
+      "description": "云朵般柔焦腮红，一刷晕出自然好气色。",
+      "highlights": ["轻透柔焦粉质", "可叠涂自然血色感", "柔焦妆效不结块"],
+      "sizes": ["6 克", "10 克"],
+      "howToUse": "扫于苹果肌并向太阳穴方向晕开。",
+      "ingredients": "滑石粉、云母、尼龙-12、硬脂酸锌、氧化铁。"
+    },
+    {
+      "id": "lip-oil",
+      "name": "丝绒唇油",
+      "category": "唇部",
+      "price": "¥170",
+      "shade": "裸色 01",
+      "image": "images/product-lip-oil.jpg",
+      "imageAlt": "磨砂管身的裸色滋润唇油",
+      "description": "丝绒唇釉般润唇，光泽显色又不黏腻。",
+      "highlights": ["柔润光泽显色", "滋养不黏腻配方", "可单涂或叠在口红上"],
+      "sizes": ["6 毫升", "9 毫升"],
+      "howToUse": "用刷头顺唇形滑涂于素唇，或叠涂在口红色上。",
+      "ingredients": "聚丁烯、氢化聚异丁烯、角鲨烷、维生素 E、荷荷巴油。"
+    },
+    {
+      "id": "lip-liner",
+      "name": "精准唇线笔",
+      "category": "唇部",
+      "price": "¥140",
+      "shade": "玫瑰木",
+      "image": "images/product-liner.jpg",
+      "imageAlt": "中性台面上的玫瑰木色唇线笔",
+      "description": "精准唇线笔，勾勒饱满，持久显色。",
+      "highlights": [
+        "柔滑 1.2 mm 旋转笔头",
+        "勾勒唇形防晕染",
+        "12 支裸色到深色百搭色调"
+      ],
+      "sizes": ["0.35 克", "0.6 克"],
+      "howToUse": "先勾勒唇形，再向中央填色，妆效更持久。",
+      "ingredients": "氢化椰子油、小烛树蜡、肉豆蔻酸异丙酯、氧化铁、生育酚。"
+    },
+    {
+      "id": "mascara",
+      "name": "浓密睫毛膏",
+      "category": "眼部",
+      "price": "¥160",
+      "shade": "黑色",
+      "image": "images/product-mascara.jpg",
+      "imageAlt": "带弧形刷头的浓密睫毛膏",
+      "description": "丰盈睫毛膏，根根分明卷翘，不结块。",
+      "highlights": ["即刻浓密", "卷翘分明不结块", "防晕染易卸除"],
+      "sizes": ["8 毫升", "12 毫升"],
+      "howToUse": "刷头从根部向尖端小幅抖动，可叠加第二层更浓郁。",
+      "ingredients": "水、蜂蜡、巴西棕榈蜡、阿拉伯胶、氧化铁。"
+    },
+    {
+      "id": "lip-gloss",
+      "name": "玻璃唇釉",
+      "category": "唇部",
+      "price": "¥150",
+      "shade": "透明",
+      "image": "images/product-gloss.jpg",
+      "imageAlt": "带绒毛刷头的高光泽透明唇釉",
+      "description": "高光泽玻璃唇蜜，柔润不黏腻。",
+      "highlights": ["镜面玻璃光泽", "柔润不黏腻", "全天舒适水润"],
+      "sizes": ["5 毫升", "8 毫升"],
+      "howToUse": "顺唇涂抹素唇，或叠在唇中央打造丰盈玻璃感。",
+      "ingredients": "聚异丁烯、角鲨烷、氢化聚异丁烯、维生素 E、云母。"
+    }
+  ],
   "story": {
     "eyebrow": "品牌故事",
-    "title": "换一个安静的视角。",
-    "description": "AUREL 是一个虚构的生活方式品牌，以一个简单的想法为起点：与我们相伴的物件，也能提醒我们慢下来。",
-    "image": "images/studio.jpg",
-    "imageAlt": "陶艺师在拉坯机上塑造陶器",
+    "title": "把美妆，设计成一种仪式。",
+    "description": "LUMIÈRE 是一个虚构的美妆品牌，源于一个简单的想法：一个好看的妆容不是某件单品，而是一套你可以反复复刻的完整仪式。",
+    "image": "images/story.jpg",
+    "imageAlt": "化妆师在后台为模特上妆",
     "link": "了解我们的故事",
     "paragraphs": [
-      "从留意开始。留意器物的曲线、表面的触感，以及它与房间相处的方式。我们在意的不是填满空间，而是让空间得以呼吸。",
-      "这个展示模板将品牌叙事与系列视觉研究结合。摄影作品属于已记录来源的创作者，并非 AUREL 的真实工坊记录或在售商品。"
+      "我们从妆容出发，再倒推出它真正需要的少数几件单品。每一支配方，都以它在真实肌肤、真实光线下的表现来挑选。",
+      "这个展示模板将编辑式品牌视觉与妆容手册结合。摄影作品属于已记录来源的创作者，并非 LUMIÈRE 的真实工坊记录或在售商品。"
     ],
     "values": [
       {
-        "title": "有意义的形态",
-        "description": "清晰的轮廓可以承载一个完整的想法。我们偏爱平衡、熟悉，也留有想象空间的形态。"
+        "title": "是妆容，不只是单品",
+        "description": "每个妆容都是一套完整、可复刻的仪式，附带复刻所需的步骤与搭配。"
       },
       {
-        "title": "感受材料",
-        "description": "质感与光线赋予物件性格，让一个表面值得被再次留意。"
+        "title": "为真实光线而调配",
+        "description": "我们挑选在镜头前动人、在日光下自然的妆效。"
       },
       {
-        "title": "为生活留白",
-        "description": "用心布置的空间不必完美，更重要的是容得下日常与个人的记忆。"
+        "title": "秀场感，也能日常",
+        "description": "我们在秀场大胆实验，再把它变成你日常也能复刻的妆容。"
       }
     ]
   },
@@ -115,11 +528,11 @@
     "title": "你可能想了解",
     "items": [
       {
-        "question": "可以购买这里展示的器物吗？",
-        "answer": "这是品牌展示模板，并非正在营业的商店。摄影作品用于表达视觉方向，实际品牌需另行配置商品供应与购买方式。"
+        "question": "可以购买这里展示的单品吗？",
+        "answer": "这是品牌展示模板，并非正在营业的商店。妆容与单品用于表达视觉方向，实际品牌需另行配置商品供应与购买方式。"
       },
       {
-        "question": "这些照片是 AUREL 工坊的实拍吗？",
+        "question": "这些照片是 LUMIÈRE 的广告实拍吗？",
         "answer": "不是。图片是来自 Unsplash 的授权参考摄影，创作者和原始链接均记录在素材清单中。"
       },
       {
@@ -131,7 +544,7 @@
   "contact": {
     "eyebrow": "从一次对话开始",
     "title": "有一些想法，想与我们分享？",
-    "description": "期待认真的对话，也期待新的可能。",
+    "description": "期待合作、媒体，以及新的可能。",
     "emailLabel": "发起咨询",
     "placeholder": "咨询入口待配置",
     "note": "品牌展示示例。摄影素材仅作视觉参考，本站不销售商品。"
@@ -139,22 +552,68 @@
   "ui": {
     "menu": "打开菜单",
     "closeMenu": "关闭菜单",
-    "viewCollection": "探索系列",
-    "collectionLabel": "视觉示例",
-    "highlights": "系列方向",
+    "viewCollection": "查看本妆容",
+    "collectionLabel": "本妆容",
+    "highlights": "妆容方向",
     "skip": "跳到主要内容",
     "backTop": "回到顶部",
     "navigation": "主要导航",
-    "categories": "系列分类",
+    "categories": "妆容分类",
     "language": "选择语言",
     "home": "首页",
-    "allCollections": "查看全部系列",
-    "backCollections": "全部系列",
-    "notFound": "未找到该系列",
-    "collectionIntro": "系列背后的想法"
+    "allCollections": "查看全部妆容",
+    "backCollections": "全部妆容",
+    "notFound": "未找到该妆容",
+    "collectionIntro": "妆容介绍",
+    "steps": "如何复刻",
+    "relatedProducts": "入手同款",
+    "shopNow": "立即购买",
+    "emailLabel": "邮箱地址",
+    "shop": "商店",
+    "shopTitle": "选购同款",
+    "shopIntro": "标志妆容背后的每一件单品，随心组合属于你的妆容。",
+    "allCategories": "全部",
+    "filtersLabel": "按分类筛选",
+    "productCount": "件商品",
+    "viewProduct": "查看商品",
+    "addToBag": "加入购物袋",
+    "bagAdded": "已加入演示购物袋",
+    "sizeLabel": "规格",
+    "categoryLabel": "分类",
+    "descriptionLabel": "关于这件单品",
+    "howToUseLabel": "使用方法",
+    "ingredientsLabel": "成分",
+    "usedInLooks": "在以下妆容中查看",
+    "backToShop": "返回商店",
+    "prototypeNote": "仅为演示购物袋，尚未接入支付、配送或订单服务。",
+    "selectSize": "选择规格",
+    "bag": "购物袋",
+    "cartTitle": "购物袋",
+    "cartEmpty": "购物袋还是空的。",
+    "cartEmptyCta": "选购单品",
+    "cartSubtotal": "小计",
+    "cartCheckout": "去结账",
+    "cartRemove": "移除",
+    "cartQtyIncrease": "增加数量",
+    "cartQtyDecrease": "减少数量",
+    "checkoutTitle": "结账",
+    "checkoutIntro": "请确认所选商品。本模板的下单为前端原型。",
+    "checkoutShipping": "配送",
+    "checkoutShippingFree": "未配置",
+    "checkoutTotal": "合计",
+    "checkoutPlaceOrder": "预览结算",
+    "checkoutEmpty": "购物袋是空的，先挑选一件单品再结账。",
+    "checkoutPlaced": "这是原型演示，并未真正下单。",
+    "notFoundTitle": "页面未找到",
+    "notFoundIntro": "我们找不到该页面，它可能已移动或链接已失效。",
+    "notFoundHome": "返回首页",
+    "notFoundShop": "逛逛商店",
+    "footerShop": "选购",
+    "footerDiscover": "发现",
+    "footerSupport": "支持"
   },
   "meta": {
-    "title": "AUREL — 器物与日常",
-    "description": "生活方式品牌展示。从安静的形态、日常的仪式，发现慢一点的生活。"
+    "title": "LUMIÈRE — 流动之美",
+    "description": "精选美妆妆容手册。探索标志性妆容、复刻步骤，以及每个仪式背后的单品。"
   }
 }

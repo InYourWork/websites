@@ -12,6 +12,21 @@
     "title": "collections.pageTitle"
   },
   {
+    "id": "shop",
+    "path": "shop/",
+    "component": "ShopPage",
+    "title": "ui.shopTitle",
+    "description": "ui.shopIntro"
+  },
+  {
+    "id": "product",
+    "path": "products/{id}/",
+    "component": "ProductPage",
+    "collection": "products",
+    "title": "name",
+    "description": "description"
+  },
+  {
     "id": "collection",
     "path": "collections/{id}/",
     "component": "CollectionPage",
@@ -25,5 +40,19 @@
     "component": "StoryPage",
     "title": "story.title",
     "description": "story.description"
+  },
+  {
+    "id": "checkout",
+    "path": "checkout/",
+    "component": "CheckoutPage",
+    "title": "ui.checkoutTitle",
+    "description": "ui.checkoutIntro"
+  },
+  {
+    "id": "notfound",
+    "path": "404/",
+    "component": "NotFoundPage",
+    "title": "ui.notFoundTitle",
+    "description": "ui.notFoundIntro"
   }
 ]

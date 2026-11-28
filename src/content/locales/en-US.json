@@ -1,113 +1,570 @@
 {
   "brand": {
-    "name": "AUREL",
-    "english": "OBJECTS & EVERYDAY RITUALS",
-    "descriptor": "Objects for a slower kind of living.",
-    "copyright": "AUREL · Demonstration brand"
+    "name": "LUMIÈRE",
+    "english": "BEAUTY IN MOTION",
+    "descriptor": "Looks worth recreating.",
+    "copyright": "LUMIÈRE · Demonstration brand"
+  },
+  "announcement": "Enjoy complimentary shipping on every look",
+  "tryOn": {
+    "eyebrow": "LOOK INSPIRATION",
+    "title": "Find your next look.",
+    "description": "Explore signature looks and their application steps to find colors and finishes you enjoy.",
+    "link": "Explore looks",
+    "image": "images/look-dewy.jpg",
+    "imageAlt": "Model wearing a soft tinted lip"
+  },
+  "social": {
+    "eyebrow": "SHOP THE LOOKBOOK",
+    "title": "As worn by our community.",
+    "handle": "@lumiere.beauty",
+    "shopLabel": "Add to bag",
+    "closeLabel": "Close",
+    "prevLabel": "Previous",
+    "nextLabel": "Next",
+    "sourceLabel": "Source",
+    "items": [
+      {
+        "image": "images/look-soft-glam.jpg",
+        "alt": "Model with a soft natural glam look and dewy skin",
+        "size": "wide",
+        "caption": "Soft, lit-from-within glow — my everyday go-to.",
+        "source": "Demonstration look",
+        "productIds": ["skin-tint", "eyeshadow-palette", "highlighter"],
+        "hotspots": [
+          {
+            "x": 48,
+            "y": 38,
+            "product": "eyeshadow-palette"
+          },
+          {
+            "x": 60,
+            "y": 52,
+            "product": "highlighter"
+          }
+        ]
+      },
+      {
+        "image": "images/look-sunset.jpg",
+        "alt": "Model with warm copper eyeshadow and glowing skin",
+        "size": "square",
+        "caption": "Golden-hour eyes and a glassy lip. Obsessed.",
+        "source": "Demonstration look",
+        "productIds": ["eyeshadow-palette", "blush", "lip-gloss"],
+        "hotspots": [
+          {
+            "x": 50,
+            "y": 37,
+            "product": "eyeshadow-palette"
+          },
+          {
+            "x": 50,
+            "y": 63,
+            "product": "lip-gloss"
+          }
+        ]
+      },
+      {
+        "image": "images/look-red-lip.jpg",
+        "alt": "Model with a bold classic red lip and sculpted complexion",
+        "size": "tall",
+        "caption": "That red lip never misses. Bold and timeless.",
+        "source": "Demonstration look",
+        "productIds": ["lip-liner", "lip-gloss", "mascara"],
+        "hotspots": [
+          {
+            "x": 50,
+            "y": 62,
+            "product": "lip-gloss"
+          },
+          {
+            "x": 48,
+            "y": 38,
+            "product": "mascara"
+          }
+        ]
+      },
+      {
+        "image": "images/look-smoky.jpg",
+        "alt": "Model with a deep smoky charcoal eye and neutral lip",
+        "size": "square",
+        "caption": "Sultry smoky eye for the night out.",
+        "source": "Demonstration look",
+        "productIds": ["eyeshadow-palette", "mascara", "lip-oil"],
+        "hotspots": [
+          {
+            "x": 48,
+            "y": 37,
+            "product": "eyeshadow-palette"
+          },
+          {
+            "x": 51,
+            "y": 63,
+            "product": "lip-oil"
+          }
+        ]
+      },
+      {
+        "image": "images/look-editorial.jpg",
+        "alt": "Model with a bold high-contrast editorial makeup look",
+        "size": "square",
+        "caption": "Runway edge, wearable finish.",
+        "source": "Demonstration look",
+        "productIds": ["highlighter", "mascara", "lip-liner"],
+        "hotspots": [
+          {
+            "x": 60,
+            "y": 50,
+            "product": "highlighter"
+          },
+          {
+            "x": 50,
+            "y": 62,
+            "product": "lip-liner"
+          }
+        ]
+      },
+      {
+        "image": "images/look-dewy.jpg",
+        "alt": "Model with a fresh dewy no-makeup look and tinted lips",
+        "size": "tall",
+        "caption": "Fresh dewy skin, blush on the apples.",
+        "source": "Demonstration look",
+        "productIds": ["skin-tint", "blush", "lip-oil"],
+        "hotspots": [
+          {
+            "x": 58,
+            "y": 52,
+            "product": "blush"
+          },
+          {
+            "x": 50,
+            "y": 63,
+            "product": "lip-oil"
+          }
+        ]
+      }
+    ]
+  },
+  "fanFaves": {
+    "eyebrow": "FAN-FAVE LOOKS",
+    "title": "Looks to explore.",
+    "description": "A curated selection of demonstration looks.",
+    "shopLabel": "Shop the look",
+    "watchLabel": "Watch the look",
+    "playLabel": "Play",
+    "pauseLabel": "Pause",
+    "muteLabel": "Unmute",
+    "closeLabel": "Close",
+    "prevLabel": "Previous",
+    "nextLabel": "Next",
+    "sourceLabel": "Source",
+    "items": [
+      {
+        "image": "images/look-soft-glam.jpg",
+        "alt": "Model with a soft natural glam look and dewy skin",
+        "label": "Soft Glam",
+        "video": null,
+        "source": "",
+        "lookId": "soft-glam"
+      },
+      {
+        "image": "images/look-sunset.jpg",
+        "alt": "Model with warm copper eyeshadow and glowing skin",
+        "label": "Sunset Glam",
+        "video": null,
+        "source": "",
+        "lookId": "sunset-glam"
+      },
+      {
+        "image": "images/look-red-lip.jpg",
+        "alt": "Model with a bold classic red lip and sculpted complexion",
+        "label": "Red Carpet",
+        "video": null,
+        "source": "",
+        "lookId": "red-carpet"
+      },
+      {
+        "image": "images/look-smoky.jpg",
+        "alt": "Model with a deep smoky charcoal eye and neutral lip",
+        "label": "Smoky Night",
+        "video": null,
+        "source": "",
+        "lookId": "smoky-night"
+      },
+      {
+        "image": "images/look-dewy.jpg",
+        "alt": "Model with a fresh dewy no-makeup look and tinted lips",
+        "label": "Dewy Fresh",
+        "video": null,
+        "source": "",
+        "lookId": "dewy-fresh"
+      },
+      {
+        "image": "images/look-editorial.jpg",
+        "alt": "Model with a bold high-contrast editorial makeup look",
+        "label": "Editorial",
+        "video": null,
+        "source": "",
+        "lookId": "editorial"
+      }
+    ]
+  },
+  "newsletter": {
+    "title": "Get the next look first.",
+    "description": "New looks, shade drops and styling notes, straight to your inbox.",
+    "placeholder": "Email address",
+    "button": "Sign up",
+    "note": "Prototype only — this form does not send or store any information."
   },
   "nav": [
     {
-      "label": "The collections",
+      "label": "Lookbook",
       "href": "collections"
+    },
+    {
+      "label": "Shop",
+      "href": "shop"
     },
     {
       "label": "Our story",
       "href": "story"
     },
     {
-      "label": "Our approach",
+      "label": "The house",
       "href": "#approach"
     }
   ],
   "hero": {
-    "eyebrow": "A CONSIDERED WAY OF LIVING",
-    "title": ["Less, but", "more meaningful."],
-    "description": "Simple forms. Quiet textures. Objects that bring a little more intention to the everyday.",
-    "primary": "Explore the collections",
-    "image": "images/still-life.jpg",
-    "imageAlt": "White ceramic vessel, dried flowers and books in a softly lit interior",
-    "caption": "A little room for the things that matter.",
-    "note": "THE ART OF EVERYDAY"
+    "eyebrow": "THE LOOKBOOK",
+    "title": ["Every look,", "one ritual."],
+    "description": "A curated collection of signature makeup looks, each paired with the exact products to recreate it.",
+    "primary": "Explore the looks",
+    "image": "images/hero.jpg",
+    "imageAlt": "Close-up editorial portrait of a model with soft glowing makeup",
+    "caption": "Wear the look. Shop the ritual.",
+    "note": "SEASON 01"
   },
   "manifesto": {
-    "eyebrow": "THE AUREL PERSPECTIVE",
-    "title": "Not more things.\nMore meaning.",
-    "description": "A familiar cup. A branch gathered on a walk. The afternoon light moving across a table. We are drawn to the small things that make a space feel like our own."
+    "eyebrow": "THE LUMIÈRE PERSPECTIVE",
+    "title": "Not more makeup.\nMore intention.",
+    "description": "A defined brow. A lit cheekbone. A lip that finishes the look. We design each look as a complete ritual, then show you everything it takes to wear it."
   },
   "collections": {
-    "eyebrow": "SELECTED COLLECTIONS",
-    "title": "A study in everyday beauty.",
-    "pageTitle": "The collections",
-    "intro": "Explore three visual directions in form, texture and ritual. These are demonstration collections, illustrated with credited photography.",
-    "allLabel": "All collections",
+    "eyebrow": "SIGNATURE LOOKS",
+    "title": "A study in wearable beauty.",
+    "pageTitle": "The Lookbook",
+    "intro": "Explore six visual directions across finish, colour and mood. Every look is a demonstration, illustrated with credited photography and paired with related products.",
+    "allLabel": "All looks",
     "items": [
       {
-        "id": "quiet-forms",
-        "name": "Quiet Forms",
-        "category": "Sculptural objects",
-        "summary": "Gentle silhouettes. Space to breathe.",
-        "image": "images/vessels.jpg",
-        "imageAlt": "A group of sculptural white ceramic vessels",
-        "detail": "An exploration of rounded shoulders, narrow openings and the spaces between objects. Quiet Forms is a visual direction for interiors that leave room for light and reflection.",
+        "id": "soft-glam",
+        "name": "Soft Glam",
+        "category": "Everyday",
+        "summary": "A polished, second-skin finish with a diffused glow.",
+        "image": "images/look-soft-glam.jpg",
+        "imageAlt": "Model with a soft natural glam look and dewy skin",
+        "detail": "Soft Glam is the everyday signature: a blurred base, a warm wash of neutral shadow and a skin-like glow. It reads polished on camera and effortless in daylight.",
         "highlights": [
-          "Soft, sculptural silhouettes",
-          "A restrained ivory palette",
-          "An interplay of light and shadow"
-        ]
+          "A second-skin, blurred base",
+          "Warm neutral shadow wash",
+          "A diffused lit-from-within glow"
+        ],
+        "steps": [
+          "Even the complexion with a light skin tint, blending outward.",
+          "Sweep a neutral shadow across the lid and softly into the crease.",
+          "Add a touch of highlighter to the high points of the cheekbone.",
+          "Finish the lip with a conditioning lip oil in a nude tone."
+        ],
+        "productIds": [
+          "skin-tint",
+          "eyeshadow-palette",
+          "highlighter",
+          "lip-oil"
+        ],
+        "shopLabel": "Shop this look"
       },
       {
-        "id": "daily-rituals",
-        "name": "Daily Rituals",
-        "category": "Table moments",
-        "summary": "The ordinary, given a little attention.",
-        "image": "images/bowls.jpg",
-        "imageAlt": "Four white ceramic bowls arranged on a pale surface",
-        "detail": "A table is more than a surface. It is a place to pause, share and begin again. Daily Rituals explores the relationship between simple vessels and the moments we make around them.",
+        "id": "sunset-glam",
+        "name": "Sunset Glam",
+        "category": "Evening",
+        "summary": "Warm copper and gold tones for a golden-hour flush.",
+        "image": "images/look-sunset.jpg",
+        "imageAlt": "Model with warm copper eyeshadow and glowing skin",
+        "detail": "Sunset Glam pulls the golden hour onto the face: copper and gold shadow, a flushed warm cheek and a glossy nude lip. Made for evening light and candlelit rooms.",
         "highlights": [
-          "Forms arranged for gathering",
-          "Subtle variations in texture",
-          "A quiet sense of rhythm"
-        ]
+          "Copper-to-gold shadow gradient",
+          "A flushed warm cheek",
+          "A glossy nude lip"
+        ],
+        "steps": [
+          "Press a copper shade across the lid and blend upward.",
+          "Layer a gold shimmer on the centre of the lid.",
+          "Warm the cheeks with a peach blush.",
+          "Line and fill the lips, then add a clear gloss."
+        ],
+        "productIds": ["eyeshadow-palette", "blush", "lip-liner", "lip-gloss"],
+        "shopLabel": "Shop this look"
       },
       {
-        "id": "still-life",
-        "name": "Still Life",
-        "category": "Living spaces",
-        "summary": "Small compositions. Lasting impressions.",
-        "image": "images/still-life.jpg",
-        "imageAlt": "A ceramic vase with dried stems beside stacked books",
-        "detail": "A vessel, a few stems, a book left open. Still Life looks at how familiar objects become personal compositions, changing with the seasons and the way we live.",
+        "id": "red-carpet",
+        "name": "Red Carpet",
+        "category": "Event",
+        "summary": "A bold red lip against a clean, sculpted base.",
+        "image": "images/look-red-lip.jpg",
+        "imageAlt": "Model with a bold classic red lip and sculpted complexion",
+        "detail": "The timeless red-carpet formula: a flawless sculpted base, a defined eye kept quiet, and a precise red lip as the single focal point.",
         "highlights": [
-          "Natural compositions",
-          "Layered, neutral textures",
-          "Space for personal expression"
-        ]
+          "A flawless sculpted base",
+          "A softly defined eye",
+          "A precise, high-impact red lip"
+        ],
+        "steps": [
+          "Build a smooth, even base and set the T-zone.",
+          "Define the lash line with a coat of volumising mascara.",
+          "Trace the lip with a liner for crisp edges.",
+          "Fill with a bold red and blot for a lasting finish."
+        ],
+        "productIds": ["skin-tint", "mascara", "lip-liner", "lip-gloss"],
+        "shopLabel": "Shop this look"
+      },
+      {
+        "id": "dewy-fresh",
+        "name": "Dewy Fresh",
+        "category": "No-makeup",
+        "summary": "A hydrated, barely-there glow with a tinted lip.",
+        "image": "images/look-dewy.jpg",
+        "imageAlt": "Model with a fresh dewy no-makeup look and tinted lips",
+        "detail": "Dewy Fresh is the no-makeup makeup look: hydrated skin, groomed brows, a hint of flush and a soft tinted lip that looks like your own, only brighter.",
+        "highlights": [
+          "Hydrated, glass-like skin",
+          "Groomed, feathered brows",
+          "A soft tinted lip"
+        ],
+        "steps": [
+          "Hydrate and even with a sheer skin tint only where needed.",
+          "Brush the brows upward for a groomed finish.",
+          "Dab a cream blush high on the cheek.",
+          "Press a lip tint onto the centre of the lips and blend."
+        ],
+        "productIds": ["skin-tint", "blush", "lip-oil"],
+        "shopLabel": "Shop this look"
+      },
+      {
+        "id": "smoky-night",
+        "name": "Smoky Night",
+        "category": "Evening",
+        "summary": "A deep, diffused charcoal eye with a soft lip.",
+        "image": "images/look-smoky.jpg",
+        "imageAlt": "Model with a deep smoky charcoal eye and neutral lip",
+        "detail": "Smoky Night keeps the drama on the eyes: a diffused charcoal gradient, tight-lined waterline and a quiet nude lip so the gaze does all the work.",
+        "highlights": [
+          "A diffused charcoal gradient",
+          "A tight-lined waterline",
+          "A quiet, balanced nude lip"
+        ],
+        "steps": [
+          "Sweep a matte shade across the lid as a base.",
+          "Smudge charcoal into the crease and outer corner.",
+          "Tight-line the upper lash line and add mascara.",
+          "Keep the lip soft with a conditioning nude oil."
+        ],
+        "productIds": ["eyeshadow-palette", "mascara", "lip-oil"],
+        "shopLabel": "Shop this look"
+      },
+      {
+        "id": "editorial",
+        "name": "Editorial",
+        "category": "Runway",
+        "summary": "A high-contrast, magazine-ready statement look.",
+        "image": "images/look-editorial.jpg",
+        "imageAlt": "Model with a bold high-contrast editorial makeup look",
+        "detail": "The runway statement: graphic lines, sculpted light and an unexpected finish. Editorial is where the house experiments, then distils it into something you can wear.",
+        "highlights": [
+          "Graphic, sculpted lines",
+          "High-contrast light and shadow",
+          "A signature statement finish"
+        ],
+        "steps": [
+          "Sculpt the face with a defined contour and bright highlight.",
+          "Draw a clean, graphic line along the eye.",
+          "Load the lashes for volume and lift.",
+          "Choose one bold focal point and keep the rest refined."
+        ],
+        "productIds": ["highlighter", "mascara", "lip-liner", "lip-gloss"],
+        "shopLabel": "Shop this look"
       }
     ]
   },
+  "products": [
+    {
+      "id": "skin-tint",
+      "name": "Weightless Skin Tint",
+      "category": "Face",
+      "price": "¥180",
+      "shade": "6 shades",
+      "image": "images/product-skin-tint.jpg",
+      "imageAlt": "Weightless skin tint bottle on a neutral background",
+      "description": "A sheer, buildable tint that blurs imperfections for a second-skin glow.",
+      "highlights": [
+        "Weightless, buildable coverage",
+        "Blurs pores and fine lines",
+        "Hydrating 24-hour wear"
+      ],
+      "sizes": ["30 ml", "50 ml"],
+      "howToUse": "Warm between the fingertips and press from the centre of the face outwards.",
+      "ingredients": "Water, cyclopentasiloxane, glycerin, niacinamide, sodium hyaluronate."
+    },
+    {
+      "id": "eyeshadow-palette",
+      "name": "Sunset Eyeshadow Palette",
+      "category": "Eyes",
+      "price": "¥300",
+      "shade": "12 tones",
+      "image": "images/product-palette.jpg",
+      "imageAlt": "Twelve-pan warm neutral eyeshadow palette",
+      "description": "Twelve warm-to-neutral shades, from matte transition to foiled toppers.",
+      "highlights": [
+        "12 blendable warm & neutral tones",
+        "Mix of matte, satin and metallic",
+        "Travel mirror and dual-ended brush"
+      ],
+      "sizes": ["12 × 1.5 g", "12 × 2 g"],
+      "howToUse": "Sweep transition shades in the crease, then pack deeper tones onto the lid and glow on the inner corner.",
+      "ingredients": "Talc, mica, zinc stearate, dimethicone, iron oxides."
+    },
+    {
+      "id": "highlighter",
+      "name": "Liquid Glow Highlighter",
+      "category": "Face",
+      "price": "¥210",
+      "shade": "Champagne",
+      "image": "images/product-highlighter.jpg",
+      "imageAlt": "Liquid highlighter dropper bottle with a luminous finish",
+      "description": "A liquid glow that melts into skin for a lit-from-within finish.",
+      "highlights": [
+        "Dewy, non-chunky liquid glow",
+        "Builds from sheer to intense",
+        "Blends seamlessly under or over foundation"
+      ],
+      "sizes": ["15 ml", "30 ml"],
+      "howToUse": "Dot onto cheekbones and blend with a fingertip or sponge, alone or over foundation.",
+      "ingredients": "Water, isododecane, glycerin, mica, dimethicone crosspolymer."
+    },
+    {
+      "id": "blush",
+      "name": "Cloud Blur Blush",
+      "category": "Face",
+      "price": "¥190",
+      "shade": "Petal",
+      "image": "images/product-blush.jpg",
+      "imageAlt": "Cream blush compact in a soft petal pink",
+      "description": "A cloud-soft blurred blush that melts for a natural flush.",
+      "highlights": [
+        "Weightless blur-soft powder",
+        "Buildable natural flush",
+        "Blurring finish that never looks patchy"
+      ],
+      "sizes": ["6 g", "10 g"],
+      "howToUse": "Sweep onto the apples of the cheeks and blend upward toward the temples.",
+      "ingredients": "Talc, mica, nylon-12, zinc stearate, iron oxides."
+    },
+    {
+      "id": "lip-oil",
+      "name": "Velvet Lip Oil",
+      "category": "Lips",
+      "price": "¥170",
+      "shade": "Nude 01",
+      "image": "images/product-lip-oil.jpg",
+      "imageAlt": "Nude conditioning lip oil in a frosted tube",
+      "description": "A velvet lip oil that conditions with a glossy, non-sticky tint.",
+      "highlights": [
+        "Cushiony glossy tint",
+        "Nourishing, never-sticky formula",
+        "Wearable solo or over lipstick"
+      ],
+      "sizes": ["6 ml", "9 ml"],
+      "howToUse": "Glide the doe-foot applicator over bare lips or layer over your favourite lip colour.",
+      "ingredients": "Polybutene, hydrogenated polyisobutene, squalane, vitamin E, jojoba oil."
+    },
+    {
+      "id": "lip-liner",
+      "name": "Precision Lip Liner",
+      "category": "Lips",
+      "price": "¥140",
+      "shade": "Rosewood",
+      "image": "images/product-liner.jpg",
+      "imageAlt": "Rosewood lip liner pencil on a neutral surface",
+      "description": "A precision lip liner that defines and fills for long-lasting colour.",
+      "highlights": [
+        "Creamy 1.2 mm twist tip",
+        "Defines and prevents feathering",
+        "Twelve wearable nude-to-deep tones"
+      ],
+      "sizes": ["0.35 g", "0.6 g"],
+      "howToUse": "Outline the lips, then fill towards the centre for long-lasting definition.",
+      "ingredients": "Hydrogenated coconut oil, candelilla wax, isopropyl myristate, iron oxides, tocopherol."
+    },
+    {
+      "id": "mascara",
+      "name": "Lash Volume Mascara",
+      "category": "Eyes",
+      "price": "¥160",
+      "shade": "Black",
+      "image": "images/product-mascara.jpg",
+      "imageAlt": "Volumising mascara tube with a curved wand",
+      "description": "A volumising mascara that lifts and separates without clumping.",
+      "highlights": [
+        "Instant lash volume",
+        "Lifts and separates, never clumpy",
+        "Smudge-proof, easy to remove"
+      ],
+      "sizes": ["8 ml", "12 ml"],
+      "howToUse": "Wiggle the brush from root to tip and add a second coat for drama.",
+      "ingredients": "Water, beeswax, carnauba wax, acacia senegal gum, iron oxides."
+    },
+    {
+      "id": "lip-gloss",
+      "name": "Glass Lip Gloss",
+      "category": "Lips",
+      "price": "¥150",
+      "shade": "Clear",
+      "image": "images/product-gloss.jpg",
+      "imageAlt": "High-shine clear lip gloss with a flocked applicator",
+      "description": "A high-shine glass gloss with a cushiony, non-sticky feel.",
+      "highlights": [
+        "Mirror-like glass shine",
+        "Cushiony, never-sticky wear",
+        "Comfortable hydration all day"
+      ],
+      "sizes": ["5 ml", "8 ml"],
+      "howToUse": "Sweep over bare lips or layer in the centre for a plumped, glass-like finish.",
+      "ingredients": "Polyisobutene, squalane, hydrogenated polyisobutene, vitamin E, mica."
+    }
+  ],
   "story": {
     "eyebrow": "OUR STORY",
-    "title": "A quieter point of view.",
-    "description": "AUREL is an imagined lifestyle brand built around one simple idea: the things we live with can invite us to slow down.",
-    "image": "images/studio.jpg",
-    "imageAlt": "A potter shaping a clay vessel on a wheel",
+    "title": "Beauty, designed as a ritual.",
+    "description": "LUMIÈRE is an imagined beauty house built around one idea: a great look is not a product, it is a complete ritual you can repeat.",
+    "image": "images/story.jpg",
+    "imageAlt": "Makeup artist working on a model backstage",
     "link": "Read our story",
     "paragraphs": [
-      "We begin with attention. To the curve of a vessel, the feel of a surface and the way an object sits in a room. Our point of view is less about filling a space and more about allowing it to breathe.",
-      "This demonstration brings together an editorial brand identity and a collection of visual studies. The photographs belong to their credited creators; they do not document an AUREL workshop or products for sale."
+      "We start with the look, then work backwards to the few products it truly needs. Every formula is chosen for how it behaves on real skin, in real light.",
+      "This demonstration pairs an editorial identity with a lookbook of visual directions. The photographs belong to their credited creators; they do not document a LUMIÈRE studio or products for sale."
     ],
     "values": [
       {
-        "title": "Form with purpose",
-        "description": "A clear silhouette can carry an entire idea. We favor forms that feel balanced, familiar and open to interpretation."
+        "title": "Looks, not just products",
+        "description": "Each look is a complete, repeatable ritual with the exact steps and pairings to wear it."
       },
       {
-        "title": "Material presence",
-        "description": "Texture and light give objects their character. We look for surfaces that invite a second glance."
+        "title": "Formulated for real light",
+        "description": "We choose finishes that read beautifully on camera and feel natural in daylight."
       },
       {
-        "title": "Room for living",
-        "description": "A considered space does not need to be perfect. It should leave room for daily life and personal meaning."
+        "title": "Editorial, but wearable",
+        "description": "We experiment on the runway, then distil it into something you can actually wear."
       }
     ]
   },
@@ -115,11 +572,11 @@
     "title": "A few things to know",
     "items": [
       {
-        "question": "Can I purchase the pieces shown here?",
-        "answer": "This is a brand presentation template, not an active shop. The photographs illustrate a creative direction. Availability and purchasing need to be configured by the actual brand."
+        "question": "Can I purchase the products shown here?",
+        "answer": "This is a brand presentation template, not an active shop. The looks and products illustrate a creative direction. Availability and checkout need to be configured by the actual brand."
       },
       {
-        "question": "Are these photographs of an AUREL studio?",
+        "question": "Are these photographs of a LUMIÈRE campaign?",
         "answer": "No. The images are licensed reference photographs from Unsplash. Their creators and original sources are listed in the asset credits."
       },
       {
@@ -131,7 +588,7 @@
   "contact": {
     "eyebrow": "BEGIN A CONVERSATION",
     "title": "Something on your mind?",
-    "description": "For thoughtful conversations and new possibilities.",
+    "description": "For collaborations, press and new possibilities.",
     "emailLabel": "Make an enquiry",
     "placeholder": "Enquiries coming soon",
     "note": "A demonstration brand. Photography is illustrative; no products are offered for sale."
@@ -139,22 +596,68 @@
   "ui": {
     "menu": "Open menu",
     "closeMenu": "Close menu",
-    "viewCollection": "Explore collection",
-    "collectionLabel": "Visual study",
+    "viewCollection": "View this look",
+    "collectionLabel": "The look",
     "highlights": "The direction",
     "skip": "Skip to content",
     "backTop": "Back to top",
     "navigation": "Main navigation",
-    "categories": "Collection categories",
+    "categories": "Look categories",
     "language": "Choose language",
     "home": "Home",
-    "allCollections": "View all collections",
-    "backCollections": "All collections",
-    "notFound": "Collection not found",
-    "collectionIntro": "Behind the collection"
+    "allCollections": "View all looks",
+    "backCollections": "All looks",
+    "notFound": "Look not found",
+    "collectionIntro": "About this look",
+    "steps": "How to recreate it",
+    "relatedProducts": "Shop the look",
+    "shopNow": "Shop now",
+    "emailLabel": "Email address",
+    "shop": "Shop",
+    "shopTitle": "Shop the Look",
+    "shopIntro": "Every product behind our signature looks, ready to build your own.",
+    "allCategories": "All",
+    "filtersLabel": "Filter by",
+    "productCount": "products",
+    "viewProduct": "View product",
+    "addToBag": "Add to bag",
+    "bagAdded": "Added to your demo bag",
+    "sizeLabel": "Size",
+    "categoryLabel": "Category",
+    "descriptionLabel": "About this look-maker",
+    "howToUseLabel": "How to use",
+    "ingredientsLabel": "Ingredients",
+    "usedInLooks": "Shop this product in",
+    "backToShop": "Back to shop",
+    "prototypeNote": "Demo shopping bag only. No payment, shipping or order service is connected.",
+    "selectSize": "Select size",
+    "bag": "Bag",
+    "cartTitle": "Your bag",
+    "cartEmpty": "Your bag is empty.",
+    "cartEmptyCta": "Shop products",
+    "cartSubtotal": "Subtotal",
+    "cartCheckout": "Checkout",
+    "cartRemove": "Remove",
+    "cartQtyIncrease": "Increase quantity",
+    "cartQtyDecrease": "Decrease quantity",
+    "checkoutTitle": "Checkout",
+    "checkoutIntro": "Review your selection. Orders in this template are a front-end prototype.",
+    "checkoutShipping": "Shipping",
+    "checkoutShippingFree": "Not configured",
+    "checkoutTotal": "Total",
+    "checkoutPlaceOrder": "Preview checkout",
+    "checkoutEmpty": "Your bag is empty. Add a product to continue.",
+    "checkoutPlaced": "This is a prototype - no order was placed.",
+    "notFoundTitle": "Page not found",
+    "notFoundIntro": "We couldn't find that page. It may have moved, or the link is out of date.",
+    "notFoundHome": "Back to home",
+    "notFoundShop": "Browse the shop",
+    "footerShop": "Shop",
+    "footerDiscover": "Discover",
+    "footerSupport": "Support"
   },
   "meta": {
-    "title": "AUREL — Objects & everyday rituals",
-    "description": "A considered lifestyle brand presentation. Explore quiet forms, everyday rituals and a slower way of seeing."
+    "title": "LUMIÈRE — Beauty in motion",
+    "description": "A curated makeup lookbook. Explore signature looks, the steps to recreate them and the products behind each ritual."
   }
 }

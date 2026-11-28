@@ -83,7 +83,9 @@ const readContents = new Map(
 
 test("configured language variants have matching pages and anchor targets", () => {
   const keys = new Set();
+  const notFound = resolve(root, "404.html");
   for (const [path, { html, ids }] of pages) {
+    if (path === notFound) continue;
     const kind = html.match(/data-page="([^"]+)"/)?.[1];
     const contentId = html.match(/data-content-id="([^"]*)"/)?.[1] ?? "";
     const language = html.match(/<html[^>]*lang="([^"]+)"/)?.[1];
@@ -111,5 +113,58 @@ test("configured language variants have matching pages and anchor targets", () =
     const content = JSON.parse(readContents.get(entry.code));
     for (const route of expandPages(content, registry))
       assert.ok(keys.has(`${route.page}:${route.id}`), route.page);
+  }
+});
+
+test("root 404 page exists with a single heading", () => {
+  const notFound = resolve(root, "404.html");
+  const entry = pages.get(notFound);
+  assert.ok(entry, "dist/404.html should be generated");
+  assert.equal(
+    [...entry.html.matchAll(/<h1\b/g)].length,
+    1,
+    "404 page must have exactly one h1",
+  );
+  assert.match(entry.html, /data-page="notfound"/);
+  assert.match(entry.html, /data-root="\.\/"/);
+  assert.ok(entry.html.includes(`lang="${config.defaultLocale}"`));
+});
+
+test("look purchase links lead to related products and the product catalog", () => {
+  for (const [language, raw] of readContents) {
+    const content = JSON.parse(raw);
+    for (const look of content.collections.items) {
+      const path = resolve(
+        root,
+        routePath(config, language, "collection", look.id),
+        "index.html",
+      );
+      const { html, ids } = pages.get(path);
+      const related = (look.productIds ?? []).filter((id) =>
+        content.products.some((product) => product.id === id),
+      );
+      if (related.length) {
+        assert.ok(html.includes('href="#look-products"'), path);
+        assert.ok(ids.includes("look-products"), path);
+        const links = [...html.matchAll(/href="([^"]+)"/g)];
+        const shop = resolve(
+          root,
+          routePath(config, language, "shop"),
+          "index.html",
+        );
+        assert.ok(
+          links.some((match) => {
+            const url = new URL(match[1], pathToFileURL(path));
+            return (
+              url.protocol === "file:" &&
+              resolve(fileURLToPath(url), "index.html") === shop
+            );
+          }),
+          path,
+        );
+      } else {
+        assert.ok(!html.includes('href="#look-products"'), path);
+      }
+    }
   }
 });

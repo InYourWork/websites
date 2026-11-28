@@ -1,30 +1,122 @@
 [
   {
-    "file": "public/images/still-life.jpg",
-    "author": "Veronika Martinelli",
-    "source": "https://unsplash.com/photos/ePUuKfAUwtA",
+    "file": "public/images/hero.jpg",
+    "author": "Unsplash contributor (see photo page)",
+    "source": "https://unsplash.com/photos/woman-with-blue-eyes-and-black-hair-VLJV46hPLSM",
     "license": "Unsplash License",
     "licenseUrl": "https://unsplash.com/license"
   },
   {
-    "file": "public/images/vessels.jpg",
-    "author": "Tom Crew",
-    "source": "https://unsplash.com/photos/JT3W6P1mYtU",
+    "file": "public/images/look-soft-glam.jpg",
+    "author": "Unsplash contributor (see photo page)",
+    "source": "https://unsplash.com/photos/woman-with-pink-lipstick-and-black-mascara-LZ0wreHld90",
     "license": "Unsplash License",
     "licenseUrl": "https://unsplash.com/license"
   },
   {
-    "file": "public/images/bowls.jpg",
-    "author": "Tom Crew",
-    "source": "https://unsplash.com/photos/YA2E3d7a9Wo",
+    "file": "public/images/look-sunset.jpg",
+    "author": "Unsplash contributor (see photo page)",
+    "source": "https://unsplash.com/photos/woman-wearing-black-hat-and-gold-necklace-nSfMaRZRjKE",
     "license": "Unsplash License",
     "licenseUrl": "https://unsplash.com/license"
   },
   {
-    "file": "public/images/studio.jpg",
-    "author": "Roberto Sorin",
-    "source": "https://unsplash.com/photos/K9BCfDWFiZI",
+    "file": "public/images/look-red-lip.jpg",
+    "author": "Unsplash contributor (see photo page)",
+    "source": "https://unsplash.com/photos/woman-with-red-lipstick-holding-yellow-flower-WW-TIGWKCyc",
     "license": "Unsplash License",
     "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "public/images/look-dewy.jpg",
+    "author": "Unsplash contributor (see photo page)",
+    "source": "https://unsplash.com/photos/woman-with-blue-eyes-and-brown-eyes-pItSSy1-7R8",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "public/images/look-smoky.jpg",
+    "author": "Unsplash contributor (see photo page)",
+    "source": "https://unsplash.com/photos/womans-face-EGVccebWodM",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "public/images/look-editorial.jpg",
+    "author": "Unsplash contributor (see photo page)",
+    "source": "https://unsplash.com/photos/a-woman-with-blue-eyes-and-a-white-top-6eFmG1qWxJI",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "public/images/story.jpg",
+    "author": "Unsplash contributor (see photo page)",
+    "source": "https://unsplash.com/photos/a-woman-is-putting-makeup-on-her-face-xwaQ6FFqmLQ",
+    "license": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license"
+  },
+  {
+    "file": "public/images/product-skin-tint.jpg",
+    "author": "DS stories",
+    "source": "https://www.pexels.com/photo/lipstick-on-white-and-beige-background-7256073/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "Real cosmetic product photograph (vertical). Pexels License permits free commercial use without mandatory attribution."
+  },
+  {
+    "file": "public/images/product-palette.jpg",
+    "author": "Greta Hoffman",
+    "source": "https://www.pexels.com/photo/set-of-brushes-with-eyeshadow-7675421/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "Real cosmetic product photograph (vertical). Pexels License permits free commercial use without mandatory attribution."
+  },
+  {
+    "file": "public/images/product-highlighter.jpg",
+    "author": "Pexels contributor (see photo page)",
+    "source": "https://www.pexels.com/photo/colored-powders-and-brush-1749452/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "Real cosmetic product photograph (vertical). Pexels License permits free commercial use without mandatory attribution."
+  },
+  {
+    "file": "public/images/product-blush.jpg",
+    "author": "Pexels contributor (see photo page)",
+    "source": "https://www.pexels.com/photo/lip-gloss-on-pink-background-with-a-pink-box-27393231/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "Real cosmetic product photograph (vertical). Pexels License permits free commercial use without mandatory attribution."
+  },
+  {
+    "file": "public/images/product-lip-oil.jpg",
+    "author": "Walaa Dag",
+    "source": "https://www.pexels.com/photo/dark-red-lipstick-among-other-makeup-cosmetics-11883768/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "Real cosmetic product photograph (vertical). Pexels License permits free commercial use without mandatory attribution."
+  },
+  {
+    "file": "public/images/product-liner.jpg",
+    "author": "Pexels contributor (see photo page)",
+    "source": "https://www.pexels.com/photo/lip-gloss-brush-14438267/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "Real cosmetic product photograph (vertical). Pexels License permits free commercial use without mandatory attribution."
+  },
+  {
+    "file": "public/images/product-mascara.jpg",
+    "author": "Pexels contributor (see photo page)",
+    "source": "https://www.pexels.com/photo/makeup-accessories-on-white-background-26180158/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "Real cosmetic product photograph (vertical). Pexels License permits free commercial use without mandatory attribution."
+  },
+  {
+    "file": "public/images/product-gloss.jpg",
+    "author": "Madalina Enache",
+    "source": "https://www.pexels.com/photo/a-pink-lip-gloss-and-a-small-container-of-lip-gloss-27462658/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "Real cosmetic product photograph (vertical). Pexels License permits free commercial use without mandatory attribution."
   }
 ]
