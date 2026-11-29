@@ -113,3 +113,53 @@ test("configured language variants have matching pages and anchor targets", () =
       assert.ok(keys.has(`${route.page}:${route.id}`), route.page);
   }
 });
+
+test("every generated page has its localized description", () => {
+  const escape = (value) =>
+    value
+      .replaceAll("&", "&amp;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;");
+  for (const [language, raw] of readContents) {
+    for (const route of expandPages(JSON.parse(raw), registry)) {
+      const path = resolve(
+        root,
+        routePath(config, language, route.page, route.id),
+        "index.html",
+      );
+      const html = pages.get(path).html;
+      const descriptions = [
+        ...html.matchAll(/<meta\b(?=[^>]*\bname="description")[^>]*>/g),
+      ];
+      assert.equal(descriptions.length, 1, path);
+      assert.ok(
+        descriptions[0][0].includes(`content="${escape(route.description)}"`),
+        path,
+      );
+    }
+  }
+});
+
+test("contact channel badges follow configured data", () => {
+  for (const [language, raw] of readContents) {
+    const content = JSON.parse(raw);
+    const path = resolve(
+      root,
+      routePath(config, language, "contact"),
+      "index.html",
+    );
+    const html = pages.get(path).html;
+    const list = html.match(/<dl class="company-list">([\s\S]*?)<\/dl>/)?.[1];
+    assert.ok(list, path);
+    const rows = [...list.matchAll(/<div>([\s\S]*?)<\/div>/g)];
+    for (const [index, channel] of content.contact.channels.entries()) {
+      if (index === 0) continue;
+      assert.equal(
+        rows[index][1].includes('class="state-badge"'),
+        channel.state === "unconfigured",
+        `${language}: ${channel.label}`,
+      );
+    }
+  }
+});

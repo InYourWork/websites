@@ -1,31 +1,18 @@
-# Company design / 企业官网设计
+# Manufacturing design / 制造业设计
 
-Reference: https://designmd.ai/heerentanna/clutch-clean-trust (the reference page labels its license as MIT).
-参考：https://designmd.ai/heerentanna/clutch-clean-trust （参考页面标注 MIT）。
+VANTOR is a fictional demonstration identity. The visual direction is a light industrial B2B site: white surfaces, dark cool text, restrained steel-blue accents, technical labels and fine borders. Exact values belong in `src/styles/tokens.css`.
+VANTOR 是虚构演示品牌。视觉定位为浅色工业 B2B 官网：白色页面、冷调深色文字、克制钢蓝强调色、技术标签与细边框；准确值以 `src/styles/tokens.css` 为准。
 
-This is an independent implementation inspired by clear typography, restrained blue-green accents and whitespace. Do not copy the Clutch brand, pages or business data.
-本工程为独立实现，借鉴清晰排版、克制蓝绿色和留白，不复制 Clutch 品牌、页面或业务数据。
+The inherited reference is Clutch Clean Trust: https://designmd.ai/heerentanna/clutch-clean-trust. Use the reference for hierarchy and spacing; do not copy its brand or business claims.
+继承的设计参考为 Clutch Clean Trust：https://designmd.ai/heerentanna/clutch-clean-trust。借鉴其层级和留白，不复制品牌或业务声明。
 
-- Use white surfaces, dark blue-gray text and blue-green accents. Exact values live in `src/styles/tokens.css`.
-  使用白色页面、深蓝灰文字和蓝绿色强调色；准确值以 `src/styles/tokens.css` 为准。
-
-- On wide screens, use a split hero, three service columns and two project columns. Stack content and collapse navigation on narrow screens.
-  宽屏采用左右首屏、三列服务和两列项目；窄屏纵向排列并折叠导航。
-
-- Keep headings structured and body text comfortably spaced. Prioritize content over decoration.
-  标题保持清晰结构，正文保留充足行距，内容优先于装饰。
-
-- Use local images with recorded provenance. Never present stock photos as actual client projects.
-  使用记录来源的本地图片，不将图库照片宣称为真实客户项目。
-
-- Use fine borders and modest rounding. Avoid large gradients, glow and elaborate animation.
-  使用细边框和适量圆角，避免大面积渐变、发光和复杂动画。
-
-- Preserve native button/link behavior and visible focus. Respect reduced-motion preferences; do not add custom keyboard navigation.
-  保留按钮与链接的原生行为和可见焦点，遵循减少动态效果偏好，不添加自定义键盘导航。
-
-- Use a fixed light brand theme independent of the host console theme.
-  使用独立于主站控制台的固定浅色品牌主题。
-
-- Keep demo labels until real project information is supplied. Do not invent client logos, testimonials, certifications or performance figures.
-  提供真实资料前保留演示标记，不编造客户 Logo、评价、认证或业绩。
+- Preserve the split hero, capability metrics, service cards, industry applications and case studies. Collection/detail pages should share the same visual hierarchy.
+  保留分栏首屏、能力指标、服务卡片、行业应用与案例结构；集合页和详情页保持统一视觉层级。
+- Stack content on narrow screens and keep navigation, language controls and inquiry fields within a 390px viewport.
+  窄屏纵向排列内容，导航、语言控件与询盘字段适配 390px 视口。
+- Keep scroll reveals subtle, preserve readable static HTML, and respect reduced-motion preferences.
+  滚动显现保持克制，静态 HTML 始终可读，并遵循减少动态效果偏好。
+- Use local, credited images as illustrations. Keep demonstration labels on capabilities, certifications and cases until verified replacements are supplied.
+  使用本地且有来源记录的示意素材；在提供真实信息前，保留能力、认证和案例的演示标记。
+- Preserve native links, form controls, visible focus and meaningful localized image descriptions.
+  保留原生链接、表单控件、可见焦点与有意义的本地化图片描述。

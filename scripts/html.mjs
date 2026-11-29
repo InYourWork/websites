@@ -33,7 +33,7 @@ export function renderHtml(shell, page) {
       () => `<title>${escape(page.title)}</title>`,
     )
     .replace(
-      /<meta name="description" content="[^"]*" \/>/,
+      /<meta\b(?=[^>]*\bname\s*=\s*["']description["'])[^>]*>/i,
       () => `<meta name="description" content="${escape(page.description)}" />`,
     )
     .replaceAll('"./assets/', () => `"${page.root}assets/`)
