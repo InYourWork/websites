@@ -51,12 +51,12 @@ img{display:block;max-width:100%}
 .hint .ln{display:block;overflow:hidden}
 .hint .ln i{display:block;font-style:normal;transform:translateY(105%)}
 .hint .ln i.in{transform:translateY(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
-.toggle{position:absolute;right:calc(29 * var(--u));bottom:calc(174 * var(--u));display:flex;gap:2px;padding:2px;
+.toggle{position:absolute;right:calc(29 * var(--u));bottom:calc(174 * var(--u));z-index:2;display:flex;gap:2px;padding:2px;
   border:1px solid var(--ink-35);border-radius:99px}
 .toggle button{height:max(24px,calc(22 * var(--u)));padding:0 calc(14 * var(--u));border-radius:99px;font-family:var(--mono);
   font-size:max(11px,calc(9.5 * var(--u)));letter-spacing:.12em}
 .toggle button.on{background:var(--toggle);color:#1F1D24}
-.caption{position:absolute;left:calc(25 * var(--u));bottom:calc(30 * var(--u));right:calc(25 * var(--u))}
+.caption{position:absolute;left:calc(25 * var(--u));bottom:calc(30 * var(--u));right:calc(25 * var(--u));pointer-events:none}
 .kicker{font-family:var(--mono);font-size:max(11px,calc(11.5 * var(--u)));letter-spacing:.14em;width:max-content;
   margin:0 0 calc(10 * var(--u)) calc(3 * var(--u));overflow:hidden}
 .kicker i{display:block;font-style:normal;transform:translateY(105%)}
@@ -66,7 +66,7 @@ img{display:block;max-width:100%}
 .hl-mask i.in{transform:translateY(0);transition:transform 1s cubic-bezier(.2,.7,.2,1)}
 h1.headline{font-family:var(--cond);font-weight:600;font-size:calc(170 * var(--u));line-height:.82;letter-spacing:.005em;
   margin:0;white-space:nowrap;transform-origin:bottom left;transform:scaleX(.855)}
-.enterlink{display:inline-block;margin-top:calc(18 * var(--u));font-family:var(--mono);font-size:max(12px,calc(12 * var(--u)));letter-spacing:.14em;
+.enterlink{display:inline-block;pointer-events:auto;margin-top:calc(18 * var(--u));font-family:var(--mono);font-size:max(12px,calc(12 * var(--u)));letter-spacing:.14em;
   color:var(--ink);border:1px solid var(--ink-35);border-radius:99px;padding:calc(9 * var(--u)) calc(18 * var(--u));min-height:24px;overflow:hidden;width:max-content;
   cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .enterlink:hover{background:var(--ink);color:var(--chip-ink);border-color:var(--ink)}

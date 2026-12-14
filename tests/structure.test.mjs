@@ -200,3 +200,14 @@ test("nav links with min-height must vertically centre their label", async () =>
   assert.match(rule, /display:flex/, "nav link is a flex box");
   assert.match(rule, /align-items:center/, "nav link label vertically centred");
 });
+
+test("gallery HUD: caption must not intercept the toggle button clicks", async () => {
+  const css = await read("src/styles/global.css");
+  // The caption is a full-width layout box painted after .toggle (same stacking level), so
+  // with pointer-events:auto it swallowed clicks on the GALLERY/LIST toggle. It must be a
+  // pass-through container; only the real ENTER button stays clickable.
+  assert.match(css, /\.caption\{[^}]*pointer-events:none/, "caption container is click-transparent");
+  assert.match(css, /\.enterlink\{[^}]*pointer-events:auto/, "enter button re-enabled inside caption");
+  // toggle lifted above the caption as a second guard
+  assert.match(css, /\.toggle\{[^}]*z-index:2/, "toggle sits above the caption layer");
+});
