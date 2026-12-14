@@ -108,6 +108,18 @@ export interface SiteContent {
     emailLabel: string;
     placeholder: string;
     note: string;
+    form: {
+      label: string;
+      emailPlaceholder: string;
+      submit: string;
+      /* Shown while no backend SDK is wired: the study must not fake a send.
+         未接入后端 SDK 时显示：研究不得伪造已发送。 */
+      offline: string;
+      sending: string;
+      success: string;
+      error: string;
+      consent: string;
+    };
   };
   ui: {
     menu: string;
@@ -136,4 +148,10 @@ export interface SiteContent {
 export type Collection = SiteContent["collections"]["items"][number];
 export interface BusinessConfig {
   email: string | null;
+  sdk?: {
+    enabled?: boolean;
+    globalKey?: string;
+    apiBase?: string | null;
+    notes?: string;
+  };
 }

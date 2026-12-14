@@ -1,3 +1,9 @@
 {
-  "email": null
+  "email": null,
+  "sdk": {
+    "enabled": false,
+    "globalKey": "__OVERRAND_SDK__",
+    "apiBase": null,
+    "notes": "Set enabled true and wire a BackendSdk via window[globalKey] or configureSdk() when the backend SDK is ready. See src/integrations/README.md."
+  }
 }

@@ -1,7 +1,47 @@
-import { site, business } from "../content";
+import { useState, type FormEvent } from "react";
+import { site, business, locale } from "../content";
+import { useSdk, useTrack } from "../integrations/SdkProvider";
 import { Arrow } from "../components/Arrow";
+
+type Status = "idle" | "sending" | "sent" | "error" | "offline";
+
 export function Contact() {
   const email: string | null = business.email;
+  const { backend, ready } = useSdk();
+  const track = useTrack();
+  const [value, setValue] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
+  const copy = site.contact.form;
+
+  const onSubmit = async (event: FormEvent) => {
+    /* The browser submit is always suppressed: this study has no form backend.
+       始终阻止浏览器提交：本研究没有表单后端。 */
+    event.preventDefault();
+    if (!ready || !backend?.submitLead) {
+      setStatus("offline");
+      return;
+    }
+    setStatus("sending");
+    try {
+      const result = await backend.submitLead({
+        email: value.trim(),
+        locale,
+        source: "contact-study",
+      });
+      setStatus(result.ok ? "sent" : "error");
+      track("contact_submit", { ok: result.ok, code: result.code });
+    } catch {
+      setStatus("error");
+    }
+  };
+
+  const message: Record<Exclude<Status, "idle">, string> = {
+    sending: copy.sending,
+    sent: copy.success,
+    error: copy.error,
+    offline: copy.offline,
+  };
+
   return (
     <>
       <section id="contact" className="contact-section">
@@ -14,21 +54,53 @@ export function Contact() {
             <p data-reveal>{site.contact.description}</p>
           </div>
           <div className="contact-action">
+            <form
+              className="lead-form"
+              onSubmit={onSubmit}
+              data-ready={ready ? "true" : "false"}
+              noValidate
+            >
+              <label className="lead-label" htmlFor="lead-email">
+                {copy.label}
+              </label>
+              <div className="lead-row">
+                <input
+                  id="lead-email"
+                  className="lead-input"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  placeholder={copy.emailPlaceholder}
+                  value={value}
+                  onChange={(event) => {
+                    setValue(event.target.value);
+                    if (status !== "idle") setStatus("idle");
+                  }}
+                />
+                <button
+                  className="button primary"
+                  type="submit"
+                  disabled={status === "sending"}
+                  data-magnetic
+                >
+                  {copy.submit}
+                  <Arrow diagonal />
+                </button>
+              </div>
+              <p className="lead-status" role="status" data-status={status}>
+                {status === "idle" ? copy.consent : message[status]}
+              </p>
+            </form>
             {email ? (
               <a
-                className="button primary"
+                className="text-link"
                 href={`mailto:${email}`}
-                data-magnetic
+                style={{ marginTop: 22, display: "inline-flex" }}
               >
                 {site.contact.emailLabel}
                 <Arrow diagonal />
               </a>
-            ) : (
-              <span className="contact-placeholder">
-                {site.contact.placeholder}
-                <Arrow diagonal />
-              </span>
-            )}
+            ) : null}
             <p>{email ?? site.brand.descriptor}</p>
           </div>
         </div>
