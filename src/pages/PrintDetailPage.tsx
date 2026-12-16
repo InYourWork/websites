@@ -1,3 +1,4 @@
+import { pagePath } from "../content/routes";
 import React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import ProductPage from "../components/ProductPage";
@@ -6,10 +7,6 @@ import { useI18n } from "../i18n";
 import { useCommerce } from "../commerce";
 import { useUi } from "../ui";
 
-/**
- * Product detail route "/print/:id" — its own page with a shareable URL.
- * 商品详情页 "/print/:id" —— 拥有独立、可分享的 URL。
- */
 export default function PrintDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -23,13 +20,18 @@ export default function PrintDetailPage() {
       <section className="page detail-page">
         <div className="page-inner">
           <h2 className="page-title">404</h2>
-          <button className="page-back" onClick={() => navigate("/shop")}>{t.viewFullList}</button>
+          <button
+            className="page-back"
+            onClick={() => navigate(pagePath("shop"))}
+          >
+            {t.viewFullList}
+          </button>
         </div>
       </section>
     );
   }
 
-  const back = () => (window.history.length > 1 ? navigate(-1) : navigate("/shop"));
+  const back = () => navigate(pagePath("home"));
 
   return (
     <>
@@ -37,9 +39,27 @@ export default function PrintDetailPage() {
         printIndex={pi}
         openRect={null}
         onClose={back}
-        onOpenPrint={(next: number) => navigate(`/print/${next}`)}
-        onAddToBag={(item: { i: number; size: string; frame: string; qty: number }) => {
-          commerce.add(String(item.i), { size: item.size, frame: item.frame }, item.qty);
+        onOpenPrint={(next: number) =>
+          navigate(pagePath("print", String(next)))
+        }
+        onAddToBag={(item: {
+          i: number;
+          size: string;
+          frame: string;
+          qty: number;
+          paper: string;
+          signature: string;
+        }) => {
+          commerce.add(
+            String(item.i),
+            {
+              size: item.size,
+              frame: item.frame,
+              paper: item.paper,
+              signature: item.signature,
+            },
+            item.qty,
+          );
           openCart();
         }}
       />

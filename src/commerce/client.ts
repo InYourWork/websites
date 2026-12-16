@@ -1,7 +1,7 @@
 import type { CommerceProvider } from "./provider";
 import type { CommerceSettings } from "./config";
 import { LocalCommerceProvider } from "./providers/local";
-import { ShopifyCommerceProvider } from "./providers/shopify";
+import { CommerceError } from "./types";
 
 /**
  * Build the commerce provider chosen by config.
@@ -11,10 +11,15 @@ import { ShopifyCommerceProvider } from "./providers/shopify";
  * e-commerce SDK later means implementing `CommerceProvider` and returning it
  * here — nothing in the UI changes.
  */
-export function createCommerceProvider(settings: CommerceSettings): CommerceProvider {
+export function createCommerceProvider(
+  settings: CommerceSettings,
+): CommerceProvider {
   switch (settings.provider) {
     case "shopify":
-      return new ShopifyCommerceProvider(settings.shopify);
+      throw new CommerceError(
+        "provider_unavailable",
+        "Shopify integration is not available in this template.",
+      );
     case "local":
     default:
       return new LocalCommerceProvider();

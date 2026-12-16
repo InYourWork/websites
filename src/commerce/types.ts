@@ -18,22 +18,6 @@ export interface Money {
   code: CurrencyCode;
 }
 
-/** How much one unit of a currency costs, expressed in USD. / 相对 USD 的换算率。 */
-export const RATES: Record<CurrencyCode, number> = { USD: 1, EUR: 0.9, KRW: 1350 };
-
-export function convert(amount: number, from: CurrencyCode, to: CurrencyCode): number {
-  if (amount == null || Number.isNaN(amount)) return 0;
-  const usd = amount / (RATES[from] ?? 1);
-  return Math.round(usd * (RATES[to] ?? 1));
-}
-
-export function formatMoney(m: Money, display: CurrencyCode): string {
-  const value = display === m.code ? m.amount : convert(m.amount, m.code, display);
-  const symbol = m.code === "KRW" || display === "KRW" ? "₩" : display === "EUR" ? "€" : "$";
-  if (display === "KRW") return `${symbol} ${Math.round(value).toLocaleString("en-US")}`;
-  return `${symbol} ${value.toFixed(2)}`;
-}
-
 /** An option group exposed to the shopper (Size, Frame, Paper, ...). / 面向顾客的选项组。 */
 export interface OptionDef {
   /** Stable machine key, e.g. "size". / 机器可读键。 */
@@ -84,7 +68,7 @@ export interface CheckoutResult {
   ok: boolean;
   /** For hosted providers: the redirect URL to the remote checkout. */
   redirectUrl?: string;
-  /** For local/demo: a synthetic order id. / 本地演示生成的订单号。 */
+  /** Real provider order identifier, when available. / 真实服务返回的订单标识（若有）。 */
   orderId?: string;
   total?: Money;
   message: string;

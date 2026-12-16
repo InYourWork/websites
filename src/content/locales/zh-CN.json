@@ -1,0 +1,111 @@
+{
+  "nav": {
+    "index": "首页",
+    "shop": "商店"
+  },
+  "search": "搜索…",
+  "wishlist": "心愿单",
+  "bag": "购物袋",
+  "wishEmpty": "还没有收藏的画作。点击画作上的心形即可收藏。",
+  "wishAdd": "♡ 收藏",
+  "wishAdded": "♥ 已收藏",
+  "hintWalk1": "滚动或拖拽以走动",
+  "hintWalk2": "点击画作查看细节",
+  "hintFocus1": "点击画作打开它",
+  "hintFocus2": "按 Esc 或点击别处返回",
+  "kicker": "你正走过",
+  "headline": "闹鬼大厅",
+  "enter": "进入完整系列 →",
+  "pill": "打开这幅画",
+  "gallery": "画廊",
+  "list": "列表",
+  "backToGallery": "← 返回大厅",
+  "continueShopping": "继续逛",
+  "viewFullList": "查看全部系列 →",
+  "paper": "纸张",
+  "size": "尺寸",
+  "signature": "签名",
+  "frame": "装裱",
+  "paperV": ["艺术纸", "美术纸", "再生纸"],
+  "signatureV": ["无签名", "签名并编号"],
+  "frameV": ["无框", "经典画框", "绷框画布"],
+  "addToBag": "加入购物袋",
+  "viewRoom": "在房间中查看",
+  "tax": "示例价格，不构成销售报价。",
+  "of": "/",
+  "accTitle": ["纸张与尺寸", "配送信息", "退货政策"],
+  "accBody": [
+    "艺术纸为 200 gsm 平滑哑光纸。美术纸为 310 gsm 棉质、触感柔和。再生纸为 100% 消费后回收纤维。",
+    "仅供演示，不创建订单或收取款项。",
+    "仅供演示，不创建订单或收取款项。"
+  ],
+  "collection": "收藏系列",
+  "yourBag": "购物袋",
+  "subtotal": "小计",
+  "checkout": "预览结算 →",
+  "emptyBag": "购物袋是空的",
+  "remove": "移除",
+  "viewCart": "查看购物车 →",
+  "checkoutBusy": "处理中…",
+  "checkoutFailed": "结算失败",
+  "checkoutHint": "仅供预览，未接入订单或支付服务。",
+  "total": "合计",
+  "listTitle": "闹鬼大厅 — 全部画作",
+  "demo": "仅供演示，不创建订单或收取款项。",
+  "checkoutComplete": "预览完成，未创建订单。",
+  "metaDescription": "探索烛光下的 3D 画廊与插画作品集。",
+  "notFound": "页面未找到",
+  "language": "语言",
+  "currency": "货币",
+  "menu": "菜单",
+  "previous": "上一幅",
+  "next": "下一幅",
+  "emptySearch": "没有符合搜索条件的作品。",
+  "prints": [
+    {
+      "id": "0",
+      "title": "灯笼幽灵",
+      "description": "披着蕾丝领白布的小幽灵，手提一盏灯笼。"
+    },
+    {
+      "id": "1",
+      "title": "丁香女士",
+      "description": "身着维多利亚式高领长裙的温柔幽灵。"
+    },
+    {
+      "id": "2",
+      "title": "秋千",
+      "description": "玫瑰花园中的白布幽灵，坐在秋千上。"
+    },
+    {
+      "id": "3",
+      "title": "镜中访客",
+      "description": "从镀金椭圆镜子中探出头的害羞幽灵。"
+    },
+    {
+      "id": "4",
+      "title": "夜茶",
+      "description": "在烛光下享用茶点的幽灵。"
+    },
+    {
+      "id": "5",
+      "title": "楼梯",
+      "description": "灯笼照亮的楼梯，顶端站着一个小幽灵。"
+    },
+    {
+      "id": "6",
+      "title": "月下访客",
+      "description": "在月光照亮的窗边休息的幽灵访客。"
+    },
+    {
+      "id": "7",
+      "title": "烛光时刻",
+      "description": "烛光照亮的走廊，小幽灵手持蜡烛。"
+    },
+    {
+      "id": "8",
+      "title": "最后的华尔兹",
+      "description": "两位幽灵在吊灯下跳着华尔兹。"
+    }
+  ]
+}

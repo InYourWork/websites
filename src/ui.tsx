@@ -1,4 +1,10 @@
-import React, { createContext, useCallback, useContext, useMemo, useState } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from "react";
 
 /**
  * Global UI state (shared overlays that live above the router), kept tiny:
@@ -17,7 +23,10 @@ export function UiProvider({ children }: { children: React.ReactNode }) {
   const [cartOpen, setCartOpen] = useState(false);
   const openCart = useCallback(() => setCartOpen(true), []);
   const closeCart = useCallback(() => setCartOpen(false), []);
-  const value = useMemo<UiValue>(() => ({ cartOpen, openCart, closeCart }), [cartOpen, openCart, closeCart]);
+  const value = useMemo<UiValue>(
+    () => ({ cartOpen, openCart, closeCart }),
+    [cartOpen, openCart, closeCart],
+  );
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

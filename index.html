@@ -1,20 +1,17 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Lanterns — Haunted Hall</title>
-<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-<!-- The 3D gallery texture is the single blocking asset for first paint of the hall.
-     Preload it at high priority so it downloads in parallel with the JS bundle + fonts,
-     instead of serially after React mounts and the engine initialises. -->
-<link rel="preload" as="image" fetchpriority="high" href="./art/haunted-hall-sheet.jpg" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-</head>
-<body>
-<div id="root"></div>
-<script type="module" src="/src/main.tsx"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Lanterns — Haunted Hall</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./fonts/fonts.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

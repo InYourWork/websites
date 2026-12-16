@@ -32,10 +32,10 @@ A dark candlelit gallery hall: near-black charcoal walls, one warm light source 
 
 - Per-print top halo: elliptical vertical-masked glow on an additive plane bent to the wall curve. Frame casts a soft floor shadow.
   每幅顶部光晕：贴合墙面的椭圆加色发光面（垂直遮罩自上而下衰减）；画框投柔和地面阴影。
-- Camera walk eases exponentially toward target; focus/step-back use per-component eased glides; opening a print flies a cropped rect from the wall into the product page.
-  走动朝目标指数缓动；聚焦/后退用分量缓动；打开画作把裁切矩形从墙面飞到商品页。
-- Intro: a dolly settle + line-mask reveal of nav/captions once fonts and sheet are ready.
-  入场：贴图与字体就绪后的推镜落位 + 文字遮罩揭示。
+- Camera walk eases exponentially toward target; focus/step-back use per-component eased glides; opening a print navigates to its statically generated detail page.
+  走动朝目标指数缓动；聚焦/后退用分量缓动；打开画作进入静态生成的详情页。
+- Intro: a dolly settle + line-mask reveal of nav/captions once the artwork is ready; fonts do not block reveal.
+  入场：贴图就绪后的推镜落位，字体不阻塞展示 + 文字遮罩揭示。
 - `prefers-reduced-motion`: disable intro, glide and flyer; jump instantly.
   减弱动效时禁用入场/缓动/飞行，直接跳转。
 
@@ -46,5 +46,5 @@ A dark candlelit gallery hall: near-black charcoal walls, one warm light source 
 
 ## Commerce SDK / 电商层
 
-- Buying flows are decoupled from the backend through `src/commerce/`: a `CommerceProvider` contract with pluggable adapters (`local` demo, `shopify`). See `README.md`.
-  下单流程经 `src/commerce/` 与后端解耦：`CommerceProvider` 契约 + 可插拔适配器（`local` 演示、`shopify`）。详见 `README.md`。
+- Buying flows are decoupled from the backend through `src/commerce/`: a `CommerceProvider` contract with pluggable adapters (`local` demo; incomplete `shopify` integration is disabled). See `README.md`.
+  下单流程经 `src/commerce/` 与后端解耦：`CommerceProvider` 契约 + 可插拔适配器（`local` 演示，`shopify` 接入尚未完成）。详见 `README.md`。

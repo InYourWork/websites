@@ -1,26 +1,28 @@
 /* Design tokens — colours, type scale and responsive units for the dark candlelit hall.
    设计变量 — 暗色烛光画廊大厅的配色、字体与响应式单位。 */
-:root{
-  --u:min(100vw/1440, 100vh/900);
-  --w:100vw/1440;
-  --wall:#2C2933;
-  --ink:#F2ECE2;
-  --ink-60:rgba(242,236,226,.6);
-  --ink-35:rgba(242,236,226,.35);
-  --ink-15:rgba(242,236,226,.15);
-  --chip-on:#F3B562;
-  --chip-ink:#1F1D24;
-  --drawer:#34303D;
-  --page:#231F29;
-  --band:#2A2631;
-  --mat:#B8893E;
-  --pill:#F2ECE2;
-  --pill-ink:#1F1D24;
-  --accent:#F2ECE2;
-  --accent-ink:#1F1D24;
-  --add-hover:#E2D8C8;
-  --toggle:#F2ECE2;
-  --serif:"Newsreader", Georgia, serif;
-  --mono:"DM Mono", ui-monospace, monospace;
-  --cond:"Oswald", "Arial Narrow", sans-serif;
+:root {
+  --u: min(100vw/1440, 100vh/900);
+  --w: 100vw/1440;
+  --wall: #2c2933;
+  --ink: #f2ece2;
+  --ink-60: rgba(242, 236, 226, 0.6);
+  --ink-35: rgba(242, 236, 226, 0.35);
+  --ink-15: rgba(242, 236, 226, 0.15);
+  --chip-on: #f3b562;
+  --chip-ink: #1f1d24;
+  --drawer: #34303d;
+  --page: #231f29;
+  --band: #2a2631;
+  --mat: #b8893e;
+  --pill: #f2ece2;
+  --pill-ink: #1f1d24;
+  --accent: #f2ece2;
+  --accent-ink: #1f1d24;
+  --add-hover: #e2d8c8;
+  --toggle: #f2ece2;
+  --serif: "Newsreader", Georgia, serif;
+  --mono: "DM Mono", ui-monospace, monospace;
+  --cond:
+    "Oswald", "Arial Narrow", "PingFang SC", "Apple SD Gothic Neo",
+    "Malgun Gothic", sans-serif;
 }

@@ -6,41 +6,20 @@
       "h": 2119
     },
     "cols": [
-      [
-        11,
-        530
-      ],
-      [
-        541,
-        1059
-      ],
-      [
-        1070,
-        1589
-      ]
+      [11, 530],
+      [541, 1059],
+      [1070, 1589]
     ],
     "rows": [
-      [
-        11,
-        703
-      ],
-      [
-        714,
-        1405
-      ],
-      [
-        1416,
-        2108
-      ]
+      [11, 703],
+      [714, 1405],
+      [1416, 2108]
     ],
     "inset": 4
   },
   "geometry": {
     "pw": 1.36,
-    "phRatio": [
-      1024,
-      768
-    ],
+    "phRatio": [1024, 768],
     "py": 1.95,
     "r": 18,
     "rin": 12.2,
@@ -115,26 +94,15 @@
     }
   ],
   "opts": {
-    "Paper": [
-      "Art Paper",
-      "Fine Art Paper",
-      "Recycled Paper"
-    ],
+    "Paper": ["Art Paper", "Fine Art Paper", "Recycled Paper"],
     "Size": [
       "11.7 × 16.5\" (A3)",
       "16.5 × 23.4\" (A2)",
       "23.4 × 33.1\" (A1)",
       "33.1 × 46.8\" (A0)"
     ],
-    "Signature": [
-      "Unsigned",
-      "Signed and Numbered"
-    ],
-    "Frame": [
-      "Unframed",
-      "Classic Frame",
-      "Framed Canvas"
-    ]
+    "Signature": ["Unsigned", "Signed and Numbered"],
+    "Frame": ["Unframed", "Classic Frame", "Framed Canvas"]
   },
   "acc": [
     {

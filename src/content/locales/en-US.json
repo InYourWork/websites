@@ -1,0 +1,111 @@
+{
+  "nav": {
+    "index": "Index",
+    "shop": "Shop"
+  },
+  "search": "Search…",
+  "wishlist": "Wishlist",
+  "bag": "Bag",
+  "wishEmpty": "No saved prints yet. Tap the heart on a print to save it.",
+  "wishAdd": "♡ Save",
+  "wishAdded": "♥ Saved",
+  "hintWalk1": "Scroll or drag to walk round",
+  "hintWalk2": "Click a painting to look closer",
+  "hintFocus1": "Click the painting to open it",
+  "hintFocus2": "Esc or click away to step back",
+  "kicker": "YOU ARE WALKING PAST",
+  "headline": "HAUNTED HALL",
+  "enter": "ENTER THE COLLECTION →",
+  "pill": "OPEN THE PRINT",
+  "gallery": "GALLERY",
+  "list": "LIST",
+  "backToGallery": "← Back to the hall",
+  "continueShopping": "Continue shopping",
+  "viewFullList": "VIEW FULL LIST →",
+  "paper": "Paper",
+  "size": "Size",
+  "signature": "Signature",
+  "frame": "Frame",
+  "paperV": ["Art Paper", "Fine Art Paper", "Recycled Paper"],
+  "signatureV": ["Unsigned", "Signed and Numbered"],
+  "frameV": ["Unframed", "Classic Frame", "Framed Canvas"],
+  "addToBag": "ADD TO BAG",
+  "viewRoom": "View in room",
+  "tax": "Demonstration prices. Not a sales offer.",
+  "of": "of",
+  "accTitle": ["Paper & Sizes", "Delivery Info", "Returns Policy"],
+  "accBody": [
+    "Art Paper is a smooth 200 gsm matte stock. Fine Art Paper is a 310 gsm cotton rag with a soft texture. Recycled Paper is 100% post-consumer fibre.",
+    "Demonstration only. No order is placed or payment collected.",
+    "Demonstration only. No order is placed or payment collected."
+  ],
+  "collection": "Get the Collection",
+  "yourBag": "Your Bag",
+  "subtotal": "Subtotal",
+  "checkout": "PREVIEW CHECKOUT →",
+  "emptyBag": "YOUR BAG IS EMPTY",
+  "remove": "Remove",
+  "viewCart": "VIEW CART →",
+  "checkoutBusy": "Processing…",
+  "checkoutFailed": "Checkout failed",
+  "checkoutHint": "Preview only — no order or payment service is connected.",
+  "total": "Total",
+  "listTitle": "Haunted Hall — All Prints",
+  "demo": "Demonstration only. No order is placed or payment collected.",
+  "checkoutComplete": "Preview complete. No order was placed.",
+  "metaDescription": "Explore a candlelit 3D gallery and its illustrated print collection.",
+  "notFound": "Page not found",
+  "language": "Language",
+  "currency": "Currency",
+  "menu": "Menu",
+  "previous": "Previous",
+  "next": "Next",
+  "emptySearch": "No prints match your search.",
+  "prints": [
+    {
+      "id": "0",
+      "title": "Lantern Ghost",
+      "description": "A little sheet ghost in a lace collar carrying a lantern, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."
+    },
+    {
+      "id": "1",
+      "title": "Lady in Lilac",
+      "description": "A gentle ghost lady in a high-necked Victorian gown, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."
+    },
+    {
+      "id": "2",
+      "title": "The Swing",
+      "description": "A sheet ghost on a garden swing among the roses, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."
+    },
+    {
+      "id": "3",
+      "title": "Mirror Guest",
+      "description": "A shy ghost peeking out of a gilded oval mirror, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."
+    },
+    {
+      "id": "4",
+      "title": "Night Tea",
+      "description": "A ghost taking tea by candlelight, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."
+    },
+    {
+      "id": "5",
+      "title": "The Stairs",
+      "description": "Lantern-lit stairs with a tiny ghost at the top, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."
+    },
+    {
+      "id": "6",
+      "title": "Moon Visitor",
+      "description": "A ghost visitor resting by a moonlit window, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."
+    },
+    {
+      "id": "7",
+      "title": "Candle Hour",
+      "description": "A candle-lit hallway and a small ghost holding a candle, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."
+    },
+    {
+      "id": "8",
+      "title": "Last Waltz",
+      "description": "Two ghosts waltzing beneath a chandelier, painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish."
+    }
+  ]
+}

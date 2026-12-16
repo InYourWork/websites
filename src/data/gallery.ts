@@ -8,25 +8,46 @@ export interface Print {
   d: string; // short description / 简述
   desc: string; // full description / 完整描述
 }
-export interface Rect { x: number; y: number; w: number; h: number }
-export interface BagItem { i: number; size: string; frame: string; qty: number; new?: boolean }
-export interface Sel { Paper: number; Size: number; Signature: number; Frame: number }
+export interface Rect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+export interface Sel {
+  Paper: number;
+  Size: number;
+  Signature: number;
+  Frame: number;
+}
 
-const { asset, geometry, descSuffix, opts, acc } = catalog;
+const { asset, geometry, descSuffix, opts } = catalog;
 
-export const ASSET = asset.url;
+export const ASSET =
+  typeof document === "undefined"
+    ? asset.url
+    : new URL(
+        asset.url,
+        new URL(
+          document.documentElement.dataset.siteRoot ?? "./",
+          document.baseURI,
+        ),
+      ).href;
 export const SHEET_W = asset.sheet.w;
 export const SHEET_H = asset.sheet.h;
 export const COLS = asset.cols;
 export const ROWS = asset.rows;
 export const INSET = asset.inset;
 
-export const PRINTS: Print[] = catalog.prints.map((o) => ({ ...o, desc: o.d + descSuffix }));
+export const PRINTS: Print[] = catalog.prints.map((o) => ({
+  ...o,
+  desc: o.d + descSuffix,
+}));
 export const OPTS: Record<keyof Sel, string[]> = opts;
-export const ACC: { h: string; body: string }[] = acc;
 
 export const cellRect = (i: number): Rect => {
-  const c = i % 3, r = Math.floor(i / 3);
+  const c = i % COLS.length,
+    r = Math.floor(i / COLS.length);
   return {
     x: COLS[c][0] + INSET,
     y: ROWS[r][0] + INSET,
@@ -37,7 +58,7 @@ export const cellRect = (i: number): Rect => {
 
 // WebGL geometry (world units). / WebGL 几何（世界单位）。
 export const PW = geometry.pw;
-export const PH = geometry.pw * geometry.phRatio[0] / geometry.phRatio[1];
+export const PH = (geometry.pw * geometry.phRatio[0]) / geometry.phRatio[1];
 export const PY = geometry.py;
 export const R = geometry.r;
 export const RIN = geometry.rin;

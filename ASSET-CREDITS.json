@@ -33,12 +33,12 @@
       "license": "MIT"
     },
     {
-      "file": "Google Fonts: DM Mono, Newsreader, Oswald",
+      "file": "public/fonts/",
       "type": "font",
-      "kind": "remote-webfont",
-      "usage": "typography loaded from fonts.googleapis.com",
-      "origin": "Google Fonts",
-      "license": "SIL Open Font License 1.1 (commercial use permitted)"
+      "kind": "self-hosted",
+      "usage": "Locally hosted DM Mono, Newsreader and Oswald",
+      "origin": "https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Oswald:wght@400;500;600&display=swap",
+      "license": "SIL Open Font License 1.1; per-family license files included in public/fonts/"
     }
   ],
   "text": {

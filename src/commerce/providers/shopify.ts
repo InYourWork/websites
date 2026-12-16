@@ -1,5 +1,12 @@
 import type { CommerceProvider, AddLineInput } from "../provider";
-import type { Cart, CartLine, CheckoutResult, Money, OptionDef, Product } from "../types";
+import type {
+  Cart,
+  CartLine,
+  CheckoutResult,
+  Money,
+  OptionDef,
+  Product,
+} from "../types";
 import { CommerceError } from "../types";
 
 /** Credentials for the Shopify Storefront API. / 连接 Shopify 店面 API 所需凭据。 */
@@ -12,20 +19,26 @@ export interface ShopifyConfig {
   apiVersion?: string;
 }
 
-interface ShopifyMoney { amount: string; currencyCode: string }
-interface ShopifySelectedOption { name: string; value: string }
-interface ShopifyNode { node: Record<string, unknown> }
-interface ShopifyEdge { edges: ShopifyNode[] }
+interface ShopifyMoney {
+  amount: string;
+  currencyCode: string;
+}
+interface ShopifySelectedOption {
+  name: string;
+  value: string;
+}
+interface ShopifyNode {
+  node: Record<string, unknown>;
+}
+interface ShopifyEdge {
+  edges: ShopifyNode[];
+}
 
 /**
- * Shopify Storefront API adapter (skeleton).
- * Shopify 店面 API 适配器（骨架，已可运行）。
- *
- * Implements the `CommerceProvider` contract against the public Storefront
- * GraphQL endpoint: reads a collection, and creates / mutates / checks out a
- * cart. It is INERT unless a domain + token are supplied, so it is safe to ship
- * and flip on later purely via environment config — no UI changes required.
- * 只有提供域名与令牌才会生效，可先发布、之后仅用环境变量开启，无需改 UI。
+ * Shopify adapter implementation; application integration is incomplete.
+ * Shopify 适配器实现；应用接入尚未完成。
+ * Provider selection remains disabled until catalog, variants and checkout are verified.
+ * 完成目录、变体与结账验证前，不开放配置启用。
  */
 export class ShopifyCommerceProvider implements CommerceProvider {
   readonly id = "shopify";
@@ -53,17 +66,37 @@ export class ShopifyCommerceProvider implements CommerceProvider {
     return `https://${domain}/api/${version}/graphql.json`;
   }
 
-  private async gql<T>(query: string, variables: Record<string, unknown>): Promise<T> {
+  private async gql<T>(
+    query: string,
+    variables: Record<string, unknown>,
+  ): Promise<T> {
     const token = this.cfg.storefrontAccessToken;
     const res = await fetch(this.endpoint, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": token ?? "" },
+      headers: {
+        "Content-Type": "application/json",
+        "X-Shopify-Storefront-Access-Token": token ?? "",
+      },
       body: JSON.stringify({ query, variables }),
     });
-    if (!res.ok) throw new CommerceError("http_error", `Shopify responded ${res.status}`, true);
-    const json = (await res.json()) as { errors?: { message: string }[]; data?: T };
-    if (json.errors?.length) throw new CommerceError("graphql_error", json.errors[0].message, true);
-    if (!json.data) throw new CommerceError("empty_response", "Shopify returned no data", true);
+    if (!res.ok)
+      throw new CommerceError(
+        "http_error",
+        `Shopify responded ${res.status}`,
+        true,
+      );
+    const json = (await res.json()) as {
+      errors?: { message: string }[];
+      data?: T;
+    };
+    if (json.errors?.length)
+      throw new CommerceError("graphql_error", json.errors[0].message, true);
+    if (!json.data)
+      throw new CommerceError(
+        "empty_response",
+        "Shopify returned no data",
+        true,
+      );
     return json.data;
   }
 
@@ -86,7 +119,9 @@ export class ShopifyCommerceProvider implements CommerceProvider {
   }
 
   async createCart(): Promise<Cart> {
-    const data = await this.gql<{ cartCreate: { cart: { id: string; lines: ShopifyEdge } } }>(
+    const data = await this.gql<{
+      cartCreate: { cart: { id: string; lines: ShopifyEdge } };
+    }>(
       `mutation{ cartCreate(input:{lines:[]}){ cart{ id lines(first:100){ edges{ node{
         id merchandise{ product{ id title } title } quantity cost{ totalAmount{ amount currencyCode } } } } } } } }`,
       {},
@@ -95,7 +130,9 @@ export class ShopifyCommerceProvider implements CommerceProvider {
   }
 
   async getCart(cartId: string): Promise<Cart | null> {
-    const data = await this.gql<{ cart: { id: string; lines: ShopifyEdge } | null }>(
+    const data = await this.gql<{
+      cart: { id: string; lines: ShopifyEdge } | null;
+    }>(
       `query($id:ID!){ cart(id:$id){ id lines(first:100){ edges{ node{
         id merchandise{ product{ id title } title } quantity cost{ totalAmount{ amount currencyCode } } } } } } }`,
       { id: cartId },
@@ -105,17 +142,28 @@ export class ShopifyCommerceProvider implements CommerceProvider {
 
   async addLine(cartId: string, input: AddLineInput): Promise<Cart> {
     const merchandiseId = this.merchandiseId(input);
-    const data = await this.gql<{ cartLinesAdd: { cart: { id: string; lines: ShopifyEdge } } }>(
+    const data = await this.gql<{
+      cartLinesAdd: { cart: { id: string; lines: ShopifyEdge } };
+    }>(
       `mutation($cartId:ID!,$lines:[CartLineInput!]!){ cartLinesAdd(cartId:$cartId,lines:$lines){ cart{
         id lines(first:100){ edges{ node{
           id merchandise{ product{ id title } title } quantity cost{ totalAmount{ amount currencyCode } } } } } } } }`,
-      { cartId, lines: [{ merchandiseId, quantity: Math.max(1, input.quantity) }] },
+      {
+        cartId,
+        lines: [{ merchandiseId, quantity: Math.max(1, input.quantity) }],
+      },
     );
     return this.toCart(data.cartLinesAdd.cart);
   }
 
-  async updateLine(cartId: string, lineId: string, quantity: number): Promise<Cart> {
-    const data = await this.gql<{ cartLinesUpdate: { cart: { id: string; lines: ShopifyEdge } } }>(
+  async updateLine(
+    cartId: string,
+    lineId: string,
+    quantity: number,
+  ): Promise<Cart> {
+    const data = await this.gql<{
+      cartLinesUpdate: { cart: { id: string; lines: ShopifyEdge } };
+    }>(
       `mutation($cartId:ID!,$lines:[CartLineUpdateInput!]!){ cartLinesUpdate(cartId:$cartId,lines:$lines){ cart{
         id lines(first:100){ edges{ node{
           id merchandise{ product{ id title } title } quantity cost{ totalAmount{ amount currencyCode } } } } } } } }`,
@@ -125,7 +173,9 @@ export class ShopifyCommerceProvider implements CommerceProvider {
   }
 
   async removeLine(cartId: string, lineId: string): Promise<Cart> {
-    const data = await this.gql<{ cartLinesRemove: { cart: { id: string; lines: ShopifyEdge } } }>(
+    const data = await this.gql<{
+      cartLinesRemove: { cart: { id: string; lines: ShopifyEdge } };
+    }>(
       `mutation($cartId:ID!,$lineIds:[ID!]!){ cartLinesRemove(cartId:$cartId,lineIds:$lineIds){ cart{
         id lines(first:100){ edges{ node{
           id merchandise{ product{ id title } title } quantity cost{ totalAmount{ amount currencyCode } } } } } } } }`,
@@ -138,19 +188,35 @@ export class ShopifyCommerceProvider implements CommerceProvider {
     const cart = await this.getCart(cartId);
     if (!cart) throw new CommerceError("unknown_cart", `No cart ${cartId}`);
     let next = cart;
-    for (const line of cart.lines) next = await this.removeLine(cartId, line.id);
+    for (const line of cart.lines)
+      next = await this.removeLine(cartId, line.id);
     return next;
   }
 
   async checkout(cart: Cart): Promise<CheckoutResult> {
-    if (!cart.id) throw new CommerceError("no_cart", "Shopify checkout needs a remote cart id.");
-    const data = await this.gql<{ cartCheckoutCreate: { checkout: { webCheckoutUrl: string } | null } }>(
+    if (!cart.id)
+      throw new CommerceError(
+        "no_cart",
+        "Shopify checkout needs a remote cart id.",
+      );
+    const data = await this.gql<{
+      cartCheckoutCreate: { checkout: { webCheckoutUrl: string } | null };
+    }>(
       `mutation($cartId:ID!){ cartCheckoutCreate(input:{cartId:$cartId}){ checkout{ webCheckoutUrl } } }`,
       { cartId: cart.id },
     );
     const url = data.cartCheckoutCreate.checkout?.webCheckoutUrl;
-    if (!url) throw new CommerceError("checkout_failed", "Shopify did not return a checkout URL.", true);
-    return { ok: true, redirectUrl: url, message: "Redirecting to Shopify hosted checkout…" };
+    if (!url)
+      throw new CommerceError(
+        "checkout_failed",
+        "Shopify did not return a checkout URL.",
+        true,
+      );
+    return {
+      ok: true,
+      redirectUrl: url,
+      message: "Redirecting to Shopify hosted checkout…",
+    };
   }
 
   // ── mapping helpers ────────────────────────────────────────────────
@@ -159,18 +225,38 @@ export class ShopifyCommerceProvider implements CommerceProvider {
     // `input.selections` (size/frame) via `product.options`/`product.variants`.
     // Here we accept a pre-resolved variant id carried in selections.variantId.
     const v = input.selections.variantId;
-    if (!v) throw new CommerceError("variant_unresolved", "Shopify needs a variantId in selections.");
+    if (!v)
+      throw new CommerceError(
+        "variant_unresolved",
+        "Shopify needs a variantId in selections.",
+      );
     return v;
   }
 
-  private toMoney(m: { amount: string; currencyCode: string } | undefined): Money {
-    return { amount: Number(m?.amount ?? 0), code: (m?.currencyCode ?? "USD") as Money["code"] };
+  private toMoney(
+    m: { amount: string; currencyCode: string } | undefined,
+  ): Money {
+    return {
+      amount: Number(m?.amount ?? 0),
+      code: (m?.currencyCode ?? "USD") as Money["code"],
+    };
   }
 
-  private toProduct(n: Record<string, unknown>, fallbackIndex: number): Product {
-    const rawOptions = (n.options as { name: string; values: string[] }[]) ?? [];
-    const options: OptionDef[] = rawOptions.map((o) => ({ key: o.name.toLowerCase(), label: o.name, values: o.values }));
-    const price = this.toMoney((n.priceRange as { minVariantPrice: ShopifyMoney } | undefined)?.minVariantPrice);
+  private toProduct(
+    n: Record<string, unknown>,
+    fallbackIndex: number,
+  ): Product {
+    const rawOptions =
+      (n.options as { name: string; values: string[] }[]) ?? [];
+    const options: OptionDef[] = rawOptions.map((o) => ({
+      key: o.name.toLowerCase(),
+      label: o.name,
+      values: o.values,
+    }));
+    const price = this.toMoney(
+      (n.priceRange as { minVariantPrice: ShopifyMoney } | undefined)
+        ?.minVariantPrice,
+    );
     const img = n.featuredImage as { url?: string } | undefined;
     const publishedAt = typeof n.publishedAt === "string" ? n.publishedAt : "";
     return {

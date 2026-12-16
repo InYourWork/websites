@@ -1,21 +1,30 @@
 {
   "schemaVersion": 1,
-  "id": "gallery",
+  "id": "3d-lanterns",
   "category": "gallery",
   "name": {
     "en-US": "Lanterns · 3D candlelit gallery hall",
-    "zh-CN": "Lanterns · 3D 烛光画廊回廊"
+    "zh-CN": "Lanterns · 3D 烛光画廊回廊",
+    "ko-KR": "Lanterns · 3D 촛불 갤러리"
   },
   "description": {
-    "en-US": "A first-person three.js WebGL ring-corridor art gallery with multi-page routing: scroll/drag to walk, click a print to open a real /print/:id product page, plus /shop, /cart and /wishlist pages with Shopify-like checkout. Original demonstration content.",
-    "zh-CN": "第一人称 three.js WebGL 环形回廊画廊 + 多页面路由：滚动/拖拽走动，点击画作进入独立 /print/:id 商品页，另有 /shop、/cart、/wishlist 页面与类电商结账。原创演示内容。"
+    "en-US": "A multilingual 3D gallery with static print pages, wishlist and a local shopping bag/checkout preview. No real commerce service is connected.",
+    "zh-CN": "多语言 3D 画廊，包含静态作品页面、收藏及本地购物袋与结算预览，未接入真实交易服务。",
+    "ko-KR": "정적 작품 페이지, 위시리스트와 로컬 장바구니 및 결제 미리보기를 제공하는 다국어 3D 갤러리. 실제 거래 서비스는 연결되어 있지 않습니다."
   },
   "stack": "react-vite",
-  "contentEntry": "src/data/catalog.json",
+  "contentEntry": "src/content/locales/",
   "styleEntry": "src/styles/tokens.css",
   "outputDirectory": "dist",
-  "rendering": "client-rendered",
-  "pages": { "home": "/", "shop": "/shop", "print": "/print/:id", "cart": "/cart", "wishlist": "/wishlist" },
+  "rendering": "static-generation",
+  "pages": {
+    "home": "/",
+    "shop": "/shop/",
+    "print": "/print/:id/",
+    "cart": "/cart/",
+    "wishlist": "/wishlist/",
+    "404": "/404/"
+  },
   "features": [
     "webgl-ring-corridor",
     "click-to-focus",
@@ -24,13 +33,15 @@
     "shop-list-page",
     "wishlist-page",
     "multi-page-routing",
-    "hash-router-static-safe",
     "sheet-crop",
     "reduced-motion",
     "commerce-sdk",
-    "shopify-storefront-ready",
     "i18n-en-zh-ko",
-    "multi-currency"
+    "multi-currency",
+    "static-generation"
   ],
-  "requiredRuntimeCapabilities": []
+  "requiredRuntimeCapabilities": [],
+  "repository": "https://github.com/InYourWork/websites",
+  "branch": "templates/3d-lanterns",
+  "localeConfig": "src/content/config.json"
 }

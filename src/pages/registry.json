@@ -1,0 +1,32 @@
+[
+  {
+    "id": "home",
+    "path": "/",
+    "title": "headline"
+  },
+  {
+    "id": "shop",
+    "path": "/shop/",
+    "title": "listTitle"
+  },
+  {
+    "id": "print",
+    "path": "/print/:id/",
+    "title": "prints"
+  },
+  {
+    "id": "cart",
+    "path": "/cart/",
+    "title": "yourBag"
+  },
+  {
+    "id": "wishlist",
+    "path": "/wishlist/",
+    "title": "wishlist"
+  },
+  {
+    "id": "404",
+    "path": "/404/",
+    "title": "notFound"
+  }
+]

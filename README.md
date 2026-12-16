@@ -1,100 +1,63 @@
-# Lanterns — Haunted Hall
+# Lanterns — 3D Gallery / 3D 画廊
 
-A dark, smoky-charcoal first-person **3D curved gallery** built with **three.js (real WebGL ring corridor)**. Each art print glows from a top-only candle-light halo; warm cream type. Scroll, drag or use arrow keys to walk the passage; click a print to focus, then open its product page, add to the bag, or browse the flat LIST.
+An independent React, TypeScript, Vite and Three.js ecommerce template with a 3D gallery.
+独立的 React、TypeScript、Vite 与 Three.js 电商模板，包含 3D 画廊。
 
-一个暗色烟雾质感的**第一人称 3D 弧形画廊**，由 **three.js（真实 WebGL 环形回廊）** 构建。每张画作仅被顶部烛光光晕照亮，配暖米色字体。滚动 / 拖拽 / 方向键走动；点击画作聚焦，再打开商品页、加入购物袋，或切换到 LIST 平铺视图。
+## Run and verify / 启动与验证
 
-## Stack / 技术栈
-
-- React 19 + TypeScript (strict) + Vite; `three` for WebGL.
-  React 19 + TypeScript（严格）+ Vite；WebGL 用 `three`。
-- Static single-page output in `dist/` (client-rendered; no server, no SSR runtime).
-  产物为 `dist/` 下的静态单页（客户端渲染；无服务端、无 SSR 运行时）。
-
-## Commands / 命令
-
-```bash
-pnpm install      # or: npm install
-pnpm dev          # local dev server / 本地开发
-pnpm build        # typecheck + vite build + tests → dist/ / 构建并测试
-pnpm preview      # preview the built dist/ / 预览构建产物
-pnpm typecheck    # tsc --noEmit
-pnpm test         # node --test (non-interactive) / 非交互测试
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm format:check
+pnpm test
+pnpm typecheck
+pnpm build
+pnpm test:edits
 ```
 
-Node >= 18 is required (Node 20/22 recommended). No specific package manager is pinned — use `pnpm install` or `npm install`.
+Versions and scripts are defined in package.json. `dev` builds static pages and serves the output; rebuild after edits. Deploy only `dist/` with directory index.html support. No runtime SSR or SPA fallback is required.
+版本与命令以 package.json 为准。`dev` 构建静态页面后提供预览，修改后重新构建。仅部署 `dist/`，托管需支持目录 index.html，无需运行时 SSR 或 SPA 回退。
 
-## Structure / 结构
+## Pages and languages / 页面与语言
 
-```
-index.html                     # Vite entry, mounts src/main.tsx
-package.json  tsconfig.json  vite.config.ts
-src/
-  main.tsx  App.tsx             # mount + orchestration (DOM state, engine commands)
-  data/  catalog.json gallery.ts  # catalogue, options, sheet-crop + geometry (typed)
-  three/ engine.ts              # framework-agnostic WebGL engine (scene, pose, pick, glide, intro)
-  hooks/ useGallery.ts          # mount engine + wire pointer/wheel/key/resize
-  utils/ crop.ts                # sheet crop helper
-  commerce/                     # ★ swappable e-commerce SDK layer
-    types.ts provider.ts         #   domain model + backend contract
-    config.ts client.ts index.ts #   env config, provider factory, public entry
-    react.tsx                    #   CommerceProvider + useCommerce() hook (cart/checkout)
-    providers/local.ts           #   built-in catalog demo (default)
-    providers/shopify.ts         #   Shopify Storefront API adapter (opt-in)
-  components/ Nav Gui GalleryCanvas ProductPage PrintTile
-  pages/  GalleryPage ShopPage PrintDetailPage CartPage WishlistPage  # one route per page
-  styles/ tokens.css global.css
-public/favicon.svg  .env.example
-tests/ catalog.test.mjs structure.test.mjs commerce.test.mjs
-```
+The gallery, print list/details, wishlist, cart/checkout preview and not-found page are declared in `src/pages/registry.json`. Complete HTML is generated at build time; React hydrates interactions and mounts WebGL on the home page only. Relative assets and links support subpath deployment.
+画廊、作品列表与详情、收藏、购物袋与结算预览以及未找到页面由 `src/pages/registry.json` 声明。构建时生成完整 HTML，React 接管交互，仅首页挂载 WebGL，相对资源和链接支持子路径部署。
 
-## Multi-page routing / 多页面路由
+Dictionary filenames use full locale codes such as `en-US.json`; enabled dictionaries are loaded automatically. Configure enabled languages and the default in `src/content/config.json`. Initially English uses `/`, Chinese `/zh/`, and Korean `/ko/`. The default never gets a prefix. Language switching keeps the current page; rebuild after configuration changes. Localized titles and descriptions are generated for each page. Domain-specific canonical and sitemap configuration remains a deployment task.
+字典文件名使用 `en-US.json` 等完整语言代码，自动加载启用字典。在 `src/content/config.json` 配置启用语言和默认语言。初始英文位于 `/`，中文为 `/zh/`，韩文为 `/ko/`；默认语言不带前缀。切换语言保持当前页面，配置改变后重新构建。每页生成对应语言的标题和描述；域名相关 canonical 和 sitemap 仍需部署时配置。
 
-Split into real pages, each with its own URL, browser back/forward and shareable
-link (`react-router`, **HashRouter** so deep links survive a static host with no
-server rewrite): `/` gallery · `/shop` list (+`?q=`) · `/print/:id` detail ·
-`/cart` bag+checkout · `/wishlist` saved. The persistent top nav lives in
-`App.tsx`, shared by every page; the WebGL engine mounts only on `/`.
-按页面拆分，各有独立 URL、可前进后退、可分享（react-router + HashRouter，静态托管刷新不 404）。
+## Editing map / 修改入口
 
-## Commerce SDK / 电商 SDK
+| Task / 任务 | Entry / 入口 |
+| --- | --- |
+| Translated UI and product copy / 多语言界面和商品文案 | `src/content/locales/`, `src/content/types.ts` |
+| Branding / 品牌 | `src/content/business.json` |
+| Languages / 语言 | `src/content/config.json` |
+| Geometry, print identity/prices, option values and crop coordinates / 几何、作品身份与价格、选项值、裁切坐标 | `src/data/catalog.json`, `src/data/gallery.ts` |
+| Page registration / 页面注册 | `src/pages/registry.json`, `src/pages/components.ts` |
+| Gallery engine and input / 画廊引擎与输入 | `src/three/engine.ts`, `src/hooks/useGallery.ts` |
+| Theme and layout / 主题与布局 | `src/styles/tokens.css`, `src/styles/global.css` |
+| Assets and licenses / 素材与许可 | `public/`, `ASSET-CREDITS.json` |
+| Commerce contract and provider selection / 电商合同与后端选择 | `src/commerce/` |
 
-All buying logic — catalog, cart and checkout — lives behind one swappable
-layer in `src/commerce/`. UI components talk only to `useCommerce()`, never to a
-concrete backend, so replacing the store is a config change.
-所有下单逻辑（目录 / 购物车 / 结算）都封装在 `src/commerce/` 可替换层之后；组件只调用 `useCommerce()`，更换后端无需改 UI。
+Each print has a stable numeric string ID corresponding to its sheet cell. Preserve IDs while replacing copy. Adding artwork requires expanding the contact sheet and its crop coordinates as well as every enabled dictionary. The supplied sheet contains nine cells; crop geometry is read from the configured rows and columns. Never change option values according to the active language; translate their labels only.
+作品使用对应图集单元格的稳定数字字符串 ID，替换文案时保留 ID。新增画作需同时扩展图集、裁切坐标及各启用语言字典，现有图集含九个单元格，裁切几何读取配置中的行列。选项值不得随语言变化，仅翻译展示标签。
 
-- **Default = `local`**: runs entirely from `src/data/catalog.json`, cart in memory,
-  checkout returns a demo order. Zero setup.
-- **Shopify**: implement/enable via environment only:
+## Commerce boundary / 电商边界
 
-```bash
-# .env  (never commit real tokens; use the Storefront *public* token)
-VITE_COMMERCE_PROVIDER=shopify
-VITE_SHOPIFY_STORE_DOMAIN=your-store.myshopify.com
-VITE_SHOPIFY_STOREFRONT_TOKEN=<public-storefront-token>
-VITE_SHOPIFY_API_VERSION=2024-10
-```
+`VITE_COMMERCE_PROVIDER` selects the provider at build time. It defaults to `local`: a frontend demonstration of paper, size, signature and frame selection, a shopping bag and checkout preview. No payment is collected and no order is created. The bag and wishlist are stored locally per site path; denied storage falls back to memory.
+`VITE_COMMERCE_PROVIDER` 在构建时选择后端，默认 `local`，提供纸张、尺寸、签名、装裱选择、购物袋与结算预览。不会收款或创建订单。购物袋与收藏按站点路径保存在浏览器本地，存储被拒绝时回退内存。
 
-The adapter (`src/commerce/providers/shopify.ts`) maps the Storefront GraphQL
-cart + checkout onto the same contract. To add another backend (commercetools,
-a bespoke REST API, …), implement `CommerceProvider` and return it from
-`createCommerceProvider()` — nothing in the UI changes.
-适配层把店面 GraphQL 购物车/结算映射到同一契约；新增后端只需实现 `CommerceProvider` 并在工厂里返回。
+The Shopify integration is incomplete and is not enabled. Selecting `shopify` fails explicitly until remote catalog, variant mapping and hosted checkout are implemented and verified together. A token alone is insufficient. Never put private or Admin API credentials in Vite variables.
+Shopify 接入尚未完成，未开放使用。选择 `shopify` 会明确失败，需先共同完成并验证远程目录、变体映射和托管结算；仅配置令牌不足以启用。不得在 Vite 变量中放置私有或 Admin API 凭据。
 
-## Interactions / 交互
+All prices, artist identities and artwork descriptions are demonstration content. Currency conversion uses illustrative rates and is not a payment contract. Replace business claims with verified information before real commerce. Do not present preview results as successful orders.
+价格、艺术家身份与作品说明均为演示内容。币种转换采用示例汇率，不作为支付计价合同。真实商业使用前替换为核实后的业务资料，不将预览结果宣称为成功订单。
 
-- Walk: wheel / drag / ← → ↑ ↓. Click a print → focus glide. Click the focused print (or its "OPEN THE PRINT" pill) → product page with a flyer transition. Bag drawer, LIST grid, ESC to step back.
-  走动：滚轮 / 拖拽 / 方向键。点击画作 → 聚焦缓动；点击已聚焦画作（或其"OPEN THE PRINT"胶囊）→ 商品页并播放飞行动画。购物袋抽屉、LIST 平铺、ESC 后退。
+## Acceptance / 验收
 
-## Limitations / 限制
+Tests cover option preservation, merging, provider gating, locale completeness and generated pages. `test:edits` verifies default-language changes, removal of unused dictionaries, branding, collection additions, route changes and page registration in isolated copies. Check desktop/390px navigation, WebGL, language switching, options, bag, wishlist and subpath deployment in a browser. Static checks alone do not prove rendering or interaction quality.
+测试覆盖选项保留、合并、后端开关、多语言完整性及生成页面。`test:edits` 在隔离副本验证默认语言、移除未启用字典、品牌、新增集合内容、修改路径及注册页面。通过浏览器验收桌面/390px 导航、WebGL、语言切换、选项、购物袋、收藏和子路径部署；静态检查不等同于视觉或交互验收。
 
-- three.js, Google Fonts and the artwork contact sheet load from a CDN at runtime, so the page needs network access.
-  three.js、字体与画作贴图运行时来自 CDN，需联网。
-- The bag is managed by the commerce SDK. On the default `local` provider it is
-  in-memory only and checkout is a demo order (nothing is sent or persisted).
-  A live Shopify Storefront cart/checkout activates purely via the env vars above.
-  购物袋由电商 SDK 管理；默认 `local` 后端仅在内存中、结算为演示订单（不发送、不持久化）；按上方环境变量即可切换为真实 Shopify 购物车/结算。
-
-See `AGENTS.md` for authoring rules and `DESIGN.md` for the visual system.
-编写约束见 `AGENTS.md`，视觉规范见 `DESIGN.md`。
+Code uses MIT; preserve the copyright notices in LICENSE. Asset provenance and font licenses are separate. Authoring rules live in AGENTS.md; visual guidance lives in DESIGN.md.
+代码采用 MIT，保留 LICENSE 中的版权声明。素材来源和字体许可单独记录。工程规则见 AGENTS.md，视觉约定见 DESIGN.md。

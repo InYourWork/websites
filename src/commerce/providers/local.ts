@@ -1,6 +1,14 @@
+import { readSaved, save } from "../../content/storage";
 import catalog from "../../data/catalog.json";
 import type { CommerceProvider, AddLineInput } from "../provider";
-import type { Cart, CartLine, CheckoutResult, Money, OptionDef, Product } from "../types";
+import type {
+  Cart,
+  CartLine,
+  CheckoutResult,
+  Money,
+  OptionDef,
+  Product,
+} from "../types";
 import { CommerceError } from "../types";
 
 /** Base currency of this catalog. / 本目录基准币种。 */
@@ -8,7 +16,7 @@ const BASE: Money["code"] = "USD";
 const MAX_QTY = 9;
 const DESC_SUFFIX: string = catalog.descSuffix;
 
-/** Map catalog option groups (PascalCase) to stable lower-case keys. */
+/** Map option groups to stable keys. / 将选项组映射为稳定键。 */
 const OPTION_KEYS: Record<string, string> = {
   Paper: "paper",
   Size: "size",
@@ -31,20 +39,14 @@ function buildProducts(): Product[] {
     description: p.d + DESC_SUFFIX,
     price: { amount: p.p, code: BASE },
     options,
-    selects: ["size", "frame"],
+    selects: ["paper", "size", "signature", "frame"],
     raw: { artworkIndex: i },
   }));
 }
 
 /**
- * Local, dependency-free commerce provider.
- * 本地无依赖电商适配器。
- *
- * Drives the storefront from the bundled `catalog.json` and keeps carts in
- * memory. Behaves exactly like the previous hand-rolled bag logic
- * (merge by product + size + frame, cap quantity at 9) so the UI is unchanged,
- * while exercising the full provider contract so the code path is identical to
- * a remote backend.
+ * Local demo with validated selection snapshots persisted per site.
+ * 按站点保存经校验的规格快照；不创建订单或收取付款。
  */
 export class LocalCommerceProvider implements CommerceProvider {
   readonly id = "local";
@@ -71,6 +73,29 @@ export class LocalCommerceProvider implements CommerceProvider {
   async createCart(): Promise<Cart> {
     const cart: Cart = { id: `local-cart-${++this.seq}`, lines: [] };
     this.carts.set(cart.id, cart);
+    const saved = readSaved("bag");
+    if (Array.isArray(saved))
+      for (const raw of saved) {
+        if (
+          !raw ||
+          typeof raw !== "object" ||
+          typeof raw.productId !== "string" ||
+          !raw.selections ||
+          typeof raw.selections !== "object" ||
+          !Number.isInteger(raw.quantity) ||
+          raw.quantity < 1
+        )
+          continue;
+        try {
+          await this.addLine(cart.id, {
+            productId: raw.productId,
+            selections: raw.selections,
+            quantity: raw.quantity,
+          });
+        } catch {
+          /* Ignore stale selections. / 忽略失效选项。 */
+        }
+      }
     return this.clone(cart);
   }
 
@@ -80,34 +105,74 @@ export class LocalCommerceProvider implements CommerceProvider {
   }
 
   async addLine(cartId: string, input: AddLineInput): Promise<Cart> {
-    const cart = this.carts.get(cartId) ?? (await this.createCartRaw(cartId));
+    const cart = this.mustGet(cartId);
+    if (!Number.isInteger(input.quantity) || input.quantity < 1)
+      throw new CommerceError("invalid_quantity", "Invalid quantity");
     const product = this.product(input.productId);
-    if (!product) throw new CommerceError("unknown_product", `No product ${input.productId}`);
+    if (!product)
+      throw new CommerceError(
+        "unknown_product",
+        `No product ${input.productId}`,
+      );
 
-    const size = input.selections.size ?? product.options.find((o) => o.key === "size")?.values[0] ?? "";
-    const frame = input.selections.frame ?? product.options.find((o) => o.key === "frame")?.values[0] ?? "";
+    const size =
+      input.selections.size ??
+      product.options.find((o) => o.key === "size")?.values[0] ??
+      "";
+    const frame =
+      input.selections.frame ??
+      product.options.find((o) => o.key === "frame")?.values[0] ??
+      "";
 
+    const selections = {
+      paper: input.selections.paper ?? catalog.opts.Paper[0],
+      size,
+      signature: input.selections.signature ?? catalog.opts.Signature[0],
+      frame,
+    };
+    for (const option of product.options) {
+      if (
+        !option.values.includes(
+          selections[option.key as keyof typeof selections],
+        )
+      )
+        throw new CommerceError("invalid_option", "Unknown product option");
+    }
     const existing = cart.lines.find(
-      (l) => l.productId === input.productId && l.selections.size === size && l.selections.frame === frame,
+      (l) =>
+        l.productId === input.productId &&
+        Object.entries(selections).every(
+          ([key, value]) => l.selections[key] === value,
+        ),
     );
     if (existing) {
-      existing.quantity = Math.min(MAX_QTY, existing.quantity + Math.max(1, input.quantity));
+      existing.quantity = Math.min(
+        MAX_QTY,
+        existing.quantity + Math.max(1, input.quantity),
+      );
     } else {
       const line: CartLine = {
         id: `line-${++this.seq}`,
         productId: product.id,
         title: product.title,
-        selections: { ...input.selections, size, frame },
+        selections,
         quantity: Math.min(MAX_QTY, Math.max(1, input.quantity)),
         unitPrice: { ...product.price },
-        artworkIndex: (product.raw as { artworkIndex?: number } | undefined)?.artworkIndex,
+        artworkIndex: (product.raw as { artworkIndex?: number } | undefined)
+          ?.artworkIndex,
       };
       cart.lines.push(line);
     }
     return this.clone(cart);
   }
 
-  async updateLine(cartId: string, lineId: string, quantity: number): Promise<Cart> {
+  async updateLine(
+    cartId: string,
+    lineId: string,
+    quantity: number,
+  ): Promise<Cart> {
+    if (!Number.isInteger(quantity) || quantity < 0)
+      throw new CommerceError("invalid_quantity", "Invalid quantity");
     const cart = this.mustGet(cartId);
     const line = cart.lines.find((l) => l.id === lineId);
     if (!line) throw new CommerceError("unknown_line", `No line ${lineId}`);
@@ -130,29 +195,42 @@ export class LocalCommerceProvider implements CommerceProvider {
   }
 
   async checkout(cart: Cart): Promise<CheckoutResult> {
-    if (!cart.lines.length) throw new CommerceError("empty_cart", "Cannot check out an empty cart.");
-    const total = cart.lines.reduce((s, l) => s + l.unitPrice.amount * l.quantity, 0);
-    const orderId = `LN-${Date.now().toString(36).toUpperCase()}`;
+    if (!cart.lines.length)
+      throw new CommerceError("empty_cart", "Cannot check out an empty cart.");
+    const total = cart.lines.reduce(
+      (s, l) => s + l.unitPrice.amount * l.quantity,
+      0,
+    );
+
     return {
       ok: true,
-      orderId,
       total: { amount: total, code: BASE },
-      message: `Demo order ${orderId} created locally. Connect a Shopify Storefront API credential to place real orders.`,
+      message: "Preview complete. No order was placed.",
     };
   }
 
   // ── helpers ────────────────────────────────────────────────────────
-  private async createCartRaw(id: string): Promise<Cart> {
-    const cart: Cart = { id, lines: [] };
-    this.carts.set(id, cart);
-    return cart;
-  }
   private mustGet(cartId: string): Cart {
     const c = this.carts.get(cartId);
     if (!c) throw new CommerceError("unknown_cart", `No cart ${cartId}`);
     return c;
   }
   private clone(c: Cart): Cart {
-    return { id: c.id, lines: c.lines.map((l) => ({ ...l, selections: { ...l.selections }, unitPrice: { ...l.unitPrice } })) };
+    save(
+      "bag",
+      c.lines.map(({ productId, selections, quantity }) => ({
+        productId,
+        selections,
+        quantity,
+      })),
+    );
+    return {
+      id: c.id,
+      lines: c.lines.map((l) => ({
+        ...l,
+        selections: { ...l.selections },
+        unitPrice: { ...l.unitPrice },
+      })),
+    };
   }
 }
