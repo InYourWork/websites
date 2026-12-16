@@ -93,6 +93,14 @@ function scrollEngine() {
   };
 }
 
+/* Animate plain integers only; preserve formatted or textual business values.
+   仅对普通整数做动效，保留格式化数值与业务文本。 */
+export function counterTarget(value: string): number | null {
+  if (!/^(?:0|[1-9]\d*)$/.test(value)) return null;
+  const target = Number(value);
+  return Number.isSafeInteger(target) ? target : null;
+}
+
 /* Count up when the element enters the viewport. 进入视口后数字滚动。 */
 function counters(): Cleanup {
   const items = Array.from(
@@ -105,14 +113,15 @@ function counters(): Cleanup {
         if (!entry.isIntersecting) continue;
         observer.unobserve(entry.target);
         const el = entry.target as HTMLElement;
-        const target = parseInt(el.dataset.count || "0", 10);
-        const format = (value: number) =>
-          target >= 10000 ? value.toLocaleString("en-US") : String(value);
+        const original = el.dataset.count ?? "";
+        const target = counterTarget(original);
+        if (target === null) continue;
         const start = performance.now();
         const step = (now: number) => {
           const p = Math.min(1, (now - start) / 1400);
           const eased = 1 - Math.pow(1 - p, 3);
-          el.textContent = format(Math.round(target * eased));
+          el.textContent =
+            p === 1 ? original : String(Math.round(target * eased));
           if (p < 1) requestAnimationFrame(step);
         };
         requestAnimationFrame(step);
@@ -252,9 +261,15 @@ function reveals(): Cleanup {
 
 export function initMotion(): Cleanup {
   if (typeof window === "undefined") return () => {};
-  document.documentElement.classList.add("js-motion");
   if (reducedMotion()) return () => {};
+  document.documentElement.classList.add("js-motion");
   marquees();
-  const cleanups = [reveals(), scrollEngine(), counters(), magnetic(), cursor()];
+  const cleanups = [
+    reveals(),
+    scrollEngine(),
+    counters(),
+    magnetic(),
+    cursor(),
+  ];
   return () => cleanups.forEach((fn) => fn());
 }

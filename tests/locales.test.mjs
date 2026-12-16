@@ -7,6 +7,12 @@ const read = async (name) =>
     await readFile(new URL(`../src/content/${name}`, import.meta.url), "utf8"),
   );
 const config = await read("config.json");
+const registry = JSON.parse(
+  await readFile(
+    new URL("../src/pages/registry.json", import.meta.url),
+    "utf8",
+  ),
+);
 const baseline = await read(`locales/${config.defaultLocale}.json`);
 function shape(value) {
   if (Array.isArray(value)) return value.map(shape);
@@ -50,7 +56,10 @@ test("default locale has no prefix and other locales retain page paths", () => {
           "collection",
           collection.id,
         );
-        assert.equal(path, `${prefix}collections/${collection.id}/`);
+        assert.equal(
+          path,
+          `${prefix}${registry.find((page) => page.id === "collection").path.replace("{id}", collection.id)}`,
+        );
         assert.equal(
           rootPrefix(path),
           "../".repeat(path.split("/").filter(Boolean).length),

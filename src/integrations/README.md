@@ -1,113 +1,33 @@
-# Backend SDK integration / 后端 SDK 接入说明
+# Backend SDK / 后端 SDK
 
-This site is a **static design study**: the deployed runtime has no server, no
-form backend, and no storage. This folder is the single seam where a **real
-backend SDK** will be plugged in later — without touching any section component.
-本站是**静态设计研究**：部署运行时无服务端、无表单后端、无存储。本目录是后续接入**真实后端 SDK** 的唯一接缝——无需改动任何区块组件。
+The static template has no backend by default. The contact form reports offline until a real SDK is enabled; it never simulates successful submissions.
+静态模板默认无后端。启用真实 SDK 前，联系表单显示离线状态，不模拟提交成功。
 
-## Files / 文件
+## Configure before mounting / 挂载前配置
 
-- `sdk.js` + `sdk.d.ts` — framework-agnostic runtime registry + the `BackendSdk`
-  contract. Resolves an SDK lazily on every `getSdk()` call.
-  与框架无关的运行时注册表 + `BackendSdk` 契约，每次 `getSdk()` 惰性解析。
-- `SdkProvider.tsx` — React context, `useSdk()` and `useTrack()` hooks. Server
-  render and first hydration paint both report `ready: false` so there is **no
-  hydration mismatch**; readiness is probed only after mount.
-  React 上下文与 `useSdk()` / `useTrack()` 钩子。服务端渲染与首次水合均报
-  `ready: false`，**不会水合错位**；仅在挂载后探测就绪。
-- `business.json → sdk` — the configuration switch the backend team owns.
-  由后端团队拥有的配置开关。
+Implement `BackendSdk` from `sdk.d.ts`: `isBackend: true`, `ready()` and `submitLead()` are required. `ready()` can be synchronous or asynchronous; a rejection means unavailable. Analytics is optional.
+实现 `sdk.d.ts` 的 `BackendSdk`：必须提供 `isBackend: true`、`ready()` 和 `submitLead()`。就绪检查支持同步或异步，拒绝视为不可用。埋点可选。
 
-## The contract / 契约
-
-An implementation must satisfy `BackendSdk` (see `sdk.d.ts`). Only
-`submitLead` is required; `ready`, `track`, `getContent` are optional and the UI
-feature-detects them. A real backend **must** set `isBackend: true` — the neutral
-default object deliberately does not, so the study can never fake a response.
-实现需满足 `BackendSdk`（见 `sdk.d.ts`）。仅 `submitLead` 必需；`ready`、`track`、
-`getContent` 可选，UI 会先做特性探测。真实后端**必须**设置 `isBackend: true`——中性默认
-对象刻意不设，因此研究态永不伪造响应。
-
-## How to wire it up (pick one) / 三种接入方式（任选其一）
-
-**1. Bundled module (recommended, typed) / 打包模块（推荐，带类型）**
+Before mounting React, call `configureSdk(implementation)` or expose the implementation on the global key configured by `business.sdk.globalKey`. Enable `business.sdk.enabled` explicitly and rebuild. The provider probes once after mounting; late injection requires a reload. `getContent` is reserved and is not applied by the template.
+React 挂载前调用 `configureSdk(implementation)`，或将实现放到 `business.sdk.globalKey` 配置的全局键。显式开启 `business.sdk.enabled` 并重新构建。Provider 挂载后只探测一次，延迟注入需重新加载。`getContent` 为预留接口，模板不会自动应用。
 
 ```ts
-import { configureSdk } from "./integrations/sdk.js";
-import { createBackendSdk } from "@your-org/backend-sdk"; // your npm package
+import { configureSdk, type BackendSdk } from "./integrations/sdk.js";
 
-configureSdk(
-  createBackendSdk({ apiBase: import.meta.env.VITE_API_BASE /* ... */ }),
-);
-// then set business.json -> sdk.enabled = true
+const sdk: BackendSdk = {
+  isBackend: true,
+  ready: () => true,
+  async submitLead(lead) {
+    const response = await fetch("https://your-api.example/leads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(lead),
+    });
+    return { ok: response.ok };
+  },
+};
+configureSdk(sdk);
 ```
 
-**2. Runtime global injection (no rebuild) / 运行时全局注入（无需重建）**
-
-Load the backend bundle **before** the app module and attach it to the global:
-
-```html
-<script src="https://cdn.example.com/overrand-sdk.js"></script>
-<script>
-  window.__OVERRAND_SDK__ = window.OverrandSdk; // must match sdk.globalKey
-</script>
-```
-
-`getSdk()` resolves it lazily. Keep `business.sdk.globalKey` consistent with the
-key you set. `getSdk()` 会惰性解析。请与 `business.sdk.globalKey` 保持一致。
-
-**3. Programmatic at runtime / 运行时编程注入**
-
-```ts
-import { configureSdk } from "./integrations/sdk.js";
-configureSdk(mySdkInstance); // configureSdk(null) to reset
-```
-
-## Enabling / 启用
-
-The master switch is `business.json → sdk.enabled` (currently **false**). While
-it is `false` the Contact form is an honest prototype: submissions are prevented
-and the UI states nothing is sent, stored, or promised. Flip it to `true` once a
-backend SDK is attached, and the same form calls `submitLead`.
-总开关是 `business.json → sdk.enabled`（当前为 **false**）。为 `false` 时，联系表单是诚实
-的原型：提交被阻止，UI 明确“未发送、不留存、不承诺”。接入后端 SDK 后置为 `true`，同一表单即
-会调用 `submitLead`。
-
-## Reference implementation (copy, adapt, do not import as-is)
-参考实现（复制后改造，勿直接导入）
-
-```ts
-import type { BackendSdk, ContactLead, LeadResult } from "./sdk.js";
-
-export function createBackendSdk({ apiBase }: { apiBase: string }): BackendSdk {
-  return {
-    isBackend: true,
-    mode: "rest",
-    ready: () => Boolean(apiBase),
-    async submitLead(lead: ContactLead): Promise<LeadResult> {
-      const res = await fetch(`${apiBase}/leads`, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify(lead),
-      });
-      return res.ok ? { ok: true } : { ok: false, code: String(res.status) };
-    },
-    track(event, props) {
-      navigator.sendBeacon?.(`${apiBase}/events`, JSON.stringify({ event, props }));
-    },
-  };
-}
-```
-
-## Guardrails / 护栏
-
-- No credentials, personal data, or session tokens are introduced by the seam.
-  接缝不引入任何凭据、个人数据或会话令牌。
-- `submitLead` input (`email`) must be re-validated **server-side**; the client
-  value is untrusted. `submitLead` 入参（`email`）必须由服务端重新校验；客户端值不可信。
-- All SDK capabilities are optional at the call site; the static build must keep
-  working with no SDK present. 所有 SDK 能力在调用处均为可选；无 SDK 时静态构建必须照常工作。
-- `template.json.requiredRuntimeCapabilities` must stay `[]` (verified by tests):
-  this is a client-side seam, not a declared backend requirement.
-  `template.json.requiredRuntimeCapabilities` 必须保持 `[]`（测试校验）：这是客户端接缝，
-  而非声明的后端运行时依赖。
+Replace the example URL with a real endpoint and implement its response contract. Validate email and authorization on the backend; never put service credentials in browser code. The endpoint must support the site's origin. Update consent text to match the actual data handling before enabling submissions.
+将示例地址替换为真实接口并实现其响应合同。后端必须校验邮箱与权限，浏览器代码不得包含服务凭据。接口须支持站点来源。开启提交前，根据真实数据处理方式修改告知文案。

@@ -1,17 +1,19 @@
 {
   "schemaVersion": 1,
-  "id": "brand",
+  "id": "scout-motors-recreation",
   "category": "brand",
   "name": {
     "en-US": "OVERRAND · Motion brand concept study",
-    "zh-CN": "OVERRAND · 动效品牌概念研究"
+    "zh-CN": "OVERRAND · 动效品牌概念研究",
+    "ko-KR": "OVERRAND · 모션 브랜드 콘셉트"
   },
   "description": {
     "en-US": "A motion-first brand concept study for OVERRAND, a fictional all-electric off-road marque: kinetic hero type, pinned horizontal archive, heritage timeline and the Wayfarer/Basalt concept lineup. Original demonstration content.",
-    "zh-CN": "为虚构的纯电越野品牌 OVERRAND 打造的动效优先概念研究：动能首屏大字、横向钉住档案、传承时间线与 Wayfarer/Basalt 概念车系。全部为原创演示内容。"
+    "zh-CN": "为虚构的纯电越野品牌 OVERRAND 打造的动效优先概念研究：动能首屏大字、横向钉住档案、传承时间线与 Wayfarer/Basalt 概念车系。全部为原创演示内容。",
+    "ko-KR": "가상의 전기 오프로드 브랜드를 위한 다국어 정적 사이트. 차량 목록과 상세, 브랜드 이야기, 스크롤 모션 및 선택적 문의 SDK를 제공합니다."
   },
   "repository": "https://github.com/InYourWork/websites",
-  "branch": "templates/brand",
+  "branch": "templates/scout-motors-recreation",
   "stack": "react-vite",
   "contentEntry": "src/content/locales/",
   "styleEntry": "src/styles/tokens.css",
@@ -27,7 +29,6 @@
     "scroll-motion"
   ],
   "requiredRuntimeCapabilities": [],
-  "designReference": "https://designmd.ai/chef/marblecrest",
   "localeConfig": "src/content/config.json",
   "pages": {
     "home": "/",

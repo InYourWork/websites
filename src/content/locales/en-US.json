@@ -252,7 +252,7 @@
       "submit": "Request early access",
       "offline": "Offline design study — no backend is connected, so this is not sent and nothing is stored or promised.",
       "sending": "Sending…",
-      "success": "Thanks — a real backend would confirm your place here.",
+      "success": "Your request has been submitted.",
       "error": "Something went wrong. Please try again later.",
       "consent": "Prototype only. Your entry stays in this browser session and is never transmitted without a connected backend."
     },

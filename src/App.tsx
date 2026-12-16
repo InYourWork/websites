@@ -11,17 +11,17 @@ export function App() {
   return (
     <SdkProvider>
       <div id="top">
-      <a className="skip-link" href="#main">
-        {site.ui.skip}
-      </a>
-      <div id="scroll-progress" aria-hidden="true">
-        <div className="bar" />
-      </div>
-      <Header />
-      <main id="main">
-        <Page />
-        <Contact />
-      </main>
+        <a className="skip-link" href="#main">
+          {site.ui.skip}
+        </a>
+        <div id="scroll-progress" aria-hidden="true">
+          <div className="bar" />
+        </div>
+        <Header />
+        <main id="main">
+          <Page />
+          <Contact />
+        </main>
       </div>
     </SdkProvider>
   );

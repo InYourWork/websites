@@ -5,7 +5,11 @@ import { site, asset } from "../content";
    the section stays in view; collapses to a column on small screens.
    钉住式横向档案：照片与章节卡随滚动横向推进；窄屏折叠为纵向。 */
 export function Archive() {
-  const chapters = [site.heritage.timeline[1], site.heritage.timeline[2], site.heritage.timeline[3]];
+  const chapters = [
+    site.heritage.timeline[1],
+    site.heritage.timeline[2],
+    site.heritage.timeline[3],
+  ];
   return (
     <section className="archive" id="archive" aria-labelledby="archive-title">
       <div className="container archive-intro">

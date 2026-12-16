@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { site, business, locale } from "../content";
 import { useSdk, useTrack } from "../integrations/SdkProvider";
 import { Arrow } from "../components/Arrow";
@@ -9,6 +9,7 @@ export function Contact() {
   const email: string | null = business.email;
   const { backend, ready } = useSdk();
   const track = useTrack();
+  const submitting = useRef(false);
   const [value, setValue] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const copy = site.contact.form;
@@ -17,10 +18,12 @@ export function Contact() {
     /* The browser submit is always suppressed: this study has no form backend.
        始终阻止浏览器提交：本研究没有表单后端。 */
     event.preventDefault();
+    if (submitting.current) return;
     if (!ready || !backend?.submitLead) {
       setStatus("offline");
       return;
     }
+    submitting.current = true;
     setStatus("sending");
     try {
       const result = await backend.submitLead({
@@ -32,6 +35,8 @@ export function Contact() {
       track("contact_submit", { ok: result.ok, code: result.code });
     } catch {
       setStatus("error");
+    } finally {
+      submitting.current = false;
     }
   };
 
@@ -58,7 +63,6 @@ export function Contact() {
               className="lead-form"
               onSubmit={onSubmit}
               data-ready={ready ? "true" : "false"}
-              noValidate
             >
               <label className="lead-label" htmlFor="lead-email">
                 {copy.label}
@@ -70,9 +74,11 @@ export function Contact() {
                   type="email"
                   autoComplete="email"
                   required
+                  disabled={status === "sending"}
                   placeholder={copy.emailPlaceholder}
                   value={value}
                   onChange={(event) => {
+                    if (submitting.current) return;
                     setValue(event.target.value);
                     if (status !== "idle") setStatus("idle");
                   }}

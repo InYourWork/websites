@@ -9,8 +9,10 @@
   --color-soft: #121411;
   --color-tint: #1a1c18;
   --font-sans: "Archivo", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-display: "Archivo", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-display:
+    "Archivo", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono:
+    "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --width-page: 1440px;
   --gutter: clamp(20px, 5vw, 88px);
   --space-section: clamp(80px, 10vw, 170px);

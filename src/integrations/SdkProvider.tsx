@@ -10,6 +10,7 @@ import { business } from "../content";
 import {
   getSdk,
   isSdkReady,
+  trackSafely,
   setSdkGlobalKey,
   type BackendSdk,
 } from "./sdk.js";
@@ -38,20 +39,17 @@ export function SdkProvider({ children }: { children: ReactNode }) {
        The switch defaults off; flip business.sdk.enabled when the SDK ships.
        开关默认关闭，SDK 就绪后置 business.sdk.enabled 为 true。 */
     const sdkConfig = business.sdk ?? {};
-    if (sdkConfig.enabled === false) return;
+    if (sdkConfig.enabled !== true) return;
     if (sdkConfig.globalKey) setSdkGlobalKey(sdkConfig.globalKey);
     const sdk = getSdk();
-    if (!isSdkReady(sdk)) return;
-    const backend = sdk as BackendSdk;
-    const apply = (value: boolean) =>
-      setState((prev) =>
-        prev.ready === value && prev.backend === backend
-          ? prev
-          : { backend, ready: value },
-      );
-    const probe = backend.ready();
-    if (typeof probe === "boolean") apply(probe);
-    else Promise.resolve(probe).then(apply).catch(() => apply(false));
+    let active = true;
+    void isSdkReady(sdk).then((ready) => {
+      if (active && ready)
+        setState({ backend: sdk as BackendSdk, ready: true });
+    });
+    return () => {
+      active = false;
+    };
   }, []);
   return <SdkContext.Provider value={state}>{children}</SdkContext.Provider>;
 }
@@ -67,10 +65,9 @@ export function useSdk(): SdkState {
 export function useTrack() {
   const { backend, ready } = useSdk();
   return useMemo(
-    () =>
-      (event: string, props?: Record<string, unknown>) => {
-        if (ready && backend?.track) backend.track(event, props);
-      },
+    () => (event: string, props?: Record<string, unknown>) => {
+      if (ready) void trackSafely(backend, event, props);
+    },
     [backend, ready],
   );
 }

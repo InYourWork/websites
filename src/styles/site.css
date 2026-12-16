@@ -1431,3 +1431,28 @@ body::after {
     aspect-ratio: 16 / 10;
   }
 }
+
+/* Keep the full archive reachable without scroll animation.
+   无滚动动效时仍可查看完整档案。 */
+html:not(.js-motion) .gallery-pin {
+  height: auto;
+}
+html:not(.js-motion) .gallery-view {
+  position: static;
+  height: auto;
+  overflow: visible;
+  padding-block: 40px;
+}
+html:not(.js-motion) .gallery-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  width: 100%;
+  gap: 48px;
+}
+html:not(.js-motion) .gallery-track > * {
+  width: 100%;
+  min-width: 0;
+}
+html:not(.js-motion) .gallery-progress {
+  display: none;
+}

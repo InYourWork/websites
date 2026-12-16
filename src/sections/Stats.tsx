@@ -1,15 +1,5 @@
 import { site } from "../content";
 
-/* Count-up stat band. 数字滚动数据带。 */
-const format = (value: string) => {
-  const target = parseInt(value, 10);
-  return Number.isNaN(target)
-    ? value
-    : target >= 10000
-      ? target.toLocaleString("en-US")
-      : String(target);
-};
-
 export function Stats() {
   return (
     <section className="stats" id="pioneers" aria-labelledby="stats-title">
@@ -27,7 +17,7 @@ export function Stats() {
                 {item.prefix && (
                   <span className="stat-prefix">{item.prefix}</span>
                 )}
-                <span data-count={item.value}>{format(item.value)}</span>
+                <span data-count={item.value}>{item.value}</span>
                 {item.suffix && (
                   <span className="stat-suffix">{item.suffix}</span>
                 )}

@@ -32,6 +32,15 @@ try {
   }
   await symlink(resolve("node_modules"), join(fixture, "node_modules"), "dir");
   const config = await readJson("src/content/config.json");
+  config.defaultLocale =
+    config.locales.find((entry) => entry.code !== config.defaultLocale)?.code ??
+    config.defaultLocale;
+  await writeJson("src/content/config.json", config);
+  const alternate = spawnSync("pnpm", ["build"], {
+    cwd: fixture,
+    encoding: "utf8",
+  });
+  assert.equal(alternate.status, 0, `${alternate.stdout}\n${alternate.stderr}`);
   const language = config.defaultLocale;
   config.locales = config.locales.filter((entry) => entry.code === language);
   await writeJson("src/content/config.json", config);
@@ -54,6 +63,8 @@ try {
   await writeJson(contentPath, content);
   await writeJson("src/content/business.json", { email: "hello@example.com" });
   const registry = await readJson("src/pages/registry.json");
+  registry.find((page) => page.id === "collections").path = "lineup/";
+  registry.find((page) => page.id === "collection").path = "vehicles/{id}/";
   registry.push({
     id: "about",
     path: "about/",
@@ -83,10 +94,11 @@ export function AboutPage() { return <section><h1>{site.story.title}</h1><p>{sit
   const homepage = await readFile(join(fixture, "dist/index.html"), "utf8");
   assert.ok(homepage.includes("mailto:hello@example.com"));
   const collection = await readFile(
-    join(fixture, "dist/collections/index.html"),
+    join(fixture, "dist/lineup/index.html"),
     "utf8",
   );
   assert.ok(collection.includes("Authoring fixture"));
+  assert.ok(collection.includes("../vehicles/added-collection/"));
   assert.ok(collection.includes(`<h1>${content.collections.pageTitle}</h1>`));
   assert.ok(
     (await readFile(join(fixture, "dist/about/index.html"), "utf8")).includes(
@@ -96,7 +108,7 @@ export function AboutPage() { return <section><h1>{site.story.title}</h1><p>{sit
   assert.ok(
     (
       await readFile(
-        join(fixture, "dist/collections/added-collection/index.html"),
+        join(fixture, "dist/vehicles/added-collection/index.html"),
         "utf8",
       )
     ).includes("Added collection"),

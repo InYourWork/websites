@@ -4,7 +4,11 @@ import { site, asset } from "../content";
    传承章节：巨型描边年份、宽幅档案影像带与时间线。 */
 export function Heritage() {
   return (
-    <section className="heritage" id="heritage" aria-labelledby="heritage-title">
+    <section
+      className="heritage"
+      id="heritage"
+      aria-labelledby="heritage-title"
+    >
       <div className="container heritage-intro">
         <div>
           <p className="heritage-year" data-reveal>

@@ -63,8 +63,26 @@ export function configureSdk(sdk) {
 
 /* True only when a real backend SDK is attached (not the neutral default).
    仅在真实后端 SDK 已接入（非中性默认）时为真。 */
-export function isSdkReady(sdk = getSdk()) {
-  return Boolean(sdk && sdk.isBackend && typeof sdk.ready === "function"
-    ? sdk.ready()
-    : false);
+export async function isSdkReady(sdk = getSdk()) {
+  if (
+    sdk?.isBackend !== true ||
+    typeof sdk.ready !== "function" ||
+    typeof sdk.submitLead !== "function"
+  )
+    return false;
+  try {
+    return (await sdk.ready()) === true;
+  } catch {
+    return false;
+  }
+}
+
+/* Analytics must never change the outcome of a business submission.
+   埋点不得改变业务提交结果。 */
+export async function trackSafely(sdk, event, props) {
+  try {
+    await sdk?.track?.(event, props);
+  } catch {
+    /* Optional analytics failure is non-blocking. 可选埋点失败不阻断业务。 */
+  }
 }

@@ -45,7 +45,7 @@ export interface BackendSdk {
   /** Required: submit a contact lead. 必需：提交联系线索。 */
   submitLead(lead: ContactLead): Promise<LeadResult> | LeadResult;
   /** Optional analytics hook. 可选埋点。 */
-  track?(event: string, props?: Record<string, unknown>): void;
+  track?(event: string, props?: Record<string, unknown>): void | Promise<void>;
   /** Optional remote copy override merged over local dictionaries.
       可选：覆盖本地文案的远端内容。 */
   getContent?(locale: string): Promise<Record<string, unknown>>;
@@ -66,10 +66,8 @@ export declare const unavailableSdk: Readonly<UnavailableSdk>;
 export declare const SDK_GLOBAL_KEY: "__OVERRAND_SDK__";
 export declare function setSdkGlobalKey(key: string): string;
 export declare function getSdk(): AnySdk;
-export declare function configureSdk(
-  sdk: BackendSdk | null,
-): AnySdk;
-export declare function isSdkReady(sdk?: AnySdk): boolean;
+export declare function configureSdk(sdk: BackendSdk | null): AnySdk;
+export declare function isSdkReady(sdk?: AnySdk): Promise<boolean>;
 
 declare global {
   interface Window {
@@ -78,3 +76,9 @@ declare global {
     __OVERRAND_SDK__?: BackendSdk;
   }
 }
+
+export declare function trackSafely(
+  sdk: BackendSdk | null,
+  event: string,
+  props?: Record<string, unknown>,
+): Promise<void>;
