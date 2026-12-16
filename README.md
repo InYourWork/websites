@@ -10,7 +10,10 @@ code is split into a data layer, a three.js scene engine, a static DOM shell, an
 mount — with all models vendored locally so there is **no runtime CDN dependency** for meshes.
 
 ## Highlights
-- **Four-state navigation** `hero → browse → list → detail`, unified easing on one `poseT` timeline.
+- **Multi-page routing** (hash router): Home `#/`, Browse `#/browse`, Product list `#/shop`,
+  Product detail `#/product/:key`, Cart `#/cart`, Checkout `#/checkout` — each is its own
+  addressable page (forward/back, direct refresh) while the 3D scene stays resident and never reloads.
+- **Hero pose** `hero → browse` unified easing on one `poseT` timeline.
 - **Grounded 3D products**: per-product raycast hover (only the pointed product lifts), contact
   shadows glued to the floor, no whole-cluster horizontal drift on mouse-move.
 - **Click-to-add** with an arcing fly-to-basket token, live cart drawer, quantities, totals.
@@ -21,7 +24,7 @@ mount — with all models vendored locally so there is **no runtime CDN dependen
 
 ## Tech
 - Vite + React 18 + TypeScript. `three@0.160.0`. No backend (preview/demo only).
-- Fonts: Google Fonts (Lora, Geist) with local fallbacks. Models: local `.glb`.
+- Fonts: Google Fonts (Lora, Geist) with local fallbacks. Models: base64-inlined `.glb`.
 
 ## Project layout
 ```
@@ -33,12 +36,12 @@ src/
   App.tsx                  # injects DOM shell, boots the scene engine
   appMarkup.ts             # hero DOM shell (nav / canvas / overlays / checkout)
   styles/global.css        # all styling (ported from the original <style>)
+  router.ts                # hash router: #/, #/browse, #/shop, #/product/:key, #/cart, #/checkout
   three/
     HeroScene.ts           # WebGL engine: renderer, calibration, pose timeline,
                            #   hover springs, fly-to-cart, detail renderer, image gen
     data.ts                # PRODUCTS / CUT_POSE / DESCRIPTIONS / SHIPPING / PAYMENTS
     models.ts              # GLB url map (bundled via ?url)
-  assets/models/*.glb      # 5 vendored product models
 WEBSITE.md                 # engineering handoff notes
 ```
 
@@ -52,8 +55,8 @@ npm run preview   # serve the built dist/
 
 ## Swap the catalogue
 All products, prices, mockup pixel-bounds, labels and copy live in `src/three/data.ts`.
-Point `glb:` at your own model URLs (or move files into `src/assets/models/` and rewire
-`src/three/models.ts`). `name` is a string; `label` is a `[title, type]` pair.
+Point `glb:` at your own model data URLs, or regenerate `src/three/models-bundle.js` from
+your `.glb` files as base64 (`models.ts` re-exports it). `name` is a string; `label` is a `[title, type]` pair.
 
 ## Limitations
 - Checkout is a client-side demo: nothing is transmitted, persisted, or charged.

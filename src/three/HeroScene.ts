@@ -6,6 +6,11 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { MODEL_URLS } from './models';
 import { PRODUCTS, CUT_POSE, DESCRIPTIONS, SHIPPING, PAYMENTS } from './data';
+import { go, startRouter, parseHash, setTitle, bindTitleResolver } from '../router';
+import { bootI18n, applyI18n, setLang, getLang, t, prod, onLangChange, LANGS } from './i18n';
+// Backend integration seam (in-memory until a real endpoint is configured in sdk.js).
+// In-memory until an endpoint is configured in sdk.js; never sent or persisted.
+import { getSdk } from '../integrations/sdk';
 
 export function initEmberWick() {
   if ((window as any).__EW_INIT__) return; (window as any).__EW_INIT__ = true;
@@ -15,20 +20,38 @@ const FRAME_W = 1440, FRAME_H = 900;
 // Products must stay grounded: no x/z tilt and no vertical offset, otherwise a
 // tilted cylinder lifts its base off the floor and reads as "floating".
 // Only yaw (ry) and horizontal/depth scatter are kept for an editorial feel.
-// 商品必须落地：去掉绕 x/z 的倾斜与竖直偏移，否则圆柱会抬离地面看起来像飘着。
-// 只保留绕竖直轴的转向(ry)与水平/纵深错落，维持编辑感。
+// Products must stay grounded: no x/z tilt or vertical offset, or a tilted
+// cylinder lifts off the floor and reads as floating. Keep only yaw (ry) and
+// horizontal/depth scatter for an editorial feel.
 
 // ===== STATE =====
 let frame = { x:0, y:0, w:0, h:0, s:1 };
-// view: 'hero' | 'browse' | 'list' | 'detail'  — 四态单向流程
+// view: 'hero' | 'browse' | 'list' | 'detail'  — four-state one-way flow
 let view = 'hero';
 let transitioning = false;
 let poseT = 1;        // 0 = centered (browse), 1 = shifted-right (hero)
 let poseAnim = null;  // {from,to,t0,dur,e1,e2} pose transition timeline
 let currentIdx = 1; // fig default
 let basketCount = 0;
-let colT = 0, colC = 0;
-let scrollVel = 0; // inertia velocity for sideways browsing / 横向浏览惯性速度
+
+// Featured "quiet evening" set shown statically on the FIRST screen. Chosen as a
+// CONTIGUOUS run in the row so hiding the others leaves no interior gap and needs
+// no re-spacing (which previously made the hero transition look jumpy).
+// Two screens on ONE short horizontal axis: the copy screen (hero) and the
+// add-to-cart screen (browse). A single left/right swipe pans by exactly one panel
+// and switches screens — there is no long carousel, so products can never be
+// scrolled out of frame. Both screens show the FULL product row.
+// The two screens share one short axis: copy (hero) and add-to-cart (browse).
+// One step left/right switches them; it is not a long carousel, so products
+// never leave the frame, and both screens show the full catalogue.
+const COL_STEP = 260;      // one-panel travel (frame px) between the two screens
+const HERO_COL = -COL_STEP;
+const BROWSE_COL = 0;      // browse parks the row centred (poseT = 0)
+
+let colT = HERO_COL, colC = HERO_COL; // boot on the copy screen (poseT=1)
+let scrollVel = 0; // inertia velocity for sideways browsing
+// Horizontal pan tuning: step per arrow key.
+// Horizontal pan: each arrow key moves one step.
 let scrollUnlocked = false;
 let hoverKey = null, hoverSpring = {};
 let mouse = { x: 0, y: 0 };
@@ -61,7 +84,8 @@ const envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environment = envMap;
 // r163+ applies this automatically; on three 0.160 it is ignored, so each
 // procedural material below sets envMapIntensity explicitly.
-// r163+ 会自动应用该属性；three 0.160 会忽略它，因此下列程序化材质显式设置 envMapIntensity。
+// r163+ applies this automatically; three 0.160 ignores it, so procedural
+// materials below set envMapIntensity explicitly.
 scene.environmentIntensity = 0.3;
 
 // Lights
@@ -105,7 +129,8 @@ function solveCalibration(box) {
     return FRAME_H / (2 * d * tanHalf);
   };
   // Calibration works in frame pixels, so the viewport offset must not be active.
-  // 标定基于 1440×900 帧像素，计算期间必须清除视口偏移，否则投影结果会偏移。
+  // Calibration is in 1440x900 frame pixels; the viewport offset must be
+// cleared during projection or the result shifts.
   camera.clearViewOffset();
   const savedAspect = camera.aspect;
   camera.aspect = FRAME_W / FRAME_H;
@@ -133,7 +158,7 @@ function solveCalibration(box) {
   // Offset: ndcX maps from center
   const offsetX = ndcX * Math.tan(6.5 * Math.PI / 180) * camera.aspect * (camera.position.z - z);
   // Restore camera state used by the live view.
-  // 恢复实时视图所需的相机状态。
+  // Restore the camera state needed for the live view.
   camera.aspect = savedAspect;
   camera.updateProjectionMatrix();
   updateScale();
@@ -185,7 +210,7 @@ function createLabelTexture(lines, w, h) {
   ctx.fillStyle = '#1C1305';
   ctx.textAlign = 'center';
   // Fit the wordmark inside the label instead of letting it clip at both ends.
-  // 让商标宽度自适应标签，避免两端被裁切。
+  // Fit label width so the mark is not cropped at either end.
   const maxTextW = w * 0.84;
   let nameFs = h * 0.27;
   ctx.font = `500 ${nameFs}px Lora, serif`;
@@ -238,7 +263,7 @@ function createContactShadow(r) {
 // ===== SCENE BUILD =====
 let productCalib = {};
 // Pixels per unit at the product row depth; filled after calibration.
-// 产品所在深度下的每单位像素数，标定后写入。
+// Pixels per world unit at product depth; written after calibration.
 let PPU = 900;
 const loader = new GLTFLoader();
 loader.setMeshoptDecoder(MeshoptDecoder);
@@ -386,7 +411,7 @@ function buildProducts(gltfResults) {
     clusterGroup.add(group);
   }
   // Average pixels-per-unit across the row; used for frame-pixel offsets.
-  // 整行的平均每单位像素数，供帧像素位移换算使用。
+  // Row-average pixels per unit, used to convert frame-pixel offsets.
   const calibs = Object.values(productCalib);
   if (calibs.length) PPU = calibs.reduce((a, c) => a + c.ppU, 0) / calibs.length;
 }
@@ -406,7 +431,7 @@ function calibrateSphere(cxPx, bottomPx, rPx) {
   let x = ndcX * Math.tan(6.5 * Math.PI / 180) * camera.aspect * (camera.position.z - z);
   const y = r;
   // Correct once so the projected centre lands on the mockup centre.
-  // 迭代一次，使投影中心对齐稿件中心。
+  // One iteration to align the projected centre with the art centre.
   const proj = new THREE.Vector3(x, y, z).project(camera);
   x += (cxPx - (proj.x * 0.5 + 0.5) * FRAME_W) / ppU;
   camera.aspect = savedAspect;
@@ -416,7 +441,8 @@ function calibrateSphere(cxPx, bottomPx, rPx) {
 
 // Sweep the front surface at nine heights across the label band and keep the
 // largest radius so the printed label wraps the body instead of floating.
-// 在标签高度带内九个位置扫描前表面，取最大半径，使标签贴合瓶身而非悬空。
+// Scan the front surface at nine points across the label band; take the max
+// radius so the label hugs the body instead of floating.
 function frontSurfaceRadius(group, cal, yLo, yHi) {
   const rc = new THREE.Raycaster();
   const back = new THREE.Vector3(0, 0, -1);
@@ -438,14 +464,14 @@ function buildEnvironment() {
   sphereGroup = new THREE.Group();
   scene.add(sphereGroup);
   // The large matte sphere was removed at the user's request.
-  // 按用户要求移除白色大球。
+  // White glow ball removed per user request.
   const bumpTex = createBumpMap(512);
   bumpTex.repeat.set(5, 3);
   const sphereGeo = new THREE.SphereGeometry(1, 64, 64);
 
   // Balls
   // Mockup centres and radii: (140,668) r36, (1300,657) r51, (1054,693) r19.
-  // 稿件中心与半径：(140,668) r36、(1300,657) r51、(1054,693) r19。
+  // Art centres and radii: (140,668) r36, (1300,657) r51, (1054,693) r19.
   const ballData = [
     { cx: 140, cy: 668, r: 36, role: 'ball1' },
     { cx: 1300, cy: 657, r: 51, role: 'ball2' },
@@ -479,7 +505,7 @@ const barBtn = document.getElementById('bar-btn');
 const basketDot = document.querySelector('.basket-dot');
 const basketWrap = document.querySelector('.basket-wrap');
 const basketAnnounce = document.getElementById('basket-announce');
-// Cart drawer state & refs / 购物车抽屉状态与引用
+// Cart drawer state & refs
 const cartPanel = document.getElementById('cart-panel');
 const cartOverlay = document.getElementById('cart-overlay');
 const cartItemsEl = document.getElementById('cart-items');
@@ -492,6 +518,8 @@ const progressSeg = document.getElementById('progress-seg');
 const navShop = document.getElementById('nav-shop');
 const editShopBtn = document.getElementById('edit-shop-btn');
 const bar = document.getElementById('bar');
+const browseBackBtn = document.getElementById('browse-back');
+const logoEl = document.querySelector('.logo');
 
 // ===== SCALING =====
 function updateScale() {
@@ -562,65 +590,170 @@ function cursorDefault() {
   canvas.style.cursor = view === 'browse' ? 'grab' : 'default';
 }
 
-// Click: hero product -> browse; browse product -> add to basket.
-// 首页点产品 -> 进入居中浏览；浏览态点产品 -> 加购。
+// Click: hero product -> add that product and enter the add-to-cart screen;
+// browse product -> add to basket.
+// Tapping a product on the copy screen adds it and moves to browse; tapping
+// on the browse screen adds it to the basket.
 canvas.addEventListener('click', () => {
   if (view === 'hero' && hoverKey) {
     setCurrent(hoverKey);
-    goBrowse();
+    go({ name: 'browse' });
+    flyToBasket(hoverKey);
   } else if (view === 'browse' && hoverKey) {
     flyToBasket(hoverKey);
   }
 });
 
 // Wheel: only browse scrolls sideways, with inertia.
-// 滚轮仅在浏览态横向滑动，带惯性。
-let wheelGestureTime = 0;
+// Wheel scrolls sideways only in browse mode with inertia; it never hijacks
+// scrolling while an overlay (checkout/list/detail) is open.
+function isOverlayOpen() {
+  const co = document.getElementById('checkout');
+  const pl = document.getElementById('product-list');
+  const pd = document.getElementById('product-detail');
+  return (co && co.classList.contains('open')) ||
+         (pl && pl.classList.contains('open')) ||
+         (pd && pd.classList.contains('open')) ||
+         (document.documentElement.classList.contains('page-cart')) ||
+         (cartPanel.classList.contains('open'));
+}
 window.addEventListener('wheel', (e) => {
-  if (transitioning || view !== 'browse') return;
+  if (transitioning || (view !== 'browse' && view !== 'hero') || isOverlayOpen()) return;
   const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-  scrollVel += delta * 0.55;
+  scrollVel += delta * 1.15;
   e.preventDefault();
 }, {passive: false});
 
 // Keyboard
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
-    if (view === 'detail') { closeDetail(); }
-    else if (view === 'list') { closeList(); }
-    else if (view === 'browse') { goHero(); }
+    if (langEl && langEl.classList.contains('open')) { closeLang(); return; }
+    if (cartPanel.classList.contains('open')) { closeCartDrawer(); return; }
+    if (document.documentElement.classList.contains('page-cart')) { go({ name: 'home' }); return; }
+    if (view === 'detail') { go({ name: 'list' }); }
+    else if (view === 'list') { go({ name: poseT < 0.5 ? 'browse' : 'home' }); }
+    else if (view === 'browse') { go({ name: 'home' }); }
     return;
   }
-  if ((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') && view === 'hero') { e.preventDefault(); goBrowse(); }
-  if ((e.key === 'ArrowUp' || e.key === 'PageUp') && view === 'browse') { e.preventDefault(); goHero(); }
-  if (e.key === 'ArrowRight' && view === 'browse') colT = Math.min(503, colT + 180);
-  if (e.key === 'ArrowLeft' && view === 'browse') colT = Math.max(0, colT - 180);
+  if ((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') && view === 'hero') { e.preventDefault(); go({ name: 'browse' }); }
+  if ((e.key === 'ArrowUp' || e.key === 'PageUp') && view === 'browse') { e.preventDefault(); go({ name: 'home' }); }
+  // Left/right arrows move along the shared axis and switch screens (swipe parity).
+  // Left/right arrow keys move along the shared axis and switch screens (same as the swipe gesture).
+  if (e.key === 'ArrowRight' && view === 'hero') { e.preventDefault(); go({ name: 'browse' }); }
+  else if (e.key === 'ArrowLeft' && view === 'browse') { e.preventDefault(); go({ name: 'home' }); }
 });
 
 // Nav Shop -> product list; "Shop the Set" -> browse.
-// 导航 Shop -> 产品列表；"Shop the Set" -> 居中浏览。
-navShop.addEventListener('click', (e) => { e.preventDefault(); openList(); });
-editShopBtn.addEventListener('click', () => { if (view === 'hero') goBrowse(); });
+// Nav Shop -> product list; "Shop the Set" -> centred browse.
+navShop.addEventListener('click', (e) => { e.preventDefault(); go({ name: 'list' }); });
+editShopBtn.addEventListener('click', () => { if (view === 'hero') go({ name: 'browse' }); });
+if (browseBackBtn) browseBackBtn.addEventListener('click', () => { if (view !== 'hero') go({ name: 'home' }); });
+if (logoEl) logoEl.addEventListener('click', () => { if (view !== 'hero') go({ name: 'home' }); });
 
-// Add to basket (bottom bar)
-barBtn.addEventListener('click', () => {
-  const keys = Object.keys(PRODUCTS);
-  flyToBasket(keys[currentIdx]);
+// ===== LANGUAGE (EN / ZH / KO) =====
+// The bottom bar changes affordance per screen-state: on the first (hero) screen
+// it reads "View the set" and routes into browse; once in browse it reads "Add to
+// basket" and adds the centred product. The hero bar shows "Browse the
+// collection" (swipe right into browse); the browse bar shows "Add to basket".
+function itemWord(n: number) {
+  return getLang() === 'en' ? (n === 1 ? t('cart.itemsOne') : t('cart.itemsMany')) : t('cart.itemsMany');
+}
+function basketAria() {
+  const n = cart.reduce((s, c) => s + c.qty, 0);
+  return n ? `${t('nav.basket')} · ${n} ${itemWord(n)}` : t('nav.basket');
+}
+function refreshBar() {
+  const mode = view === 'hero' ? 'hero' : 'browse';
+  bar.setAttribute('data-mode', mode);
+  const labelEl = bar.querySelector('.bar-btn .label') as HTMLElement | null;
+  if (mode === 'hero') {
+    // Copy screen advertises the whole collection: lowest price "from €x", name,
+    // and a Browse CTA (it now shows every product, not just a set).
+    // Copy screen shows the whole collection: "from" lowest price, name and a
+// browse button (now displaying every product).
+    const minP = Object.values(PRODUCTS).reduce((m, p) => Math.min(m, priceNum(p.price)), Infinity);
+    barPrice.textContent = (getLang() === 'zh' ? '低至 ' : getLang() === 'ko' ? ' 최저 ' : 'from ') + '€' + minP.toFixed(2);
+    barName.textContent = t('bar.setlabel');
+    if (labelEl) labelEl.textContent = t('bar.browseall');
+  } else {
+    const k = Object.keys(PRODUCTS)[currentIdx];
+    barPrice.textContent = PRODUCTS[k].price;
+    barName.textContent = prod(k).name;
+    if (labelEl) labelEl.textContent = t('bar.add');
+  }
+}
+function refreshLiveText() {
+  applyI18n();
+  refreshBar();
+  renderCart();
+  if (coSection.classList.contains('open')) { buildShipOpts(); buildPayOpts(); buildSummary(); }
+  if (detailSection.classList.contains('open') && detailKey) openDetail(detailKey);
+  if (listSection.classList.contains('open')) { plGrid.innerHTML = ''; buildList(); }
+  setTitle(parseHash(window.location.hash || '#/'));
+}
+onLangChange(refreshLiveText);
+bindTitleResolver(t);
+
+// Language dropdown: open/close, select, click-away, Escape.
+// Language dropdown: open/close, select, click-away and Escape to collapse.
+const langEl = document.getElementById('lang');
+const langTrigger = document.getElementById('lang-trigger');
+function openLang() { if (langEl) langEl.classList.add('open'); langTrigger.setAttribute('aria-expanded', 'true'); }
+function closeLang() { if (langEl) langEl.classList.remove('open'); langTrigger.setAttribute('aria-expanded', 'false'); }
+function toggleLang() { langEl.classList.contains('open') ? closeLang() : openLang(); }
+langTrigger.addEventListener('click', (e) => { e.stopPropagation(); toggleLang(); });
+document.addEventListener('click', (e) => {
+  if (langEl.classList.contains('open') && !langEl.contains(e.target as Node)) closeLang();
+});
+document.querySelectorAll<HTMLElement>('.lang-opt').forEach((o) => {
+  o.addEventListener('click', () => {
+    const l = o.getAttribute('data-lang');
+    if (l === 'en' || l === 'zh' || l === 'ko') setLang(l);
+    closeLang();
+  });
 });
 
-// Drag to scroll in browse
-let dragging = false, dragStartX = 0;
+// Add to basket (bottom bar). Hero = no add, route into browse; browse = add current.
+// Bottom bar button: hero enters browse (no add); browse adds the current product.
+barBtn.addEventListener('click', () => {
+  if (bar.getAttribute('data-mode') === 'hero') go({ name: 'browse' });
+  else flyToBasket(Object.keys(PRODUCTS)[currentIdx]);
+});
+
+// Drag the shared horizontal axis. In browse a right-drag past the first product
+// pulls back to the copy screen; in hero a left-drag enters browse. Rubber-banding
+// past either end + release decides the screen switch (a flick past the boundary).
+// Dragging the shared axis: pulling browse past the first item returns to the
+// copy screen; pulling the copy screen left enters browse. Overscroll rubber-
+// band plus release decides the switch (a light flick past the edge changes screen).
+let dragging = false, dragStartX = 0, dragVelX = 0;
+const DRAG_MIN = HERO_COL, DRAG_MAX = BROWSE_COL;
 canvas.addEventListener('pointerdown', (e) => {
-  if (view === 'browse' && !hoverKey) {
-    dragging = true; dragStartX = e.clientX;
+  if ((view === 'browse' || view === 'hero') && !hoverKey) {
+    dragging = true; dragStartX = e.clientX; dragVelX = 0; scrollVel = 0;
     canvas.setPointerCapture(e.pointerId);
     canvas.style.cursor = 'grabbing';
   }
 });
 window.addEventListener('pointermove', (e) => {
-  if (dragging && view === 'browse') { colT = Math.max(0, Math.min(503, colT - (e.clientX - dragStartX) / frame.s * 1.15)); scrollVel = 0; dragStartX = e.clientX; }
+  if (!dragging || (view !== 'browse' && view !== 'hero')) return;
+  const dx = e.clientX - dragStartX; dragStartX = e.clientX; dragVelX = dx;
+  let nt = colT - dx / frame.s * 2.6;
+  if (nt < DRAG_MIN) nt = DRAG_MIN + (nt - DRAG_MIN) * 0.3;      // rubber band past copy screen
+  else if (nt > DRAG_MAX) nt = DRAG_MAX + (nt - DRAG_MAX) * 0.3; // rubber band past add screen
+  colT = nt;
 });
-window.addEventListener('pointerup', () => { dragging = false; if (view === 'browse') cursorDefault(); });
+window.addEventListener('pointerup', () => {
+  if (dragging) {
+    // Snap to the nearer stop; a fast flick commits regardless of distance.
+    // Snap to the nearer stop; a fast flick commits regardless of distance.
+    const mid = (DRAG_MIN + DRAG_MAX) / 2;
+    const toBrowse = dragVelX < -14 ? true : dragVelX > 14 ? false : colT > mid;
+    if (toBrowse) { colT = BROWSE_COL; scrollVel = 0; if (view !== 'browse') go({ name: 'browse' }); }
+    else { colT = HERO_COL; scrollVel = 0; if (view !== 'hero') go({ name: 'home' }); }
+  }
+  dragging = false; cursorDefault();
+});
 
 // ===== SCENE TRANSITIONS =====
 function setCurrent(key) {
@@ -628,8 +761,8 @@ function setCurrent(key) {
   if (idx === currentIdx) return;
   currentIdx = idx;
   const p = PRODUCTS[key];
-  // Name re-type
-  barName.textContent = Array.isArray(p.name) ? p.name.join(' ') : p.name;
+  // Name re-type (localised product name).
+  barName.textContent = prod(key).name;
   bar.classList.add('show-name');
   // Price swap
   barPrice.style.opacity = '0';
@@ -637,7 +770,7 @@ function setCurrent(key) {
 }
 
 // ===== FOUR-STATE NAVIGATION: hero -> browse -> list -> detail =====
-// 四态导航：首页 -> 居中浏览 -> 产品列表 -> 产品详情
+// Four-state nav: home -> centred browse -> product list -> product detail
 const listSection = document.getElementById('product-list');
 const plGrid = document.getElementById('pl-grid');
 const plClose = document.getElementById('pl-close');
@@ -655,30 +788,35 @@ const tabModel = document.getElementById('pd-view-3d');
 const tabPhoto = document.getElementById('pd-view-img');
 
 function transitionPose(to, dur) {
-  poseAnim = { t0: performance.now(), dur: dur * 1000, from: poseT, to };
+  // Pose now follows the eased horizontal axis (colC); this just flags a glide so
+  // hover/chips settle. The caller moves colT to the destination.
+  // Pose now eases with colC; here we only flag a swipe so hover/capsule settle.
+// The caller sets the target colT.
   transitioning = true;
 }
 function goBrowse() {
-  if (view === 'browse' || transitioning) return;
+  if (view === 'browse') return;
   view = 'browse';
   editSection.classList.remove('active');
   editSection.classList.remove('revealed');
   bar.classList.remove('scene2');
+  if (browseBackBtn) browseBackBtn.classList.add('visible');
+  colT = BROWSE_COL; scrollVel = 0; // park the row centred (add screen)
   transitionPose(0, 1.4);
-  const keys = Object.keys(PRODUCTS);
-  setCurrent(keys[0]);
-  colT = currentIdx * 72.4;
+  refreshBar();
 }
 function goHero() {
-  if (view === 'hero' || transitioning) return;
+  if (view === 'hero') return;
   view = 'hero';
   bar.classList.add('scene2');
   editSection.classList.add('active');
   editSection.classList.add('revealed');
   hotspotEl.classList.remove('visible');
   addChip.classList.remove('visible');
-  colT = 0; scrollVel = 0;
+  if (browseBackBtn) browseBackBtn.classList.remove('visible');
+  colT = HERO_COL; scrollVel = 0; // park the axis at the copy screen
   transitionPose(1, 1.4);
+  refreshBar();
 }
 
 // ===== PRODUCT LIST (nav Shop) =====
@@ -686,18 +824,19 @@ function buildList() {
   if (plGrid.childElementCount) return;
   Object.keys(PRODUCTS).forEach((k) => {
     const p = PRODUCTS[k];
+    const ln = prod(k);
     const card = document.createElement('div');
     card.className = 'pl-card';
     card.innerHTML =
-      '<div class="pl-card-img"><img alt="' + p.name + '"></div>' +
+      '<div class="pl-card-img"><img alt="' + ln.name + '"></div>' +
       '<div class="pl-card-info">' +
-        '<div class="pl-card-name">' + p.name + '</div>' +
+        '<div class="pl-card-name">' + ln.name + '</div>' +
         '<div class="pl-card-price">' + p.price + '</div>' +
-        '<div class="pl-card-cta">View product &rarr;</div>' +
+        '<div class="pl-card-cta">' + t('list.view') + '</div>' +
       '</div>';
     const img = card.querySelector('img');
     if (productImages[k]) img.src = productImages[k];
-    card.addEventListener('click', () => openDetail(k));
+    card.addEventListener('click', () => go({ name: 'product', key: k }));
     plGrid.appendChild(card);
   });
 }
@@ -734,14 +873,15 @@ function openDetail(key) {
   if (transitioning) return;
   detailKey = key;
   const p = PRODUCTS[key];
-  pdName.textContent = p.name;
+  const ln = prod(key);
+  pdName.textContent = ln.name;
   pdPrice.textContent = p.price;
-  pdDesc.textContent = DESCRIPTIONS[key] || '';
+  pdDesc.textContent = ln.desc;
   pdMeta.innerHTML =
-    '<li><span>Format</span><span>' + (key === 'reed' ? 'Reed diffuser' : key === 'pillar' ? 'Pillar candle' : key === 'votive' ? 'Votive candle' : key === 'tea' ? 'Tea lights (x12)' : 'Glass candle') + '</span></li>' +
-    '<li><span>Burn / life</span><span>' + (key === 'reed' ? 'Up to 12 weeks' : key === 'tea' ? '4 hours each' : '35-45 hours') + '</span></li>' +
-    '<li><span>Wax</span><span>' + (key === 'pillar' ? 'Pure beeswax' : key === 'tea' ? 'Coconut blend' : 'Natural coconut wax') + '</span></li>' +
-    '<li><span>Notes</span><span>' + (p.label ? p.label[0] : p.name) + ', amber, musk</span></li>';
+    '<li><span>' + t('detail.format') + '</span><span>' + ln.format + '</span></li>' +
+    '<li><span>' + t('detail.burn') + '</span><span>' + ln.burn + '</span></li>' +
+    '<li><span>' + t('detail.wax') + '</span><span>' + ln.wax + '</span></li>' +
+    '<li><span>' + t('detail.notes') + '</span><span>' + ln.notes + '</span></li>';
   showDetail3D();
   detailSection.classList.remove('added');
   listSection.classList.remove('open');
@@ -760,7 +900,7 @@ function closeDetail() {
 }
 
 // Product image data URLs rendered offscreen once models load.
-// 模型加载后离屏渲染生成的产品图片 dataURL。
+// Product image dataURLs rendered offscreen after models load.
 const productImages = {};
 function showDetail3D() {
   pdStage.classList.remove('show-img');
@@ -774,8 +914,8 @@ function showDetailPhoto(key) {
 tabModel.addEventListener('click', showDetail3D);
 tabPhoto.addEventListener('click', () => showDetailPhoto(detailKey));
 pdAdd.addEventListener('click', () => { if (detailKey) { flyToBasket(detailKey); detailSection.classList.add('added'); setTimeout(() => detailSection.classList.remove('added'), 1200); } });
-plClose.addEventListener('click', closeList);
-pdBack.addEventListener('click', closeDetail);
+plClose.addEventListener('click', () => go({ name: poseT < 0.5 ? 'browse' : 'home' }));
+pdBack.addEventListener('click', () => go({ name: 'list' }));
 
 // ===== Detail 3D mini renderer =====
 let detailReady = false, detailRenderer, detailScene, detailCamera, detailModel, detailDrag = false, detailPrevX = 0, detailSpin = 0;
@@ -804,13 +944,27 @@ function setDetailProduct(key) {
   const proto = productMeshes[key];
   if (!proto) return;
   detailModel = proto.clone(true);
-  detailModel.traverse(c => { if (c.isMesh) { c.castShadow = false; c.receiveShadow = false; } });
+  // Hero set logic scales non-set products to 0 and hides them; clone(true) copies
+  // that transform, so a non-set product renders blank in detail. Reset the clone
+  // to a neutral full-size visible state before framing.
+  // The hero fade scales non-set products to 0 and hides them; a clone copies
+// that transform and the detail renders blank. Reset it before framing.
+  detailModel.scale.setScalar(1);
+  detailModel.visible = true;
+  detailModel.traverse(c => { c.visible = true; if (c.isMesh) { c.castShadow = false; c.receiveShadow = false; } });
+  detailModel.updateWorldMatrix(true, true);
   const box = new THREE.Box3().setFromObject(detailModel);
   const size = box.getSize(new THREE.Vector3());
   const center = box.getCenter(new THREE.Vector3());
   const maxDim = Math.max(size.x, size.y, size.z) || 1;
-  detailModel.position.set(-center.x, -center.y, -center.z);
-  const wrap = new THREE.Group(); wrap.add(detailModel); wrap.position.copy(center);
+  // Recentre the geometry on the world origin WITHOUT discarding the group's own
+  // calibration offset, so the vertical spin axis passes through the product's
+  // own centre. Using .sub() (not .set()) keeps that offset, which is what makes
+  // it rotates in place instead of orbiting: use .sub() to keep the group's own
+  // calibration offset so the geometric centre lands exactly on the world
+  // origin and the spin axis is the product's own (otherwise it orbits origin).
+  detailModel.position.sub(center);
+  const wrap = new THREE.Group(); wrap.add(detailModel);
   const dist = (maxDim * 0.62) / Math.tan(Math.PI * detailCamera.fov / 360);
   detailCamera.position.set(0, 0, dist + maxDim * 0.5);
   detailCamera.lookAt(0, 0, 0);
@@ -845,16 +999,24 @@ function generateProductImages() {
     const proto = productMeshes[k];
     if (!proto) return;
     const model = proto.clone(true);
-    model.traverse(c => { if (c.isMesh) { c.castShadow = false; c.receiveShadow = false; } });
+    // Same reset as the detail viewer: undo the hero fade-out transform so every
+    // product (set or not) generates a correct image: undo the fade transform, as in detail.
+    model.scale.setScalar(1);
+    model.visible = true;
+    model.traverse(c => { c.visible = true; if (c.isMesh) { c.castShadow = false; c.receiveShadow = false; } });
+    model.updateWorldMatrix(true, true);
     const box = new THREE.Box3().setFromObject(model);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
     const maxDim = Math.max(size.x, size.y, size.z) || 1;
-    model.position.set(-center.x, -center.y, -center.z);
-    const grp = new THREE.Group(); grp.add(model); grp.position.copy(center);
+    // Same recentre-on-origin as the detail viewer: .sub() keeps the group's own
+    // calibration offset so the product renders centred (not pushed to one side).
+    // As in detail: .sub() keeps the calibration offset so the product frames centred.
+    model.position.sub(center);
+    const grp = new THREE.Group(); grp.add(model);
     const dist = (maxDim * 0.62) / Math.tan(Math.PI * imgCam.fov / 360);
-    imgCam.position.set(0, center.y, dist + maxDim * 0.5);
-    imgCam.lookAt(0, center.y, 0);
+    imgCam.position.set(0, 0, dist + maxDim * 0.5);
+    imgCam.lookAt(0, 0, 0);
     imgScene.add(grp);
     imgRenderer.render(imgScene, imgCam);
     productImages[k] = imgCanvas.toDataURL('image/png');
@@ -869,24 +1031,25 @@ function renderCart() {
   const count = cart.reduce((s, c) => s + c.qty, 0);
   cartDotCount.textContent = count;
   basketDot.classList.toggle('has-items', count > 0);
-  basketWrap.setAttribute('aria-label', `Basket, ${count} item${count !== 1 ? 's' : ''}`);
+  basketWrap.setAttribute('aria-label', basketAria());
   cartItemsEl.innerHTML = '';
   cartEmptyEl.style.display = cart.length ? 'none' : 'block';
   cartCheckout.disabled = cart.length === 0;
   let total = 0;
   cart.forEach((c) => {
     const p = PRODUCTS[c.key];
+    const ln = prod(c.key);
     total += priceNum(p.price) * c.qty;
     const row = document.createElement('div');
     row.className = 'cart-row';
     row.innerHTML =
       (productImages[c.key] ? `<img class="cart-swatch cart-thumb" src="${productImages[c.key]}" alt="">` : `<span class="cart-swatch" data-key="${c.key}"></span>`) +
-      `<div class="cart-info"><div class="cart-name">${p.name}</div>` +
+      `<div class="cart-info"><div class="cart-name">${ln.name}</div>` +
       `<div class="cart-price">${p.price}</div>` +
-      `<button class="cart-remove" data-remove="${c.key}">Remove</button></div>` +
-      `<div class="cart-qty"><button data-dec="${c.key}" aria-label="Decrease">&minus;</button>` +
+      `<button class="cart-remove" data-remove="${c.key}">${t('cart.remove')}</button></div>` +
+      `<div class="cart-qty"><button data-dec="${c.key}" aria-label="${t('cart.dec')}">&minus;</button>` +
       `<span>${c.qty}</span>` +
-      `<button data-inc="${c.key}" aria-label="Increase">+</button></div>`;
+      `<button data-inc="${c.key}" aria-label="${t('cart.inc')}">+</button></div>`;
     cartItemsEl.appendChild(row);
   });
   cartTotalEl.textContent = '€' + total.toFixed(2);
@@ -895,14 +1058,36 @@ function addToCart(key) {
   const found = cart.find((c) => c.key === key);
   if (found) found.qty++; else cart.push({ key, qty: 1 });
   renderCart();
+  // Analytics seam: buffered in memory only; harmless when no backend is wired.
+  getSdk().trackEvent('add_to_cart', { key, qty: cart.find((c) => c.key === key)?.qty });
 }
-function openCart() { cartPanel.classList.add('open'); cartOverlay.classList.add('show'); cartPanel.setAttribute('aria-hidden', 'false'); }
-function closeCart() { cartPanel.classList.remove('open'); cartOverlay.classList.remove('show'); cartPanel.setAttribute('aria-hidden', 'true'); }
-function toggleCart() { cartPanel.classList.contains('open') ? closeCart() : openCart(); }
+// CART has two coexisting, mutually-exclusive modes sharing one DOM + data:
+//  - quick DRAWER (right slide + dim overlay): Basket click, no route change
+//  - full PAGE (route #/cart): an opaque page that covers the 3D scene
+// Two mutually exclusive cart views share one DOM: quick drawer + #/cart
+// full page (covering the 3D scene).
+function isCartDrawerOpen() { return cartPanel.classList.contains('open'); }
+function openCartDrawer() {
+  renderCart();
+  document.documentElement.classList.remove('page-cart'); // never stack page under drawer
+  cartPanel.classList.add('open'); cartOverlay.classList.add('show'); cartPanel.setAttribute('aria-hidden', 'false');
+}
+function closeCartDrawer() { cartPanel.classList.remove('open'); cartOverlay.classList.remove('show'); }
+function openCartPage() {
+  renderCart();
+  cartPanel.classList.remove('open'); cartOverlay.classList.remove('show'); // drop drawer, show page
+  document.documentElement.classList.add('page-cart'); cartPanel.setAttribute('aria-hidden', 'false');
+}
+function closeCartPage() { document.documentElement.classList.remove('page-cart'); if (!isCartDrawerOpen()) cartPanel.setAttribute('aria-hidden', 'true'); }
 const cartDotCount = basketDot.querySelector('.count');
-basketWrap.addEventListener('click', toggleCart);
-document.getElementById('cart-close').addEventListener('click', closeCart);
-cartOverlay.addEventListener('click', closeCart);
+basketWrap.addEventListener('click', () => {
+  // On the cart page the Basket button returns home; elsewhere it opens the drawer.
+  if (document.documentElement.classList.contains('page-cart')) go({ name: 'home' }); else openCartDrawer();
+});
+document.getElementById('cart-close').addEventListener('click', closeCartDrawer);
+document.getElementById('cart-view').addEventListener('click', () => { closeCartDrawer(); go({ name: 'cart' }); });
+document.getElementById('cart-back').addEventListener('click', () => go({ name: 'list' }));
+cartOverlay.addEventListener('click', closeCartDrawer);
 cartItemsEl.addEventListener('click', (e) => {
   const t = e.target;
   const inc = t.getAttribute('data-inc'), dec = t.getAttribute('data-dec'), rem = t.getAttribute('data-remove');
@@ -910,10 +1095,10 @@ cartItemsEl.addEventListener('click', (e) => {
   else if (dec) { const f = cart.find((c) => c.key === dec); if (f) { f.qty--; if (f.qty <= 0) cart.splice(cart.indexOf(f), 1); } renderCart(); }
   else if (rem) { const f = cart.find((c) => c.key === rem); if (f) cart.splice(cart.indexOf(f), 1); renderCart(); }
 });
-cartCheckout.addEventListener('click', () => { if (cart.length) openCheckout(); });
+cartCheckout.addEventListener('click', () => { if (cart.length) go({ name: 'checkout' }); });
 
 // ===== CHECKOUT FLOW =====
-// 完整购物结算：购物袋 -> 配送 -> 支付 -> 下单确认
+// Full checkout: basket -> delivery -> payment -> confirmation
 let shipMethod = 'std', payMethod = 'card';
 const coSection = document.getElementById('checkout');
 const coSteps = document.getElementById('co-steps');
@@ -935,8 +1120,8 @@ function buildShipOpts() {
     const lab = document.createElement('label');
     lab.className = 'co-opt' + (m.id === shipMethod ? ' sel' : '');
     lab.innerHTML = `<input type="radio" name="ship" value="${m.id}" ${m.id === shipMethod ? 'checked' : ''}>` +
-      `<div><div class="ot">${m.label}</div><div class="od">${m.desc}</div></div>` +
-      `<div class="oprice">${free ? 'Free' : money(m.cost)}</div>`;
+      `<div><div class="ot">${t('ship.' + m.id)}</div><div class="od">${t('ship.' + m.id + '_d')}</div></div>` +
+      `<div class="oprice">${free ? t('co.free') : money(m.cost)}</div>`;
     lab.querySelector('input').addEventListener('change', () => { shipMethod = m.id; buildShipOpts(); buildSummary(); });
     coShipOpts.appendChild(lab);
   });
@@ -946,7 +1131,7 @@ function buildPayOpts() {
   PAYMENTS.forEach((m) => {
     const lab = document.createElement('label');
     lab.className = 'co-opt' + (m.id === payMethod ? ' sel' : '');
-    lab.innerHTML = `<input type="radio" name="pay" value="${m.id}" ${m.id === payMethod ? 'checked' : ''}><div><div class="ot">${m.label}</div><div class="od">${m.desc}</div></div>`;
+    lab.innerHTML = `<input type="radio" name="pay" value="${m.id}" ${m.id === payMethod ? 'checked' : ''}><div><div class="ot">${t('pay.' + m.id)}</div><div class="od">${t('pay.' + m.id + '_d')}</div></div>`;
     lab.querySelector('input').addEventListener('change', () => { payMethod = m.id; buildPayOpts(); coCardFields.style.display = m.id === 'card' ? 'block' : 'none'; });
     coPayOpts.appendChild(lab);
   });
@@ -958,17 +1143,18 @@ function buildSummary() {
     const row = document.createElement('div');
     row.className = 'co-sum-row';
     const thumb = productImages[c.key] ? `<img src="${productImages[c.key]}" alt="">` : `<span class="sw"></span>`;
-    row.innerHTML = `${thumb}<div class="co-sum-nm">${p.name}<small>Qty ${c.qty}</small></div><div class="co-sum-pr">${money(priceNum(p.price) * c.qty)}</div>`;
+    row.innerHTML = `${thumb}<div class="co-sum-nm">${prod(c.key).name}<small>${t('co.qty')} ${c.qty}</small></div><div class="co-sum-pr">${money(priceNum(p.price) * c.qty)}</div>`;
     coSumItems.appendChild(row);
   });
   const sc = shipCost();
   document.getElementById('co-subtotal').textContent = money(subTotal());
   const shipLine = document.getElementById('co-ship-line');
   shipLine.classList.toggle('free', sc === 0);
-  document.getElementById('co-ship-cost').innerHTML = sc === 0 ? '<b>Free</b>' : money(sc);
+  document.getElementById('co-ship-cost').innerHTML = sc === 0 ? '<b>' + t('co.free') + '</b>' : money(sc);
   document.getElementById('co-grand').textContent = money(subTotal() + sc);
 }
 function setCoStep(n) { // 1 delivery, 2 payment, 3 success
+  coSection.classList.toggle('done', n === 3); // success spans full width, centred
   coDelivery.classList.toggle('show', n === 1);
   coPayment.classList.toggle('show', n === 2);
   coSuccess.classList.toggle('show', n === 3);
@@ -982,7 +1168,7 @@ function setCoStep(n) { // 1 delivery, 2 payment, 3 success
   coSection.scrollTop = 0;
 }
 function openCheckout() {
-  closeCart();
+  closeCartDrawer();
   buildShipOpts(); buildPayOpts(); buildSummary();
   coCardFields.style.display = payMethod === 'card' ? 'block' : 'none';
   coSection.classList.add('open');
@@ -992,7 +1178,7 @@ function openCheckout() {
 function closeCheckout() {
   coSection.classList.remove('open');
   coSection.setAttribute('aria-hidden', 'true');
-  // 关闭后回到之前的 3D 态
+  // Return to the previous 3D state after closing
   transitioning = false;
 }
 
@@ -1007,8 +1193,8 @@ function markErr(id, msg) {
 function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 function validateDelivery() {
   let ok = true;
-  ok = markErr('co-email', document.getElementById('co-email').value.trim() && !validEmail(document.getElementById('co-email').value) ? 'Enter a valid email' : (!document.getElementById('co-email').value.trim() ? 'Email is required' : '')) && ok;
-  [['co-first','First name is required'],['co-last','Last name is required'],['co-addr','Address is required'],['co-city','City is required'],['co-zip','Postal code is required']].forEach(([id,msg]) => { ok = markErr(id, document.getElementById(id).value.trim() ? '' : msg) && ok; });
+  ok = markErr('co-email', document.getElementById('co-email').value.trim() && !validEmail(document.getElementById('co-email').value) ? t('co.err_email') : (!document.getElementById('co-email').value.trim() ? t('co.err_required') : '')) && ok;
+  ['co-first','co-last','co-addr','co-city','co-zip'].forEach((id) => { ok = markErr(id, document.getElementById(id).value.trim() ? '' : t('co.err_required')) && ok; });
   return ok;
 }
 function luhn(num) { let s=0,alt=false; for(let i=num.length-1;i>=0;i--){let d=+num[i]; if(alt){d*=2; if(d>9)d-=9;} s+=d; alt=!alt;} return s%10===0 && num.length>=13; }
@@ -1016,16 +1202,16 @@ function validatePayment() {
   if (payMethod !== 'card') return true;
   let ok = true;
   const cn = document.getElementById('co-cardnum').value.replace(/\s+/g,'');
-  ok = markErr('co-cardnum', /^[0-9]+$/.test(cn) && luhn(cn) ? '' : 'Enter a valid card number') && ok;
+  ok = markErr('co-cardnum', /^[0-9]+$/.test(cn) && luhn(cn) ? '' : t('co.err_card')) && ok;
   const ex = document.getElementById('co-exp').value.trim();
-  ok = markErr('co-exp', /^(0[1-9]|1[0-2])\/?\s?\d{2}$/.test(ex) ? '' : 'MM/YY') && ok;
+  ok = markErr('co-exp', /^(0[1-9]|1[0-2])\/?\s?\d{2}$/.test(ex) ? '' : t('co.err_exp')) && ok;
   const cv = document.getElementById('co-cardnum') && document.getElementById('co-cvc').value.trim();
-  ok = markErr('co-cvc', /^[0-9]{3,4}$/.test(cv) ? '' : '3–4 digits') && ok;
+  ok = markErr('co-cvc', /^[0-9]{3,4}$/.test(cv) ? '' : t('co.err_cvc')) && ok;
   return ok;
 }
 
 // ---- step handlers ----
-document.getElementById('co-back-basket').addEventListener('click', () => { closeCheckout(); openCart(); });
+document.getElementById('co-back-basket').addEventListener('click', () => { go({ name: 'cart' }); });
 document.getElementById('co-back-delivery').addEventListener('click', () => setCoStep(1));
 coDelivery.addEventListener('submit', (e) => { e.preventDefault(); if (validateDelivery()) { buildSummary(); setCoStep(2); } });
 coPayment.addEventListener('submit', (e) => {
@@ -1033,11 +1219,11 @@ coPayment.addEventListener('submit', (e) => {
   if (!validatePayment()) return;
   placeOrder();
 });
-document.getElementById('co-close').addEventListener('click', closeCheckout);
-window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && coSection.classList.contains('open') && !coSuccess.classList.contains('show')) closeCheckout(); });
+document.getElementById('co-close').addEventListener('click', () => { go({ name: 'cart' }); });
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape' && coSection.classList.contains('open') && !coSuccess.classList.contains('show')) go({ name: 'cart' }); });
 
 function placeOrder() {
-  // 汇总本次订单，清空购物袋，展示确认
+  // Summarise this order, clear the basket, show confirmation
   const orderId = 'EW-' + Date.now().toString(36).toUpperCase().slice(-6);
   const recap = document.getElementById('co-recap');
   recap.innerHTML = '';
@@ -1047,32 +1233,84 @@ function placeOrder() {
     const thumb = productImages[c.key] ? `<img src="${productImages[c.key]}" alt="">` : `<span class="sw"></span>`;
     const row = document.createElement('div');
     row.className = 'co-sum-row';
-    row.innerHTML = `${thumb}<div class="co-sum-nm">${p.name}<small>Qty ${c.qty}</small></div><div class="co-sum-pr">${money(priceNum(p.price) * c.qty)}</div>`;
+    row.innerHTML = `${thumb}<div class="co-sum-nm">${prod(c.key).name}<small>${t('co.qty')} ${c.qty}</small></div><div class="co-sum-pr">${money(priceNum(p.price) * c.qty)}</div>`;
     recap.appendChild(row);
   });
   const total = document.createElement('div');
   total.className = 'co-sum-line';
   total.style.cssText = 'border-top:1px solid rgba(28,19,5,.14);margin-top:6px;padding-top:10px;font:600 15px Lora,serif';
-  total.innerHTML = `<span>Total paid</span><span>${money(grand)}</span>`;
+  total.innerHTML = `<span>${t('co.total')}</span><span>${money(grand)}</span>`;
   recap.appendChild(total);
   const m = SHIPPING.find((s) => s.id === shipMethod);
-  document.getElementById('co-success-note').textContent =
-    `We've emailed a receipt to ${document.getElementById('co-email').value.trim() || 'you'} · ${m ? m.label + ' delivery' : ''}`;
-  document.getElementById('co-order-id').textContent = 'Order ' + orderId;
+  document.getElementById('co-success-note').textContent = t('co.sent');
+  document.getElementById('co-order-id').textContent = t('co.order') + ' ' + orderId;
   setCoStep(3);
+  // Submit through the integration seam BEFORE clearing the cart, so the payload is real.
+  // While sdk.js keeps enabled=false/endpoint=null this only buffers in memory and returns
+  // an honest "unconfigured" result — nothing is sent or stored. The on-screen confirmation
+  // stays a local demo either way. Submit through the seam: unconfigured means memory-only, never sent.
+  const val = (id: string) => (document.getElementById(id) as HTMLInputElement | null)?.value?.trim() || undefined;
+  const orderPayload = {
+    orderId,
+    currency: 'EUR',
+    items: cart.map((c) => ({ key: c.key, name: prod(c.key).name, qty: c.qty, price: priceNum(PRODUCTS[c.key].price) })),
+    totals: { subtotal: subTotal(), shipping: shipCost(), total: grand },
+    customer: { email: val('co-email'), name: [val('co-first'), val('co-last')].filter(Boolean).join(' ') || undefined, address: val('co-addr') },
+  };
+  getSdk().trackEvent('order_submit', { orderId, items: orderPayload.items.length, total: grand });
+  getSdk()
+    .submitOrder(orderPayload)
+    .then((res) => { if (!res.ok && res.unconfigured) console.debug('[Ember&Wick SDK] order captured locally, not sent:', res.message); })
+    .catch(() => {});
   cart.length = 0;
   renderCart();
-  basketAnnounce.textContent = `Order ${orderId} confirmed`;
+  basketAnnounce.textContent = `${t('co.order')} ${orderId} ✓`;
 }
-document.getElementById('co-continue').addEventListener('click', () => { closeCheckout(); if (view === 'detail') closeDetail(); });
-// 卡片号自动四位分组
+document.getElementById('co-continue').addEventListener('click', () => { go({ name: 'home' }); });
+// Auto-group card number in fours
 const _cardnum = document.getElementById('co-cardnum');
 if (_cardnum) _cardnum.addEventListener('input', () => { let v=_cardnum.value.replace(/\D/g,'').slice(0,19); _cardnum.value = v.replace(/(.{4})/g,'$1 ').trim(); });
+
+// ===== ROUTER WIRING =====
+// The hash is the single source of truth. Route changes normalize open layers,
+// then drive the existing imperative scene/state functions — so 3D never reloads.
+// Hash is the source of truth: normalise layer open/close, then drive existing
+// state functions so 3D never reloads.
+function applyRoute(r) {
+  if (r.name !== 'product' && detailSection.classList.contains('open')) {
+    detailSection.classList.remove('open'); detailSection.setAttribute('aria-hidden', 'true'); detailKey = null;
+  }
+  if (r.name !== 'list' && r.name !== 'product' && listSection.classList.contains('open')) {
+    listSection.classList.remove('open'); listSection.setAttribute('aria-hidden', 'true');
+  }
+  if (r.name !== 'checkout' && coSection.classList.contains('open')) {
+    coSection.classList.remove('open'); coSection.setAttribute('aria-hidden', 'true');
+  }
+  if (isCartDrawerOpen()) closeCartDrawer(); // drawer is transient across routes
+  if (r.name !== 'cart' && document.documentElement.classList.contains('page-cart')) closeCartPage();
+  transitioning = false; // a route change overrides any in-flight pose transition
+  switch (r.name) {
+    case 'home': goHero(); break;
+    case 'browse': goBrowse(); break;
+    case 'list': buildList(); openList(); break;
+    case 'product': if (PRODUCTS[r.key]) openDetail(r.key); else go({ name: 'list' }); break;
+    case 'cart': openCartPage(); break;
+    case 'checkout': if (cart.length) openCheckout(); else go({ name: 'cart' }); break;
+    default: goHero();
+  }
+  // Persistent header only over the opaque overlay pages, not the 3D home/browse.
+  // Persistent nav bar only over overlay pages; 3D home/browse keep a transparent nav.
+  const solid = r.name === 'list' || r.name === 'product' || r.name === 'cart' || r.name === 'checkout';
+  document.documentElement.classList.toggle('nav-solid', solid);
+  // Page-view telemetry (in-memory). Route change is the SPA's only navigation signal.
+  getSdk().trackPageView(r.name === 'product' && r.key ? 'product:' + r.key : r.name);
+}
+startRouter(applyRoute);
 
 function flyToBasket(key) {
   if (!productMeshes[key]) return;
   addToCart(key);
-  basketAnnounce.textContent = `${PRODUCTS[key].name} added to basket`;
+  basketAnnounce.textContent = `${prod(key).name} ${t('ann.added')}`;
   // Button label swap
   barBtn.classList.add('added');
   setTimeout(() => barBtn.classList.remove('added'), 1500);
@@ -1085,12 +1323,13 @@ function flyToBasket(key) {
   ], { duration: 620, easing: 'ease-out' });
   // Flight: a product-coloured token arcs from the product's screen position
   // into the basket, so the click reads as an actual add-to-basket.
-  // 飞行：一个产品色小球从商品屏幕位置划入购物车，让点击真正表现为加购。
+  // Flight: a product-coloured token arcs from the product's screen position
+// into the basket so the click reads as a real add.
   const wp = new THREE.Vector3();
   let sx, sy;
   if (view === 'detail') {
     // Fly from the detail viewer centre rather than the off-screen cluster.
-    // 从详情查看器中心起飞，而非屏幕外的主集群。
+    // Launch from the detail viewer centre, not the off-screen main cluster.
     const cr = pdCanvas.getBoundingClientRect();
     sx = cr.left + cr.width / 2; sy = cr.top + cr.height / 2;
   } else {
@@ -1127,15 +1366,32 @@ function animate() {
   const dt = Math.min((now - prevTime) / 1000, 0.05);
   prevTime = now;
 
-  // Pose timeline: 0 = centered (browse), 1 = shifted-right (hero).
-  // 姿态时间轴：0=居中(浏览)，1=右移(首页)。
-  if (poseAnim) {
-    const pr = Math.min(1, (now - poseAnim.t0) / poseAnim.dur);
-    const e = pr < 0.5 ? 4*pr*pr*pr : 1 - Math.pow(-2*pr + 2, 3) / 2;
-    poseT = poseAnim.from + (poseAnim.to - poseAnim.from) * e;
-    if (pr >= 1) { poseT = poseAnim.to; poseAnim = null; transitioning = false; }
-  } else {
+  // Single shared horizontal axis. colC (eased camera offset) both pans the browse
+  // row AND derives the hero<->browse pose, so one left/right gesture moves between
+  // the copy screen (colC=-COL_STEP, poseT=1) and the add screen (colC>=0, poseT=0).
+  // One shared axis: colC pans the add row and derives both screen poses, so a
+  // left/right gesture switches copy (colC=-COL_STEP,poseT=1) <-> browse (colC>=0,poseT=0).
+  if ((view === 'browse' || view === 'hero') && !dragging) {
+    colT += scrollVel * dt * 60;
+    scrollVel *= Math.exp(-4.2 * dt);
+    if (Math.abs(scrollVel) < 0.5) scrollVel = 0;
+  }
+  // Hard-bound to the two stops when idle so the camera never pans past the
+  // centred row (no out-of-frame). During a drag keep only a small rubber band.
+  // When idle, hard-clamp to the two stops so the camera never pans past the
+  // centred row and throws products off-frame; a little rubber-band while dragging.
+  if (dragging) colT = Math.max(HERO_COL - COL_STEP * 0.4, Math.min(BROWSE_COL + COL_STEP * 0.4, colT));
+  else colT = Math.max(HERO_COL, Math.min(BROWSE_COL, colT));
+  colC += (colT - colC) * (1 - Math.exp(-6.5 * dt));
+  poseT = Math.max(0, Math.min(1, -colC / COL_STEP));
+  if (transitioning && !dragging && Math.abs(colT - colC) < 0.02 * COL_STEP && Math.abs(scrollVel) < 0.5) {
     transitioning = false;
+  }
+  // Cross-boundary auto-switch (wheel / key / inertia parity with the drag release).
+  // Overscroll switches screens (wheel/keys/inertia match drag release).
+  if (!dragging && !transitioning) {
+    if (view === 'hero' && colT > -COL_STEP * 0.4) go({ name: 'browse' });
+    else if (view === 'browse' && colT < -COL_STEP * 0.6) go({ name: 'home' });
   }
 
   // Hover springs
@@ -1154,31 +1410,27 @@ function animate() {
   currentTruckX += (targetTruckX * poseT - currentTruckX) * (1 - Math.exp(-3.2 * dt));
 
   // Screen CSS px per world unit = PPU * frame.s.
-  // 每世界单位对应的屏幕 CSS 像素 = PPU * frame.s。
+  // Screen CSS px per world unit = PPU * frame.s.
   const pxPerUnit = PPU * frame.s || 1;
 
   // Parallax: only a gentle vertical float. The horizontal follow is removed
   // so moving the mouse never slides the whole product line sideways — hover
   // should affect just the one product being pointed at.
-  // 视差：仅保留轻微的纵向浮动。横向跟手已移除，避免鼠标左右移动时
-  // 整排产品跟着横滑——悬停只应影响被指到的那一个产品。
+  // Parallax: keep only a slight vertical float. The horizontal follow was removed
+  // so sideways mouse motion no longer slides the whole row; hover affects only the
+  // single pointed product.
   const inHero = poseT > 0.5 && !transitioning;
   const px = 0;
   const py = inHero ? mouse.y * 0.010 * FRAME_H / pxPerUnit : 0;
 
-  // Column scroll: integrate inertia, decay it, then ease the camera toward it.
-  // 横向滞动：积分惯性并衰减，再让相机平滑跟随。
-  if (view === 'browse' && !transitioning && !dragging) {
-    colT += scrollVel * dt * 60;
-    scrollVel *= Math.exp(-4.2 * dt);
-    if (Math.abs(scrollVel) < 0.5) scrollVel = 0;
-  }
-  colT = Math.max(0, Math.min(503, colT));
-  colC += (colT - colC) * (1 - Math.exp(-6.5 * dt));
-
+  // Camera pan: only the browse portion of the axis (colC > 0) slides the view
+  // across products; the hero portion (colC < 0) is handled by poseT alone, so the
+  // tuned copy-screen composition is unchanged.
+  // Camera pan only sweeps products across the browse segment (colC>0); the copy
+// segment (colC<0) is left to poseT so the composition is unchanged.
   camera.position.copy(baseCamPos);
   const truckUnits = currentTruckX / pxPerUnit;
-  const colUnits = colC / PPU;
+  const colUnits = Math.max(0, colC) / PPU;
   camera.position.x += truckUnits + colUnits + px;
   camera.position.y += py;
   const lookAt = baseLookAt.clone();
@@ -1187,27 +1439,33 @@ function animate() {
 
   // Cluster descent
   // Factors are hoisted so the per-product loop below can reuse them.
-  // 因子提到外层，供下方逐产品循环复用。
+  // Hoist factors for reuse in the per-product loop below.
   // Scene 2 settles INTO the cut pose, so every factor must run from its
   // scene-1 value toward the cut value as descentY/descentS go 0 -> 1.
-  // 场景 2 是"沉入"定格姿态：descent 从 0 到 1 时，各因子应从场景 1 的值渐变到定格值。
-  const lift = 0; // never lift the cluster off the floor / 整簇永不抬离地面
+  // Scene 2 "settles" into the frozen pose: as descent goes 0->1 each factor
+// eases from its scene-1 value to the frozen value.
+  const lift = 0; // never lift the cluster off the floor
   const clusterS = 1 - 0.06 * poseT;
   const spread = 1 - 0.32 * poseT;
   const shift = poseT;
   if (clusterGroup) {
     clusterGroup.scale.setScalar(clusterS);
     // Grounded: keep the cluster on the floor line, only a sideways shift.
-    // 落地：整簇贴住地面线，只做横向位移。
+    // Grounded: the cluster sits on the floor line; horizontal offsets only.
     clusterGroup.position.y = 0;
     clusterGroup.position.x = shift * (0.20 * FRAME_W) / PPU;
   }
 
-  // Per-product pose
+  // Per-product pose — BOTH screens show the FULL row (copy screen no longer hides
+  // any product); only the cluster shift/spin differs via poseT.
+  // Per-product pose: both screens show every product (copy screen hides none
+// now); only the cluster offset/rotation follow poseT.
   for (const [key, group] of Object.entries(productMeshes)) {
     const cut = CUT_POSE[key];
     const blend = poseT;
     const base = productCalib[key];
+    group.visible = true;
+    group.scale.setScalar(1);
     group.position.x = base.x * spread;
     group.position.y = base.y + cut.dy * blend;
     group.position.z = base.z + cut.dz * blend;
@@ -1227,7 +1485,8 @@ function animate() {
 
     // Contact shadow follows the product's WORLD position so it stays glued to
     // the floor even while the cluster scales and shifts in scene 2.
-    // 接触阴影跟随商品世界坐标，确保场景 2 缩放位移时阴影仍贴地。
+    // Contact shadows follow each product's world position so they stay grounded
+// during scene-2 scaling/offsets.
     const shadow = contactShadows[key];
     if (shadow) {
       const worldX = clusterGroup.position.x + group.position.x * clusterS;
@@ -1244,7 +1503,14 @@ function animate() {
   if (view === 'hero' && hoverKey && !transitioning) {
     const p = productCalib[hoverKey];
     const anchorH = PRODUCTS[hoverKey].anchorH;
-    const wpos = new THREE.Vector3(p.x, anchorH * p.H, p.z + (p.surfR || p.r) * 0.98);
+    // Apply the cluster's live shift+scale so the marker tracks the product
+    // after it moves right in the hero pose (was projected at the raw,
+    // un-shifted calibration spot).
+    // Add the cluster's live offset and scale so the marker tracks the shifted
+// product (previously it used the un-shifted calibrated position).
+    const gx = clusterGroup.position.x + p.x * clusterS;
+    const gz = p.z * clusterS;
+    const wpos = new THREE.Vector3(gx, anchorH * p.H * clusterS, gz + (p.surfR || p.r) * 0.98 * clusterS);
     wpos.project(camera);
     const sx = (wpos.x * 0.5 + 0.5) * window.innerWidth;
     const sy = (-wpos.y * 0.5 + 0.5) * window.innerHeight;
@@ -1256,7 +1522,7 @@ function animate() {
   }
 
   // Scene-2 "click to add" chip follows the hovered product.
-  // 场景 2 的"点击可添加"胶囊跟随悬停商品。
+  // Scene-2 "tap to add" capsule follows the hovered product.
   if (view === 'browse' && hoverKey && !transitioning) {
     const p = productCalib[hoverKey];
     const anchorH = PRODUCTS[hoverKey].anchorH;
@@ -1271,10 +1537,9 @@ function animate() {
     addChipEl.classList.remove('visible');
   }
 
-  // Edit block parallax
-  if (editBlock && view === 'browse') {
-    editBlock.style.transform = `translate(${-colC * frame.s}px, 0)`;
-  }
+  // Copy screen fades out as the axis slides into browse (continuous with the swipe).
+  // Copy screen fades out as the axis slides into browse (continuous with the gesture).
+  editSection.style.opacity = String(poseT);
 
   animateDetail();
   renderer.render(scene, camera);
@@ -1305,6 +1570,11 @@ function bezier1dDeriv(t, p1, p2) {
 // ===== LOAD SEQUENCE =====
 async function onReady() {
   updateScale();
+  // Boot i18n: restore saved language (default EN) and paint every data-i18n node.
+  // i18n boot: restore the saved language (default EN) and refresh static DOM text.
+  bootI18n();
+  refreshBar();
+  editSection.style.transition = 'none'; // copy opacity now tracked per frame
   // Wait for fonts
   try {
     await Promise.race([
@@ -1321,7 +1591,7 @@ async function onReady() {
   document.body.classList.remove('pre');
   canvas.classList.add('ready');
   // Enter hero state: text block revealed, products shifted right.
-  // 进入首页态：文案显现，商品右移。
+  // Enter home: copy appears, products shift right.
   editSection.classList.add('active');
   requestAnimationFrame(() => editSection.classList.add('revealed'));
   // Show bar
@@ -1330,7 +1600,12 @@ async function onReady() {
     bar.classList.add('show-name');
   }, 420);
   // Generate replaceable product images for the list once meshes exist.
-  // 模型就绪后为列表生成可替换的产品图片。
+  // Generate swappable list images for products once models are ready.
   try { generateProductImages(); } catch(e) { console.warn('image gen failed', e); }
+  // Re-apply the current route now that meshes exist, so a cold load that landed
+  // directly on #/product/… or #/shop renders (models were absent during boot).
+  // After models load, re-apply the current route so a direct refresh into a
+// product/list page renders correctly.
+  applyRoute(parseHash(window.location.hash || '#/'));
 }
 }

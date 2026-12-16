@@ -1,10 +1,7 @@
-// GLB product models are vendored under src/assets/models and imported as URLs.
-// Vite hashes them and emits paths that work from any sub-directory, so the
-// build no longer needs any runtime CDN for the product meshes.
-import vanilla from '../assets/models/vanilla.glb?url';
-import fig from '../assets/models/fig.glb?url';
-import reed from '../assets/models/reed.glb?url';
-import votive from '../assets/models/votive.glb?url';
-import tea from '../assets/models/tea.glb?url';
-
-export const MODEL_URLS: Record<string, string> = { vanilla, fig, reed, votive, tea };
+// Ember & Wick product GLB models.
+// The binaries are inlined as base64 data URLs (see models-bundle.js), so the
+// production build contains NO separate .glb static files and needs no runtime
+// CDN. three's GLTFLoader reads these data: URLs directly.
+// Models are inlined as base64 data URLs; the build has no separate .glb files
+// and no runtime CDN for the meshes.
+export { MODEL_URLS } from './models-bundle.js';

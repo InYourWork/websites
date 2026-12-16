@@ -3,7 +3,7 @@ import './styles/global.css';
 import App from './App';
 
 // Surface script errors instead of a silently blank page (ported from the
-// original inline guard). 将脚本异常显示在页面上，避免无提示的空白页。
+// original inline guard). Show script errors on the page instead of a silent blank.
 window.addEventListener('error', (e) => {
   let d = document.getElementById('err');
   if (!d) {
