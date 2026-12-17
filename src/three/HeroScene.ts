@@ -11,6 +11,12 @@ import { bootI18n, applyI18n, setLang, getLang, t, prod, onLangChange, LANGS } f
 // Backend integration seam (in-memory until a real endpoint is configured in sdk.js).
 // In-memory until an endpoint is configured in sdk.js; never sent or persisted.
 import { getSdk } from '../integrations/sdk';
+// Per-page modules: page-local pure helpers (price parse, money format,
+// email/card validation) and the easing maths are imported from their own
+// modules instead of living inline in the engine.
+import { priceNum } from '../pages/cart';
+import { money, validEmail, luhn } from '../pages/checkout';
+import { easeBezier, bezier1d, bezier1dDeriv } from './easing';
 
 export function initEmberWick() {
   if ((window as any).__EW_INIT__) return; (window as any).__EW_INIT__ = true;
@@ -558,7 +564,6 @@ const cartEmptyEl = document.getElementById('cart-empty');
 const cartTotalEl = document.getElementById('cart-total');
 const cartCheckout = document.getElementById('cart-checkout');
 const cart = []; // {key, qty}
-const priceNum = (p) => parseFloat(String(p).replace(/[^0-9.]/g, '')) || 0;
 const progressSeg = document.getElementById('progress-seg');
 const navShop = document.getElementById('nav-shop');
 const editShopBtn = document.getElementById('edit-shop-btn');
@@ -1154,7 +1159,6 @@ const coSumItems = document.getElementById('co-sum-items');
 const coShipOpts = document.getElementById('co-ship-opts');
 const coPayOpts = document.getElementById('co-pay-opts');
 const coCardFields = document.getElementById('co-card-fields');
-const money = (n) => '€' + n.toFixed(2);
 const subTotal = () => cart.reduce((s, c) => s + priceNum(PRODUCTS[c.key].price) * c.qty, 0);
 const shipCost = () => { const m = SHIPPING.find((s) => s.id === shipMethod); if (!m) return 0; return (m.freeOver !== Infinity && subTotal() >= m.freeOver) ? 0 : m.cost; };
 
@@ -1235,14 +1239,12 @@ function markErr(id, msg) {
   if (e) e.textContent = msg || '';
   return !msg;
 }
-function validEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
 function validateDelivery() {
   let ok = true;
   ok = markErr('co-email', document.getElementById('co-email').value.trim() && !validEmail(document.getElementById('co-email').value) ? t('co.err_email') : (!document.getElementById('co-email').value.trim() ? t('co.err_required') : '')) && ok;
   ['co-first','co-last','co-addr','co-city','co-zip'].forEach((id) => { ok = markErr(id, document.getElementById(id).value.trim() ? '' : t('co.err_required')) && ok; });
   return ok;
 }
-function luhn(num) { let s=0,alt=false; for(let i=num.length-1;i>=0;i--){let d=+num[i]; if(alt){d*=2; if(d>9)d-=9;} s+=d; alt=!alt;} return s%10===0 && num.length>=13; }
 function validatePayment() {
   if (payMethod !== 'card') return true;
   let ok = true;
@@ -1599,28 +1601,6 @@ function animate() {
 
   animateDetail();
   renderer.render(scene, camera);
-}
-
-// ===== EASING =====
-function easeBezier(t0, t1, progress, x1, y1, x2, y2) {
-  if (progress <= 0) return t0;
-  if (progress >= 1) return t1;
-  // Newton's method for x
-  let guess = progress;
-  for (let i = 0; i < 8; i++) {
-    const bx = bezier1d(guess, x1, x2) - progress;
-    if (Math.abs(bx) < 0.0001) break;
-    const dbx = bezier1dDeriv(guess, x1, x2);
-    if (Math.abs(dbx) < 1e-6) break;
-    guess -= bx / dbx;
-  }
-  return t0 + (t1 - t0) * bezier1d(guess, y1, y2);
-}
-function bezier1d(t, p1, p2) {
-  return 3*(1-t)*(1-t)*t*p1 + 3*(1-t)*t*t*p2 + t*t*t;
-}
-function bezier1dDeriv(t, p1, p2) {
-  return 3*(1-t)*(1-t)*p1 + 6*(1-t)*t*(p2-p1) + 3*t*t*(1-p2);
 }
 
 // ===== LOAD SEQUENCE =====

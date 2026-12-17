@@ -13,9 +13,17 @@ buildable project. Confirmed requirements and constraints below.
 ## Layout map
 - `src/main.tsx` — entry: mounts App, adds body `pre` class, global error overlay.
 - `src/App.tsx` — injects the static DOM shell once, then boots the scene engine.
-- `src/appMarkup.ts` — the hero DOM (nav/canvas/overlays/checkout) as a template literal.
+- `src/appMarkup.ts` — composes the hero DOM shell from the per-page markup modules in
+  `src/pages/` (concatenated in the original order, so the injected DOM is unchanged).
+- `src/pages/` — **one module per page**: `shell` (nav/canvases), `home` (hero + browse
+  axis), `shop` (product list), `product` (detail), `cart`, `checkout`. Each exports its
+  markup fragment + page metadata (`route`, `sectionId`, `titleKey`); `cart`/`checkout`
+  also hold their own pure helpers. `src/pages/index.ts` is the page registry.
 - `src/three/HeroScene.ts` — the three.js engine (renderer, calibration, 4-state pose
   timeline, hover springs, fly-to-cart, detail mini-renderer, offscreen image gen).
+  The page sections stay state-machine driven here (they share the engine closure);
+  only pure maths is factored out.
+- `src/three/easing.ts` — bezier easing helpers used by the pose/panel animations.
 - `src/three/data.ts` — PRODUCTS / CUT_POSE / DESCRIPTIONS / SHIPPING / PAYMENTS.
 - `src/three/models.ts` — GLB url map.
 - `src/styles/global.css` — all styling (ported verbatim from the original `<style>`).
@@ -28,6 +36,27 @@ buildable project. Confirmed requirements and constraints below.
   existing scene state functions (so WebGL is never torn down between pages).
 - Routes: `#/` home, `#/browse` centered browse, `#/shop` product list, `#/product/:key` detail,
   `#/cart` full-page cart, `#/checkout` checkout. `applyRoute` normalizes open layers then drives them.
+
+## Pages architecture
+The site is a single persistent 3D scene shared by every route, so the engine keeps one
+imperative closure (`initEmberWick`) rather than re-mounting WebGL per page — that is what
+preserves the hero↔browse horizontal axis and the no-reload transitions. To keep "one page
+per file" readable at the code level WITHOUT changing runtime behaviour, the shell is split
+along page boundaries:
+
+- **Markup** lives in `src/pages/<page>.ts` (`SHELL/HOME/SHOP/PRODUCT/CART/CHECKOUT_MARKUP`
+  + `*Meta`). `src/appMarkup.ts` concatenates them in the original order; the resulting
+  `APP_MARKUP` string is byte-identical to the pre-split single-file shell (verified).
+- **Page-local pure logic** moved next to its page: `priceNum` → `cart`, `money /
+  validEmail / luhn` → `checkout`; bezier easing → `src/three/easing.ts`. HeroScene imports
+  these; the functions themselves are unchanged.
+- **Route-driven sections** (`openList / openDetail / openCartPage / openCheckout` …) stay
+  inside the engine closure because they mutate shared state (`view`, `poseT`, `cart`);
+  moving them out would break the closure and the animations, so they are intentionally not
+  relocated. Each page module documents which `sectionId` it owns and the engine binds to it.
+
+Net effect: the file tree now mirrors the pages (`src/pages/*`), while the DOM and the WebGL
+scene behave exactly as before.
 
 ## Behavior that MUST be preserved
 - Four-state flow: hero -> browse (centered, click-to-add) -> list -> detail.
