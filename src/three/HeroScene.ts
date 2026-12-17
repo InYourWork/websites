@@ -385,19 +385,38 @@ function buildProducts(gltfResults) {
     labelMesh.position.set(0, labelY, 0);
     group.add(labelMesh);
 
-    // Reeds for reed diffuser
+    // Reeds for the reed diffuser, built as a natural two-part stick per reed so it
+    // reads exactly like a real diffuser: a VERTICAL lower section drops straight from
+    // the mouth down to the bottle bottom (the body is wide, so a vertical stick can
+    // never poke through the walls), and an angled upper section rises from the same
+    // mouth pivot and fans outward into a relaxed bouquet. Both parts share one pivot
+    // at the mouth ring, so each reed is a single continuous stick.
     if (key === 'reed') {
-      const reedPts = [[606,122],[630,112],[660,118],[694,113],[720,120],[747,112],[758,128],[640,135],[706,130]];
-      reedPts.forEach(([px, py]) => {
-        const rGeo = new THREE.CylinderGeometry(0.03, 0.03, 1, 8);
-        const rMat = new THREE.MeshStandardMaterial({ color: 0xC9A673, roughness: 0.7 });
-        const reed = new THREE.Mesh(rGeo, rMat);
-        // Simplified: angle them outward from neck
-        const angle = (px - 678) / 100;
-        reed.position.set(angle * 0.3, cal.H * 1.1, 0);
-        reed.rotation.z = angle * 0.3;
-        group.add(reed);
-      });
+      const N = 9;
+      const mouthY = cal.H * 0.82;         // neck opening (shared pivot plane)
+      const bottomY = cal.H * 0.12;        // vertical lower section reaches the bottom
+      const depth = mouthY - bottomY;      // submerged (vertical) length
+      const aboveLen = cal.H * 0.50;       // exposed length that fans above the mouth
+      const mouthR = cal.r * 0.22;         // pivots cluster on the narrow mouth
+      const lowGeo = new THREE.CylinderGeometry(0.022, 0.03, depth, 8);
+      lowGeo.translate(0, -depth / 2, 0);  // hangs straight DOWN from the pivot
+      const upGeo = new THREE.CylinderGeometry(0.022, 0.03, aboveLen, 8);
+      upGeo.translate(0, aboveLen / 2, 0); // rises UP from the pivot before leaning
+      const rMat = new THREE.MeshStandardMaterial({ color: 0xC9A673, roughness: 0.7 });
+      for (let i = 0; i < N; i++) {
+        const az = (i / N) * Math.PI * 2 + (i % 2 ? 0.12 : -0.08);   // azimuth, slight jitter
+        const hr = mouthR * (0.30 + (i % 3) * 0.30);                 // spread over the mouth ring
+        const pivot = new THREE.Group();
+        pivot.userData.isReed = true;    // excluded from the framing bounding box
+        pivot.position.set(Math.cos(az) * hr, mouthY, Math.sin(az) * hr);
+        pivot.rotation.y = az;             // fan direction along this azimuth
+        const low = new THREE.Mesh(lowGeo, rMat);   // vertical, inserted to the bottom
+        pivot.add(low);
+        const up = new THREE.Mesh(upGeo, rMat);
+        up.rotation.z = 0.22 + (i % 3) * 0.07;   // outward fan (~13-20 deg)
+        pivot.add(up);
+        group.add(pivot);
+      }
     }
 
     // Contact shadow
@@ -443,6 +462,26 @@ function calibrateSphere(cxPx, bottomPx, rPx) {
 // largest radius so the printed label wraps the body instead of floating.
 // Scan the front surface at nine points across the label band; take the max
 // radius so the label hugs the body instead of floating.
+// Bounding box that measures ONLY the bottle body, ignoring reed sticks (marked
+// via userData.isReed). Reed length/lean must never shift the framing centre, or
+// the body gets pushed out of view in the detail and thumbnail cameras.
+function bottleBox(root) {
+  root.updateWorldMatrix(true, true);
+  const box = new THREE.Box3();
+  const walk = (o) => {
+    if (o !== root && o.userData && o.userData.isReed) return;
+    if (o.isMesh && o.geometry) {
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      const b = o.geometry.boundingBox.clone();
+      b.applyMatrix4(o.matrixWorld);
+      box.union(b);
+    }
+    for (const c of o.children) walk(c);
+  };
+  walk(root);
+  return box;
+}
+
 function frontSurfaceRadius(group, cal, yLo, yHi) {
   const rc = new THREE.Raycaster();
   const back = new THREE.Vector3(0, 0, -1);
@@ -469,13 +508,14 @@ function buildEnvironment() {
   bumpTex.repeat.set(5, 3);
   const sphereGeo = new THREE.SphereGeometry(1, 64, 64);
 
-  // Balls
+  // Balls. cx/cy/r are the browse-screen (poseT=0) mockup centres; heroCx is the
+  // copy-screen (poseT=1) target centre in frame px so each ball lands inside the
+  // product row instead of being left behind while the cluster shifts right.
   // Mockup centres and radii: (140,668) r36, (1300,657) r51, (1054,693) r19.
-  // Art centres and radii: (140,668) r36, (1300,657) r51, (1054,693) r19.
   const ballData = [
-    { cx: 140, cy: 668, r: 36, role: 'ball1' },
-    { cx: 1300, cy: 657, r: 51, role: 'ball2' },
-    { cx: 1054, cy: 693, r: 19, role: 'ball3' }
+    { cx: 140, cy: 668, r: 36, role: 'ball1', heroCx: 657 },
+    { cx: 1300, cy: 657, r: 51, role: 'ball2', heroCx: 1395 },
+    { cx: 1054, cy: 693, r: 19, role: 'ball3', heroCx: 1120 }
   ];
   const ballMat = new THREE.MeshPhysicalMaterial({
     color: 0xE9DFC8, roughness: 0.5, clearcoat: 0.2,
@@ -489,6 +529,11 @@ function buildEnvironment() {
     ball.position.set(c.x, c.y, c.z);
     ball.castShadow = true;
     ball.userData.role = d.role;
+    // Pre-compute the copy-screen world x for the target frame centre; the render
+    // loop lerps baseX -> heroX by poseT so both screens stay correct.
+    const hc = calibrateSphere(d.heroCx, d.cy + d.r, d.r);
+    ball.userData.baseX = c.x;
+    ball.userData.heroX = hc.x;
     sphereGroup.add(ball);
   });
 }
@@ -953,7 +998,7 @@ function setDetailProduct(key) {
   detailModel.visible = true;
   detailModel.traverse(c => { c.visible = true; if (c.isMesh) { c.castShadow = false; c.receiveShadow = false; } });
   detailModel.updateWorldMatrix(true, true);
-  const box = new THREE.Box3().setFromObject(detailModel);
+  const box = bottleBox(detailModel);
   const size = box.getSize(new THREE.Vector3());
   const center = box.getCenter(new THREE.Vector3());
   const maxDim = Math.max(size.x, size.y, size.z) || 1;
@@ -1005,7 +1050,7 @@ function generateProductImages() {
     model.visible = true;
     model.traverse(c => { c.visible = true; if (c.isMesh) { c.castShadow = false; c.receiveShadow = false; } });
     model.updateWorldMatrix(true, true);
-    const box = new THREE.Box3().setFromObject(model);
+    const box = bottleBox(model);
     const size = box.getSize(new THREE.Vector3());
     const center = box.getCenter(new THREE.Vector3());
     const maxDim = Math.max(size.x, size.y, size.z) || 1;
@@ -1496,6 +1541,17 @@ function animate() {
       shadow.position.z = worldZ;
       shadow.scale.setScalar(clusterS * (1 + 0.5 * hl));
       shadow.material.opacity = 0.5 * (1 - 0.55 * hl);
+    }
+  }
+
+  // Decorative balls: the product cluster shifts right on the copy screen while the
+  // balls would otherwise stay put, so ease each ball from its browse-screen base
+  // x to its pre-calibrated copy-screen target x as poseT -> 1 (0 returns it home).
+  if (sphereGroup) {
+    for (const b of sphereGroup.children) {
+      if (b.userData && b.userData.baseX != null) {
+        b.position.x = b.userData.baseX + (b.userData.heroX - b.userData.baseX) * poseT;
+      }
     }
   }
 
