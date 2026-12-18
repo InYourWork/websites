@@ -120,6 +120,12 @@ so the WebGL scene and all its tuned detail never reload between pages.
   `CartPage`, `CheckoutPage`. Each reuses the existing tuned CSS vocabulary
   (`.pl-*`, `.rd-*`, `.st-*`, `.se-*`, `.pd-*`, `.co-*`) so styling is identical to the
   former overlays.
+- `src/three/ProductViewer.ts` — a **standalone** three.js viewer used by `ProductPage`.
+  It spins up its own small renderer (same `RoomEnvironment` IBL, light rig, tone mapping
+  and framing as the hero) so the detail page shows a live, drag-to-rotate 3D model without
+  ever touching the home hero canvas (zero regression). GLBs come from the inlined base64
+  `MODEL_URLS` and are cached module-wide. Products with no GLB (the pillar) fall back to
+  the captured photo; a 3D/Photo toggle switches between them when both exist.
 
 Routes (hash): `#/` and `#/browse` drive the 3D layer; `#/shop`, `#/product/:key`,
 `#/read`, `#/stores`, `#/search`, `#/cart`, `#/checkout` render React pages.

@@ -762,3 +762,12 @@ a.rd-btn { text-decoration: none; display: inline-block; text-align: center; }
 .page .co-close { display: none; }
 /* Cart back-link sits under the title, left-aligned, like a normal page breadcrumb. */
 .page .pl-head .pl-close { margin-top: 16px; }
+
+/* ---- Detail page 3D viewer ---- */
+.pd-stage .pd-3d { display: block; cursor: grab; touch-action: none; }
+.pd-stage .pd-3d:active { cursor: grabbing; }
+/* 3D/Photo switch floats inside the stage bottom-centre, not in the copy column. */
+.pd-stage .pd-toggle { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%);
+  margin-top: 0; background: rgba(251,244,228,0.82); backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px -8px rgba(59,49,34,0.4); }
+.pd-stage .pd-toggle-btn { padding: 7px 18px; }
