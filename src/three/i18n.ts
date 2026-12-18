@@ -65,7 +65,7 @@ export const STRINGS: Record<Lang, Dict> = {
 
     'list.eyebrow': 'Shop all',
     'list.title': 'The collection',
-    'list.close': 'Close',
+    'list.close': 'Back to home',
     'list.view': 'View product →',
 
     'detail.back': '← Back to list',
@@ -184,7 +184,7 @@ export const STRINGS: Record<Lang, Dict> = {
 
     'list.eyebrow': '全部商品',
     'list.title': '系列产品',
-    'list.close': '关闭',
+    'list.close': '返回首页',
     'list.view': '查看详情 →',
 
     'detail.back': '← 返回列表',
@@ -303,7 +303,7 @@ export const STRINGS: Record<Lang, Dict> = {
 
     'list.eyebrow': '전체 상품',
     'list.title': '컬렉션',
-    'list.close': '닫기',
+    'list.close': '홈으로',
     'list.view': '상세 보기 →',
 
     'detail.back': '← 목록으로',
@@ -441,7 +441,12 @@ const EXTRA: Record<Lang, Dict> = {
     'stores.tag': 'Our flagship rooms across Europe.',
     'stores.back': 'Back home',
     'search.placeholder': 'Search products, notes, scents...',
-    'search.back': 'Close',
+    'search.back': 'Back to home',
+    'co.name': 'Full name',
+    'co.zip': 'ZIP / Postal code',
+    'footer.tag': 'Slow fragrance, hand-poured.',
+    'footer.shop': 'Shop',
+    'footer.about': 'About',
   },
   zh: {
     'meta.read': 'Ember & Wick — 品牌日志',
@@ -499,7 +504,12 @@ const EXTRA: Record<Lang, Dict> = {
     'stores.tag': '遍布欧洲的旗舰体验空间。',
     'stores.back': '返回首页',
     'search.placeholder': '搜索产品、香调、香气……',
-    'search.back': '关闭',
+    'search.back': '返回首页',
+    'co.name': '姓名',
+    'co.zip': '邮编',
+    'footer.tag': '手工浇注的慢香氛。',
+    'footer.shop': '选购',
+    'footer.about': '关于',
   },
   ko: {
     'meta.read': 'Ember & Wick — 저널',
@@ -557,7 +567,12 @@ const EXTRA: Record<Lang, Dict> = {
     'stores.tag': '유럽 각지의 플래그십 공간.',
     'stores.back': '홈으로',
     'search.placeholder': '제품, 향, 노트를 검색하세요…',
-    'search.back': '닫기',
+    'search.back': '홈으로',
+    'co.name': '이름',
+    'co.zip': '우편번호',
+    'footer.tag': '손으로 붓는 느린 향기.',
+    'footer.shop': '쇼핑',
+    'footer.about': '소개',
   }
 };
 (['en', 'zh', 'ko'] as Lang[]).forEach((L) => { Object.assign(STRINGS[L], EXTRA[L]); });
@@ -596,7 +611,9 @@ export const PRODUCTS_L: Record<Lang, Record<string, ProductL10n>> = {
 
 // ===== runtime =====
 let current: Lang = 'en';
-let onChange: (() => void) | null = null;
+// Language-change subscribers. The imperative hero (refreshLiveText) and the
+// React store both register here; this is a multi-listener set, not a single slot.
+let onChange: Array<() => void> = [];
 
 export function initLang(l?: string | null): void {
   if (l === 'en' || l === 'zh' || l === 'ko') current = l;
@@ -607,9 +624,9 @@ export function setLang(l: Lang): void {
   current = l;
   try { localStorage.setItem('ew-lang', l); } catch {}
   applyI18n();
-  if (onChange) onChange();
+  onChange.forEach((cb) => cb());
 }
-export function onLangChange(cb: () => void): void { onChange = cb; }
+export function onLangChange(cb: () => void): void { onChange.push(cb); }
 
 export function t(key: string): string {
   return (STRINGS[current] && STRINGS[current][key]) ?? STRINGS.en[key] ?? key;

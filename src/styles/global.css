@@ -660,3 +660,105 @@ html.page-cart .cart-back { display: inline-flex; }
   .se-results { grid-template-columns:repeat(2,1fr); }
 }
 @media (max-width:460px) { .se-results { grid-template-columns:1fr; } }
+
+/* ===== REACT PAGE LAYER (route-mounted pages above the hidden home 3D) ===== */
+/* The home engine (#home-layer) stays mounted for scene persistence; while a real
+   page route is active the html element carries .route-page, which hides the 3D layer
+   and lets the opaque React page scroll normally — so navigation feels like separate
+   pages while the WebGL scene is never torn down. */
+#home-layer { display: block; }
+html.route-page #home-layer { display: none; }
+html.route-page .nav, html.route-page .logo { opacity: 1; }
+
+.page {
+  position: fixed; inset: 0; z-index: 150; background: #FBF3E2; color: #1C1305;
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  animation: pageIn .32s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes pageIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.page-nav { position: sticky; top: 0; z-index: 20; }
+.page-nav .nav { position: fixed; }
+.page-body { max-width: 1200px; margin: 0 auto; padding: 0 32px 40px; }
+/* Reuse the overlay content wrappers inside the page flow (they carry their own top padding). */
+.page .pl-inner, .page .pd-inner { max-width: 1200px; }
+.page .pl-inner { padding-top: clamp(104px, 15vh, 150px); }
+/* Checkout rendered as a page, not a fixed overlay. */
+.page .co { position: static; opacity: 1; pointer-events: auto; background: transparent; }
+.page .co-inner { padding-top: clamp(104px, 14vh, 130px); }
+
+/* missing checkout summary / done classes reused by the React CheckoutPage */
+.co-sum-item { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+.co-sum-thumb { width: 48px; height: 48px; flex: none; border-radius: 8px; overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #F3E7CE, #E4D0A8); display: grid; place-items: center; }
+.co-sum-thumb img { width: 92%; height: 92%; object-fit: contain; }
+.co-sum-name { font: 400 14px 'Geist', sans-serif; color: #3a2f1c; }
+.co-sum-name span { opacity: .55; margin-left: 6px; font-size: 12px; }
+.co-done { text-align: center; padding: 48px 16px 8px; }
+.co-done-badge { width: 64px; height: 64px; margin: 0 auto 18px; border-radius: 50%;
+  display: grid; place-items: center; background: #3f7a4f; color: #fff; font-size: 30px; }
+
+/* Cart page */
+.cart-pg { display: grid; grid-template-columns: 1fr 320px; gap: 40px; align-items: start; }
+.cart-pg-lines { display: flex; flex-direction: column; gap: 14px; }
+.cart-pg-line { display: grid; grid-template-columns: 76px 1fr auto auto auto; gap: 16px; align-items: center;
+  background: #fff; border: 1px solid rgba(28,19,5,0.08); border-radius: 12px; padding: 12px 16px; }
+.cart-pg-thumb { width: 76px; height: 76px; border-radius: 8px; cursor: pointer; overflow: hidden;
+  background: radial-gradient(circle at 50% 40%, #F3E7CE, #E4D0A8); display: grid; place-items: center; }
+.cart-pg-thumb img { width: 90%; height: 90%; object-fit: contain; }
+.cart-pg-info .cart-pg-name { font: 500 16px 'Lora', serif; color: #1C1305; }
+.cart-pg-info .cart-pg-price { font: 400 14px 'Geist', sans-serif; color: #6b5a3c; margin-top: 4px; }
+.cart-pg-qty { display: inline-flex; align-items: center; border: 1px solid rgba(28,19,5,0.2); border-radius: 999px; }
+.cart-pg-qty button { border: none; background: none; width: 32px; height: 32px; cursor: pointer; font-size: 17px; color: #1C1305; }
+.cart-pg-qty span { min-width: 22px; text-align: center; font: 500 14px 'Geist', sans-serif; }
+.cart-pg-line-total { font: 500 15px 'Lora', serif; color: #1C1305; min-width: 74px; text-align: right; }
+.cart-pg-remove { border: none; background: none; cursor: pointer; font: 400 12px 'Geist', sans-serif; color: #9c8b6d; text-decoration: underline; }
+.cart-pg-foot { border-top: 1px solid rgba(28,19,5,0.12); padding-top: 20px; }
+.cart-pg-total { display: flex; justify-content: space-between; font: 500 18px 'Lora', serif; color: #1C1305; margin-bottom: 18px; }
+.cart-pg-empty { text-align: center; padding: 48px 0; color: #6b5a3c; font: 400 16px 'Geist', sans-serif; }
+.cart-pg-empty .rd-btn { margin-top: 20px; }
+
+@media (max-width: 760px) {
+  .cart-pg { grid-template-columns: 1fr; }
+  .cart-pg-line { grid-template-columns: 64px 1fr auto; grid-auto-rows: auto; }
+  .cart-pg-line-total, .cart-pg-remove { grid-column: 2 / 4; text-align: left; }
+  .page-body { padding: 0 20px 32px; }
+}
+
+/* ---- React page shell: anchors reusing overlay button/card classes ---- */
+a.pl-close { text-decoration: none; display: inline-block; text-align: center; }
+a.rd-card { text-decoration: none; color: inherit; display: flex; }
+a.rd-btn { text-decoration: none; display: inline-block; text-align: center; }
+
+/* ---- Site footer (React content pages) ---- */
+.page-foot { border-top: 1px solid rgba(28,19,5,0.12); margin-top: 64px; background: #F4E8CF; }
+.page-foot-inner { max-width: 1200px; margin: 0 auto; padding: 48px 32px 32px;
+  display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+.page-foot-logo { font: 500 22px 'Lora', serif; color: #1C1305; letter-spacing: .01em; }
+.page-foot-tag { font: 400 14px/1.6 'Geist', sans-serif; color: #6b5a3c; margin-top: 8px; max-width: 300px; }
+.page-foot-cols { display: flex; gap: 64px; flex-wrap: wrap; }
+.page-foot-col { display: flex; flex-direction: column; gap: 10px; }
+.page-foot-col h4 { font: 500 12px 'Geist', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #9a7b3f; margin: 0 0 6px; }
+.page-foot-col a { font: 400 14px 'Geist', sans-serif; color: #3a2f1c; text-decoration: none; width: fit-content; }
+.page-foot-col a:hover { text-decoration: underline; }
+.page-foot-base { max-width: 1200px; margin: 0 auto; padding: 18px 32px 26px;
+  font: 400 12px 'Geist', sans-serif; color: #9c8b6d; border-top: 1px solid rgba(28,19,5,0.08); }
+@media (max-width: 760px) {
+  .page-foot-inner { padding: 36px 20px 24px; }
+  .page-foot-cols { gap: 36px; }
+}
+
+/* ---- React page back-controls: read as page navigation, not modal buttons ---- */
+/* The old .pl-close was a bordered pill (modal-close affordance). On real pages we
+   drop the chrome and render a subtle text link, so it never reads as a popup. */
+.page .pl-close {
+  border: 0; background: none; padding: 0; border-radius: 0;
+  color: #1C1305; opacity: .6; font: 500 14px 'Geist', sans-serif;
+  letter-spacing: 0; text-decoration: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px;
+  transition: opacity .2s;
+}
+.page .pl-close:hover { opacity: 1; background: none; text-decoration: underline; }
+/* Checkout rendered as a page: the floating "×" close is a modal cue, remove it. */
+.page .co-close { display: none; }
+/* Cart back-link sits under the title, left-aligned, like a normal page breadcrumb. */
+.page .pl-head .pl-close { margin-top: 16px; }

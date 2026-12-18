@@ -97,14 +97,37 @@ Two inert-by-default integration seams, matching the workspace's other suites:
   later without touching the storefront.
 - Not formally published; this round is a preview version.
 
-## Nav content pages (Read / Stores / Search)
-The top navigation links Shop, Read, Stores and Search are all live and each opens
-a full-screen overlay that reuses the shared `.pl` fixed-overlay shell (so the 3D
-scene behind is never re-mounted). Routing is hash-based: `#read`, `#stores`, `#search`.
-- **Read** (`src/pages/read.ts`): static editorial markup, fully translated via `data-i18n`.
-- **Stores** (`src/pages/stores.ts`): grid painted at runtime from the `STORES` array
-  in `src/three/data.ts`; labels translate on language change.
-- **Search** (`src/pages/search.ts`): live filter over `PRODUCTS` across localised
-  name/type/notes/description; results reuse `.pl-card` and link into product detail.
-All three repaint on language switch via `refreshLiveText()` in `src/three/HeroScene.ts`
-and are closed centrally in `applyRoute()`.
+## React page layer (real per-route components)
+The top navigation links Shop, Read, Stores, Search (plus Basket / product detail /
+cart / checkout) are now **real React components**, one file per route, mounted by a
+hash router — not CSS-class toggles inside a single container. The imperative three.js
+hero (`src/three/HeroScene.ts`) is preserved untouched and stays mounted for the whole
+session; it is simply hidden (via `html.route-page`) whenever a content route is active,
+so the WebGL scene and all its tuned detail never reload between pages.
+
+- `src/app/store.tsx` — one framework-agnostic observable store (exposed as
+  `window.__EW_STORE`) that is the single source of truth for the cart, the captured
+  product images and the active language. The 3D hero writes into it (add-to-basket,
+  model render) and the React pages read from it, so state survives every navigation.
+- `src/app/useRoute.ts` — subscribes a component to `hashchange`; `src/router.ts` stays
+  the parse/format authority.
+- `src/App.tsx` — maps each route to its page component inside `PageShell`, and toggles
+  `html.route-page` (hides the 3D layer, hands scroll to the page).
+- `src/app/components/` — `Header` (real `<a href="#/…">` nav + language dropdown +
+  live basket badge), `Footer`, `HomeEngine` (injects the tuned DOM shell and calls
+  `initEmberWick()` once), `PageShell` (Header + main + Footer wrapper).
+- `src/app/pages/` — `ShopPage`, `ProductPage`, `ReadPage`, `StoresPage`, `SearchPage`,
+  `CartPage`, `CheckoutPage`. Each reuses the existing tuned CSS vocabulary
+  (`.pl-*`, `.rd-*`, `.st-*`, `.se-*`, `.pd-*`, `.co-*`) so styling is identical to the
+  former overlays.
+
+Routes (hash): `#/` and `#/browse` drive the 3D layer; `#/shop`, `#/product/:key`,
+`#/read`, `#/stores`, `#/search`, `#/cart`, `#/checkout` render React pages.
+
+### Language & state coherence
+Every page consumes the store context (`useApp()`), so switching language in the header
+re-renders the whole content subtree; the hero's own DOM is refreshed by
+`refreshLiveText()` via `onLangChange`. The hero's animation loop is guarded so it never
+forces navigation while a content page is active (`html.route-page`), keeping each route
+stable. The cart, captured product images and language persist across every page because
+they all live in the shared store.

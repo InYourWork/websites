@@ -671,6 +671,7 @@ function isOverlayOpen() {
          (ps && ps.classList.contains('open')) ||
          (pse && pse.classList.contains('open')) ||
          (document.documentElement.classList.contains('page-cart')) ||
+         (document.documentElement.classList.contains('route-page')) ||
          (cartPanel.classList.contains('open'));
 }
 window.addEventListener('wheel', (e) => {
@@ -1180,6 +1181,7 @@ function generateProductImages() {
     imgScene.add(grp);
     imgRenderer.render(imgScene, imgCam);
     productImages[k] = imgCanvas.toDataURL('image/png');
+    { const st = (window as any).__EW_STORE; if (st) st.setImage(k, productImages[k]); }
     imgScene.remove(grp);
     const card = plGrid.children[idx];
     if (card) { const im = card.querySelector('img'); if (im && !im.getAttribute('src')) im.src = productImages[k]; }
@@ -1217,6 +1219,7 @@ function renderCart() {
 function addToCart(key) {
   const found = cart.find((c) => c.key === key);
   if (found) found.qty++; else cart.push({ key, qty: 1 });
+  { const st = (window as any).__EW_STORE; if (st) st.add(key); }
   renderCart();
   // Analytics seam: buffered in memory only; harmless when no backend is wired.
   getSdk().trackEvent('add_to_cart', { key, qty: cart.find((c) => c.key === key)?.qty });
@@ -1240,10 +1243,11 @@ function openCartPage() {
 }
 function closeCartPage() { document.documentElement.classList.remove('page-cart'); if (!isCartDrawerOpen()) cartPanel.setAttribute('aria-hidden', 'true'); }
 const cartDotCount = basketDot.querySelector('.count');
-basketWrap.addEventListener('click', () => {
-  // On the cart page the Basket button returns home; elsewhere it opens the drawer.
-  if (document.documentElement.classList.contains('page-cart')) go({ name: 'home' }); else openCartDrawer();
-});
+// The shared store is the cart's source of truth, so the hero's basket badge stays
+// in sync with adds made from the React pages. Basket click routes to the cart PAGE.
+{ const st = (window as any).__EW_STORE;
+  if (st) { const __sync = () => { if (cartDotCount) cartDotCount.textContent = st.count() ? String(st.count()) : ''; }; st.subscribe(__sync); __sync(); } }
+basketWrap.addEventListener('click', () => { go({ name: 'cart' }); });
 document.getElementById('cart-close').addEventListener('click', closeCartDrawer);
 document.getElementById('cart-view').addEventListener('click', () => { closeCartDrawer(); go({ name: 'cart' }); });
 document.getElementById('cart-back').addEventListener('click', () => go({ name: 'list' }));
@@ -1434,6 +1438,14 @@ if (_cardnum) _cardnum.addEventListener('input', () => { let v=_cardnum.value.re
 // Hash is the source of truth: normalise layer open/close, then drive existing
 // state functions so 3D never reloads.
 function applyRoute(r) {
+  // Home and browse are the only routes the imperative 3D layer drives. Every other
+  // menu is a real React page mounted above it, so leave the scene exactly where it is
+  // (the layer is visually hidden via html.route-page) and only latch the header state.
+  if (r.name !== 'home' && r.name !== 'browse') {
+    document.documentElement.classList.add('nav-solid');
+    getSdk().trackPageView(r.name === 'product' && r.key ? 'product:' + r.key : r.name);
+    return;
+  }
   if (r.name !== 'product' && detailSection.classList.contains('open')) {
     detailSection.classList.remove('open'); detailSection.setAttribute('aria-hidden', 'true'); detailKey = null;
   }
@@ -1551,7 +1563,9 @@ function animate() {
   }
   // Cross-boundary auto-switch (wheel / key / inertia parity with the drag release).
   // Overscroll switches screens (wheel/keys/inertia match drag release).
-  if (!dragging && !transitioning) {
+  // While a React content page owns the screen (html.route-page) the hidden 3D
+  // layer must never drive navigation, so skip this automatic route switch.
+  if (!dragging && !transitioning && !document.documentElement.classList.contains('route-page')) {
     if (view === 'hero' && colT > -COL_STEP * 0.4) go({ name: 'browse' });
     else if (view === 'browse' && colT < -COL_STEP * 0.6) go({ name: 'home' });
   }
