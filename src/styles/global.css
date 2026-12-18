@@ -453,7 +453,7 @@ html.page-cart .cart-back { display: inline-flex; }
 .pl {
   position: fixed; inset: 0; z-index: 120; background: #FBF3E2;
   opacity: 0; pointer-events: none; transition: opacity 0.4s;
-  overflow-y: auto;
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
 }
 .pl.open { opacity: 1; pointer-events: auto; }
 .pl-inner { max-width: 1200px; margin: 0 auto; padding: clamp(96px, 13vh, 140px) 32px 64px; }
@@ -595,3 +595,75 @@ html.page-cart .cart-back { display: inline-flex; }
 .browse-back:hover { background: #fffdf8; }
 .logo { cursor: pointer; }
 
+
+/* ===== NAV CONTENT PAGES: Read / Stores / Search ===== */
+/* These full-screen overlays reuse .pl, but their inner blocks need their own
+   styling so each reads as a real page (covers, cards, grids) instead of plain
+   stacked text. Editorial cover art is rendered with layered warm gradients in
+   the brand palette (no external images). */
+
+/* --- Read / journal --- */
+.rd-lead { font: 400 clamp(15px,1.5vw,17px) 'Geist',sans-serif; color:#6b5a3c; max-width:60ch; margin:-16px 0 32px; }
+.rd-feat { display:grid; grid-template-columns:1.15fr 1fr; gap:0; border:1px solid rgba(28,19,5,0.10); border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 18px 44px rgba(60,40,16,0.10); margin-bottom:34px; }
+.rd-feat-img { min-height:320px; background:
+    radial-gradient(120% 90% at 30% 22%, #F6E3C0 0%, #E7C893 42%, #C89B5B 100%); position:relative; }
+.rd-feat-img::after { content:''; position:absolute; left:50%; top:46%; transform:translate(-50%,-50%);
+    width:120px; height:150px; border-radius:50% 50% 46% 46%/60% 60% 40% 40%;
+    background:radial-gradient(circle at 50% 30%, #FFF3D6 0%, #F4C86A 38%, #B9782F 78%, rgba(185,120,47,0) 100%);
+    filter:blur(2px); opacity:.92; }
+.rd-feat-body { padding:34px 34px 30px; display:flex; flex-direction:column; justify-content:center; }
+.rd-tag { font:600 12px 'Geist',sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#9a7b3f; margin-bottom:12px; }
+.rd-feat-title { font:500 clamp(26px,3vw,34px) 'Lora',serif; color:#1C1305; line-height:1.18; margin-bottom:14px; }
+.rd-excerpt { font:400 16px/1.6 'Geist',sans-serif; color:#4a3d28; margin-bottom:16px; }
+.rd-meta { font:400 13px 'Geist',sans-serif; color:#9c8b6d; }
+.rd-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+.rd-card { background:#fff; border:1px solid rgba(28,19,5,0.08); border-radius:14px; overflow:hidden; cursor:pointer;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; display:flex; flex-direction:column; }
+.rd-card:hover { transform:translateY(-4px); box-shadow:0 18px 40px rgba(60,40,16,0.12); }
+.rd-card-img { aspect-ratio:4/3; position:relative; }
+.rd-card:nth-child(1) .rd-card-img { background:radial-gradient(120% 120% at 30% 20%, #F3E2BE, #D6B071 70%, #A87B42); }
+.rd-card:nth-child(2) .rd-card-img { background:radial-gradient(120% 120% at 70% 25%, #EFE0C6, #C79A63 72%, #8C5E33); }
+.rd-card:nth-child(3) .rd-card-img { background:radial-gradient(120% 120% at 45% 20%, #F6EBCF, #E0C48A 70%, #B08A50); }
+.rd-card-img::after { content:''; position:absolute; left:50%; top:56%; transform:translate(-50%,-50%);
+    width:44px; height:56px; border-radius:50% 50% 46% 46%/60% 60% 40% 40%;
+    background:radial-gradient(circle at 50% 32%, #FFF6E2 0%, #F4C86A 42%, #B9782F 82%, rgba(185,120,47,0) 100%);
+    filter:blur(1px); opacity:.9; }
+.rd-card .rd-tag { padding:18px 20px 0; margin-bottom:8px; }
+.rd-title { font:500 19px/1.3 'Lora',serif; color:#1C1305; padding:0 20px; margin-bottom:8px; }
+.rd-card .rd-excerpt { font-size:14px/1.55; color:#6b5a3c; padding:0 20px; margin-bottom:12px; }
+.rd-card .rd-meta { padding:0 20px 20px; margin-top:auto; }
+.rd-cta { display:flex; justify-content:center; margin-top:40px; }
+.rd-btn { border:none; background:#3B2C15; color:#FBF3E2; font:500 14px 'Geist',sans-serif; letter-spacing:.04em;
+    padding:14px 34px; border-radius:999px; cursor:pointer; transition:transform .2s, box-shadow .2s; }
+.rd-btn:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(59,44,21,0.28); }
+
+/* --- Stores --- */
+.st-lead { font:400 clamp(15px,1.6vw,18px) 'Geist',sans-serif; color:#6b5a3c; margin:-16px 0 30px; }
+.st-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+.st-card { background:#fff; border:1px solid rgba(28,19,5,0.09); border-radius:14px; padding:26px 28px;
+    transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s; }
+.st-card:hover { transform:translateY(-3px); box-shadow:0 16px 36px rgba(60,40,16,0.10); }
+.st-city { font:500 21px 'Lora',serif; color:#1C1305; margin-bottom:16px; }
+.st-row { display:flex; gap:14px; margin-bottom:11px; font:400 14px/1.5 'Geist',sans-serif; }
+.st-k { flex:none; width:70px; color:#9a7b3f; text-transform:uppercase; letter-spacing:.08em; font-size:11px; font-weight:600; padding-top:2px; }
+.st-v { color:#4a3d28; }
+.st-more { margin-top:16px; font:500 12px 'Geist',sans-serif; letter-spacing:.08em; text-transform:uppercase; color:#9a7b3f; }
+
+/* --- Search --- */
+.se-field { margin:-8px 0 18px; }
+.se-field input { width:100%; max-width:560px; border:1px solid rgba(28,19,5,0.22); background:#fff; color:#1C1305;
+    font:400 16px 'Geist',sans-serif; padding:15px 22px; border-radius:999px; outline:none; transition:border .2s, box-shadow .2s; }
+.se-field input:focus { border-color:#9a7b3f; box-shadow:0 0 0 4px rgba(154,123,63,0.12); }
+.se-field input::placeholder { color:#a89577; }
+.se-status { font:400 14px 'Geist',sans-serif; color:#9c8b6d; margin-bottom:22px; }
+.se-results { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+
+/* --- Responsive --- */
+@media (max-width:760px) {
+  .rd-feat { grid-template-columns:1fr; }
+  .rd-feat-img { min-height:200px; }
+  .rd-grid { grid-template-columns:1fr; }
+  .st-grid { grid-template-columns:1fr; }
+  .se-results { grid-template-columns:repeat(2,1fr); }
+}
+@media (max-width:460px) { .se-results { grid-template-columns:1fr; } }

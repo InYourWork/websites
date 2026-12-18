@@ -8,8 +8,12 @@ import { cartMeta, CART_MARKUP } from './cart';
 import { checkoutMeta, CHECKOUT_MARKUP } from './checkout';
 import { shopMeta, SHOP_MARKUP } from './shop';
 import { productMeta, PRODUCT_MARKUP } from './product';
+import { readMeta, READ_MARKUP } from './read';
+import { storesMeta, STORES_MARKUP } from './stores';
+import { searchMeta, SEARCH_MARKUP } from './search';
 
-// Concatenated in the exact original order so the resulting DOM is byte-identical.
+// Concatenated in the original order so the pre-existing DOM is unchanged; the
+// three new content pages (Read / Stores / Search) are appended after it.
 export const PAGE_MARKUPS = [
   SHELL_MARKUP,
   HOME_MARKUP,
@@ -17,9 +21,12 @@ export const PAGE_MARKUPS = [
   CHECKOUT_MARKUP,
   SHOP_MARKUP,
   PRODUCT_MARKUP,
+  READ_MARKUP,
+  STORES_MARKUP,
+  SEARCH_MARKUP,
 ];
 
 // Ordered page metadata (shell first as the shared frame, then the routed pages).
-export const PAGES = [shellMeta, homeMeta, shopMeta, productMeta, cartMeta, checkoutMeta];
+export const PAGES = [shellMeta, homeMeta, shopMeta, productMeta, cartMeta, checkoutMeta, readMeta, storesMeta, searchMeta];
 
-export { shellMeta, homeMeta, cartMeta, checkoutMeta, shopMeta, productMeta };
+export { shellMeta, homeMeta, cartMeta, checkoutMeta, shopMeta, productMeta, readMeta, storesMeta, searchMeta };

@@ -6,7 +6,7 @@
 // Lightweight hash router: the single source of truth for page state. The
 // runtime has no history fallback, so hash routes support forward/back and a
 // direct refresh into any page; the 3D scene lives behind it and never reloads.
-export type RouteName = 'home' | 'browse' | 'list' | 'product' | 'cart' | 'checkout';
+export type RouteName = 'home' | 'browse' | 'list' | 'product' | 'cart' | 'checkout' | 'read' | 'stores' | 'search';
 
 export interface Route { name: RouteName; key?: string; }
 
@@ -18,6 +18,9 @@ const TITLE_KEY: Record<RouteName, string> = {
   product: 'meta.product',
   cart: 'meta.cart',
   checkout: 'meta.checkout',
+  read: 'meta.read',
+  stores: 'meta.stores',
+  search: 'meta.search',
 };
 
 // ---- Preview-channel preservation ------------------------------------------
@@ -45,6 +48,9 @@ export function parseHash(h: string): Route {
   if (h === '/shop') return { name: 'list' };
   if (h === '/cart') return { name: 'cart' };
   if (h === '/checkout') return { name: 'checkout' };
+  if (h === '/read') return { name: 'read' };
+  if (h === '/stores') return { name: 'stores' };
+  if (h === '/search') return { name: 'search' };
   return { name: 'home' };
 }
 
@@ -55,6 +61,9 @@ function routePath(r: Route): string {
     case 'product': return '/product/' + (r.key || '');
     case 'cart': return '/cart';
     case 'checkout': return '/checkout';
+    case 'read': return '/read';
+    case 'stores': return '/stores';
+    case 'search': return '/search';
     default: return '/';
   }
 }

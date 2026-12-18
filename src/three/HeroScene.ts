@@ -5,7 +5,7 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { MODEL_URLS } from './models';
-import { PRODUCTS, CUT_POSE, DESCRIPTIONS, SHIPPING, PAYMENTS } from './data';
+import { PRODUCTS, CUT_POSE, DESCRIPTIONS, SHIPPING, PAYMENTS, STORES } from './data';
 import { go, startRouter, parseHash, setTitle, bindTitleResolver } from '../router';
 import { bootI18n, applyI18n, setLang, getLang, t, prod, onLangChange, LANGS } from './i18n';
 // Backend integration seam (in-memory until a real endpoint is configured in sdk.js).
@@ -661,9 +661,15 @@ function isOverlayOpen() {
   const co = document.getElementById('checkout');
   const pl = document.getElementById('product-list');
   const pd = document.getElementById('product-detail');
+  const pr = document.getElementById('page-read');
+  const ps = document.getElementById('page-stores');
+  const pse = document.getElementById('page-search');
   return (co && co.classList.contains('open')) ||
          (pl && pl.classList.contains('open')) ||
          (pd && pd.classList.contains('open')) ||
+         (pr && pr.classList.contains('open')) ||
+         (ps && ps.classList.contains('open')) ||
+         (pse && pse.classList.contains('open')) ||
          (document.documentElement.classList.contains('page-cart')) ||
          (cartPanel.classList.contains('open'));
 }
@@ -680,11 +686,15 @@ window.addEventListener('keydown', (e) => {
     if (langEl && langEl.classList.contains('open')) { closeLang(); return; }
     if (cartPanel.classList.contains('open')) { closeCartDrawer(); return; }
     if (document.documentElement.classList.contains('page-cart')) { go({ name: 'home' }); return; }
+    const openNavPage = document.querySelector('#page-read.open, #page-stores.open, #page-search.open');
+    if (openNavPage) { go({ name: 'home' }); return; }
     if (view === 'detail') { go({ name: 'list' }); }
     else if (view === 'list') { go({ name: poseT < 0.5 ? 'browse' : 'home' }); }
     else if (view === 'browse') { go({ name: 'home' }); }
     return;
   }
+  // Under any full-screen overlay page, keyboard must not scroll/switch the hero axis.
+  if (isOverlayOpen()) return;
   if ((e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') && view === 'hero') { e.preventDefault(); go({ name: 'browse' }); }
   if ((e.key === 'ArrowUp' || e.key === 'PageUp') && view === 'browse') { e.preventDefault(); go({ name: 'home' }); }
   // Left/right arrows move along the shared axis and switch screens (swipe parity).
@@ -739,6 +749,8 @@ function refreshLiveText() {
   if (coSection.classList.contains('open')) { buildShipOpts(); buildPayOpts(); buildSummary(); }
   if (detailSection.classList.contains('open') && detailKey) openDetail(detailKey);
   if (listSection.classList.contains('open')) { plGrid.innerHTML = ''; buildList(); }
+  if (pageStores.classList.contains('open')) buildStores();
+  if (pageSearch.classList.contains('open')) runSearch();
   setTitle(parseHash(window.location.hash || '#/'));
 }
 onLangChange(refreshLiveText);
@@ -915,6 +927,104 @@ function closeList() {
     editSection.classList.add('active');
     editSection.classList.add('revealed');
   }
+}
+
+// ===== NAV CONTENT PAGES: Read / Stores / Search =====
+// These three opaque overlay pages are reached from the top nav. They reuse the
+// same fixed-overlay + `.open` toggle pattern as the product list, so the 3D scene
+// behind them is never re-mounted. Read is pure data-i18n markup; Stores and
+// Search paint their grids from data (STORES / PRODUCTS) and refresh on language
+// change.
+const pageRead = document.getElementById('page-read');
+const pageStores = document.getElementById('page-stores');
+const pageSearch = document.getElementById('page-search');
+const storesGrid = document.getElementById('stores-grid');
+const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
+const searchResults = document.getElementById('search-results');
+const searchStatus = document.getElementById('search-status');
+const navPages: [string, HTMLElement][] = [
+  ['read', pageRead], ['stores', pageStores], ['search', pageSearch],
+];
+let searchQuery = '';
+
+function showPage(el: HTMLElement) {
+  el.classList.add('open');
+  el.setAttribute('aria-hidden', 'false');
+}
+function buildStores() {
+  storesGrid.innerHTML = '';
+  STORES.forEach((s) => {
+    const card = document.createElement('div');
+    card.className = 'st-card';
+    card.innerHTML =
+      '<div class="st-city">' + s.name + '</div>' +
+      '<div class="st-row"><span class="st-k">' + t('stores.address') + '</span><span class="st-v">' + s.address + '<br>' + s.city + '</span></div>' +
+      '<div class="st-row"><span class="st-k">' + t('stores.hours') + '</span><span class="st-v">' + s.hours + '</span></div>' +
+      '<div class="st-row"><span class="st-k">' + t('stores.phone') + '</span><span class="st-v">' + s.phone + '</span></div>' +
+      '<div class="st-more">' + t('stores.visit') + '</div>';
+    storesGrid.appendChild(card);
+  });
+}
+function openStores() {
+  buildStores();
+  showPage(pageStores);
+}
+function openSearch() {
+  showPage(pageSearch);
+  runSearch();
+  if (searchInput) setTimeout(() => searchInput.focus(), 60);
+}
+// Live product filter across localised name, type, notes and description.
+function runSearch() {
+  if (!searchResults) return;
+  const q = searchQuery.trim().toLowerCase();
+  const keys = Object.keys(PRODUCTS);
+  const matched = !q ? keys : keys.filter((k) => {
+    const ln = prod(k);
+    const hay = (PRODUCTS[k].name + ' ' + ln.name + ' ' + ln.type + ' ' + ln.desc + ' ' + ln.notes).toLowerCase();
+    return hay.indexOf(q) !== -1;
+  });
+  searchResults.innerHTML = '';
+  matched.forEach((k) => {
+    const p = PRODUCTS[k];
+    const ln = prod(k);
+    const card = document.createElement('div');
+    card.className = 'pl-card';
+    card.innerHTML =
+      '<div class="pl-card-img"><img alt="' + ln.name + '"></div>' +
+      '<div class="pl-card-info">' +
+        '<div class="pl-card-name">' + ln.name + '</div>' +
+        '<div class="pl-card-price">' + p.price + '</div>' +
+        '<div class="pl-card-cta">' + t('search.view') + '</div>' +
+      '</div>';
+    const img = card.querySelector('img');
+    if (productImages[k]) img!.src = productImages[k];
+    card.addEventListener('click', () => go({ name: 'product', key: k }));
+    searchResults!.appendChild(card);
+  });
+  if (searchStatus) {
+    if (!q) searchStatus.textContent = t('search.hint');
+    else if (!matched.length) searchStatus.textContent = t('search.none');
+    else searchStatus.textContent = matched.length + ' ' + t(matched.length === 1 ? 'search.result' : 'search.results');
+  }
+}
+
+// Wire the nav links, close buttons, Read CTA and live search input. All refs
+// referenced here (searchInput, runSearch, ...) are declared in the module above.
+{
+  const navReadEl = document.getElementById('nav-read');
+  const navStoresEl = document.getElementById('nav-stores');
+  const navSearchEl = document.getElementById('nav-search');
+  if (navReadEl) navReadEl.addEventListener('click', (e) => { e.preventDefault(); go({ name: 'read' }); });
+  if (navStoresEl) navStoresEl.addEventListener('click', (e) => { e.preventDefault(); go({ name: 'stores' }); });
+  if (navSearchEl) navSearchEl.addEventListener('click', (e) => { e.preventDefault(); go({ name: 'search' }); });
+  ['read-close', 'stores-close', 'search-close'].forEach((id) => {
+    const btn = document.getElementById(id);
+    if (btn) btn.addEventListener('click', () => go({ name: 'home' }));
+  });
+  const readShopBtn = document.getElementById('read-shop');
+  if (readShopBtn) readShopBtn.addEventListener('click', () => go({ name: 'list' }));
+  if (searchInput) searchInput.addEventListener('input', () => { searchQuery = searchInput.value; runSearch(); });
 }
 
 // ===== PRODUCT DETAIL (3D + image) =====
@@ -1333,6 +1443,8 @@ function applyRoute(r) {
   if (r.name !== 'checkout' && coSection.classList.contains('open')) {
     coSection.classList.remove('open'); coSection.setAttribute('aria-hidden', 'true');
   }
+  // Close any nav content page (Read/Stores/Search) that is not the active route.
+  navPages.forEach(([nm, el]) => { if (r.name !== nm && el.classList.contains('open')) { el.classList.remove('open'); el.setAttribute('aria-hidden', 'true'); } });
   if (isCartDrawerOpen()) closeCartDrawer(); // drawer is transient across routes
   if (r.name !== 'cart' && document.documentElement.classList.contains('page-cart')) closeCartPage();
   transitioning = false; // a route change overrides any in-flight pose transition
@@ -1343,11 +1455,14 @@ function applyRoute(r) {
     case 'product': if (PRODUCTS[r.key]) openDetail(r.key); else go({ name: 'list' }); break;
     case 'cart': openCartPage(); break;
     case 'checkout': if (cart.length) openCheckout(); else go({ name: 'cart' }); break;
+    case 'read': showPage(pageRead); break;
+    case 'stores': openStores(); break;
+    case 'search': openSearch(); break;
     default: goHero();
   }
   // Persistent header only over the opaque overlay pages, not the 3D home/browse.
   // Persistent nav bar only over overlay pages; 3D home/browse keep a transparent nav.
-  const solid = r.name === 'list' || r.name === 'product' || r.name === 'cart' || r.name === 'checkout';
+  const solid = r.name === 'list' || r.name === 'product' || r.name === 'cart' || r.name === 'checkout' || r.name === 'read' || r.name === 'stores' || r.name === 'search';
   document.documentElement.classList.toggle('nav-solid', solid);
   // Page-view telemetry (in-memory). Route change is the SPA's only navigation signal.
   getSdk().trackPageView(r.name === 'product' && r.key ? 'product:' + r.key : r.name);

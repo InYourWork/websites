@@ -7,9 +7,9 @@ export const SHELL_MARKUP = `<div class="stage"></div>
 <nav class="nav" aria-label="Main navigation">
   <ul class="nav-left">
     <li><a id="nav-shop" data-i18n="nav.shop">Shop</a></li>
-    <li><a data-i18n="nav.read">Read</a></li>
-    <li><a data-i18n="nav.stores">Stores</a></li>
-    <li><a data-i18n="nav.search">Search</a></li>
+    <li><a id="nav-read" data-i18n="nav.read">Read</a></li>
+    <li><a id="nav-stores" data-i18n="nav.stores">Stores</a></li>
+    <li><a id="nav-search" data-i18n="nav.search">Search</a></li>
   </ul>
   <div class="nav-right">
     <div class="lang" id="lang" role="group" aria-label="Language">

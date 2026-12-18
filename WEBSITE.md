@@ -96,3 +96,15 @@ Two inert-by-default integration seams, matching the workspace's other suites:
   persistence. It ships as a ready seam (see *SDK integration*) to connect a real order API
   later without touching the storefront.
 - Not formally published; this round is a preview version.
+
+## Nav content pages (Read / Stores / Search)
+The top navigation links Shop, Read, Stores and Search are all live and each opens
+a full-screen overlay that reuses the shared `.pl` fixed-overlay shell (so the 3D
+scene behind is never re-mounted). Routing is hash-based: `#read`, `#stores`, `#search`.
+- **Read** (`src/pages/read.ts`): static editorial markup, fully translated via `data-i18n`.
+- **Stores** (`src/pages/stores.ts`): grid painted at runtime from the `STORES` array
+  in `src/three/data.ts`; labels translate on language change.
+- **Search** (`src/pages/search.ts`): live filter over `PRODUCTS` across localised
+  name/type/notes/description; results reuse `.pl-card` and link into product detail.
+All three repaint on language switch via `refreshLiveText()` in `src/three/HeroScene.ts`
+and are closed centrally in `applyRoute()`.

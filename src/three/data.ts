@@ -43,3 +43,12 @@ export const PAYMENTS = [
   { id: 'paypal', label: 'PayPal',      desc: 'Redirects to PayPal (demo)' },
   { id: 'klarna', label: 'Klarna',      desc: 'Pay in 3 — 0% interest' }
 ];
+
+// Physical stores (name + address are proper nouns kept constant; the
+// address/hours/phone FIELD LABELS are localised via i18n stores.* keys).
+export const STORES = [
+  { name: 'Ember & Wick — Amsterdam', city: 'Netherlands', address: 'Keizersgracht 241, 1016 EA', hours: 'Mon–Sat 10:00–18:00', phone: '+31 20 123 4567' },
+  { name: 'Ember & Wick — Copenhagen', city: 'Denmark',    address: 'Bredgade 32, 1260 København', hours: 'Mon–Fri 10:00–18:00 · Sat 11:00–16:00', phone: '+45 32 12 45 67' },
+  { name: 'Ember & Wick — Paris',      city: 'France',     address: '14 Rue Saint-Honoré, 75001', hours: 'Tue–Sat 10:30–19:00', phone: '+33 1 42 00 12 34' },
+  { name: 'Ember & Wick — Berlin',     city: 'Germany',    address: 'Mulackstraße 12, 10119', hours: 'Mon–Sat 11:00–19:00', phone: '+49 30 1234 5678' }
+];
