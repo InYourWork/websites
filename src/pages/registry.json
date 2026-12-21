@@ -1,0 +1,46 @@
+[
+  {
+    "id": "home",
+    "path": "",
+    "component": "HomePage",
+    "title": "meta.title"
+  },
+  {
+    "id": "projects",
+    "path": "wines/",
+    "component": "ProjectsPage",
+    "title": "work.pageTitle"
+  },
+  {
+    "id": "project",
+    "path": "wines/{id}/",
+    "component": "ProjectPage",
+    "collection": "work.items",
+    "title": "name",
+    "description": "summary"
+  },
+  {
+    "id": "story",
+    "path": "story/",
+    "component": "StoryPage",
+    "title": "story.pageTitle"
+  },
+  {
+    "id": "vineyard",
+    "path": "vineyard/",
+    "component": "VineyardPage",
+    "title": "vineyard.pageTitle"
+  },
+  {
+    "id": "visit",
+    "path": "visit/",
+    "component": "VisitPage",
+    "title": "visit.pageTitle"
+  },
+  {
+    "id": "contact",
+    "path": "booking/",
+    "component": "ContactPage",
+    "title": "booking.title"
+  }
+]

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "company",
+  "category": "company",
+  "name": {
+    "zh-CN": "序川 · 企业官网",
+    "en-US": "Form & Field · Company",
+    "ko-KR": "Form & Field · 기업 웹사이트"
+  },
+  "description": {
+    "zh-CN": "多语言静态酒庄官网模板改造：全屏 WebGL 紫藤花廊首屏、酒庄故事、葡萄园、酒款集合与详情、参观体验与示例预订页。",
+    "en-US": "Company template adapted into a fictional winery site: WebGL wisteria canopy hero, story, vineyard, wine collection and detail, visits and a placeholder booking page.",
+    "ko-KR": "명확한 전략, 세심한 디자인과 디지털 경험을 소개하는 기업 웹사이트 데모."
+  },
+  "repository": "https://github.com/InYourWork/websites",
+  "branch": "templates/company",
+  "stack": "react-vite",
+  "contentEntry": "src/content/locales/",
+  "styleEntry": "src/styles/tokens.css",
+  "outputDirectory": "dist",
+  "features": [
+    "responsive-navigation",
+    "wine-filter",
+    "faq",
+    "email-contact",
+    "multilingual",
+    "wine-collection",
+    "wine-detail",
+    "webgl-canopy-hero"
+  ],
+  "requiredRuntimeCapabilities": [],
+  "designReference": "https://designmd.ai/heerentanna/clutch-clean-trust",
+  "localeConfig": "src/content/config.json",
+  "pages": {
+    "home": "/",
+    "collection": "/wines/",
+    "content": "/wines/{projectId}/"
+  },
+  "rendering": "static-generation"
+}

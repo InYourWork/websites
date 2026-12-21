@@ -1,0 +1,461 @@
+{
+  "brand": {
+    "name": "Lilac Arbor",
+    "english": "紫藤酒庄",
+    "mark": "L",
+    "descriptor": "Hillside vineyard · Wisteria pergola",
+    "copyright": "Lilac Arbor (fictional demo brand)"
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "href": "#top",
+      "page": "home"
+    },
+    {
+      "label": "Story",
+      "href": "#story",
+      "page": "story"
+    },
+    {
+      "label": "Vineyard",
+      "href": "#vineyard",
+      "page": "vineyard"
+    },
+    {
+      "label": "Wines",
+      "href": "#work",
+      "page": "projects"
+    },
+    {
+      "label": "Visit",
+      "href": "#visit",
+      "page": "visit"
+    },
+    {
+      "label": "Book a visit",
+      "href": "#contact",
+      "page": "contact"
+    }
+  ],
+  "hero": {
+    "eyebrow": "Hillside vineyard · Wisteria pergola",
+    "logo": "Lilac Arbor",
+    "display": "Hung with light.",
+    "cap": [
+      "Wine and wisteria on the hill.",
+      "Open for long summer nights."
+    ],
+    "visitLabel": "Plan your visit",
+    "title": [
+      "Where the wisteria hangs",
+      "Lilac Arbor"
+    ],
+    "description": "In June the racemes drop from the wooden pergola and leave a clear path down the slope; the last light catches the leaves and the cellar door stays open. Lilac Arbor is a fictional brand — the flowers, the light and the wine are placeholder material for this demo.",
+    "primary": "Book a visit",
+    "secondary": "See the wines",
+    "image": "images/canopy-poster.svg",
+    "imageAlt": "Night illustration of a wisteria pergola over a hillside vineyard (demo artwork)",
+    "caption": "Racemes hang like a corridor; the light waits at the end.",
+    "scrollHint": "Scroll to walk the pergola",
+    "soundLabel": "Toggle ambient sound"
+  },
+  "services": {
+    "eyebrow": "01 / Slopes and parcels",
+    "title": "Every slope keeps\nits own temper.",
+    "intro": "Aspect, pitch and soil depth are written down at every harvest. The parcels below are demo records.",
+    "items": [
+      {
+        "id": "west-slope",
+        "title": "West slope (sample)",
+        "description": "The longest afternoon light on the property; it ripens fast and gives direct aromatics for the fresher white.",
+        "tags": [
+          "gravel topsoil",
+          "afternoon sun",
+          "sample"
+        ]
+      },
+      {
+        "id": "terrace",
+        "title": "Stone terraces (sample)",
+        "description": "Three steps cut into an old retaining wall. Night wind comes up the valley and keeps acidity intact.",
+        "tags": [
+          "three steps",
+          "night breeze",
+          "sample"
+        ]
+      },
+      {
+        "id": "pergola",
+        "title": "Pergola strip (sample)",
+        "description": "A narrow band under the wisteria corridor, dappled with shade, picked a few days later than the rest and kept for rosé.",
+        "tags": [
+          "trellis shade",
+          "late pick",
+          "sample"
+        ]
+      }
+    ]
+  },
+  "work": {
+    "eyebrow": "02 / Current wines",
+    "title": "From the pergola\nto the glass.",
+    "intro": "The wines below are fictional demo records used to show the collection and detail pages. They do not represent real vintages, volumes, prices or sales.",
+    "allLabel": "All",
+    "pageTitle": "Wines",
+    "items": [
+      {
+        "id": "canopy-white",
+        "name": "Canopy White",
+        "category": "White",
+        "summary": "Chardonnay-led, with the cool of the slope early in the morning and a note of white blossom.",
+        "image": "images/wine-canopy-white.svg",
+        "imageAlt": "Canopy White · sample label artwork",
+        "detail": "Demo wine: built for freshness rather than oak. Fermentation runs cool and the wine is bottled unfiltered so a hint of the hillside stays in the glass. Replace with the real blend, winemaking and ageing.",
+        "deliverables": [
+          "Two current whites (sample)",
+          "A seat under the pergola",
+          "25-minute estate walk (sample)"
+        ],
+        "vintage": "2023 (sample)",
+        "region": "West slope and terraces (sample)",
+        "notes": [
+          "Green apple, white flower, wet slate (sample)",
+          "Crisp acidity, short finish (sample)",
+          "Serve at 10–12°C (sample)"
+        ]
+      },
+      {
+        "id": "canopy-red",
+        "name": "Hillside Red",
+        "category": "Red",
+        "summary": "Pinot Noir: light, with dried petals and a trace of spice.",
+        "image": "images/wine-canopy-red.svg",
+        "imageAlt": "Hillside Red · sample label artwork",
+        "detail": "Demo wine: a low whole-bunch ratio and a short maceration, aiming for clarity of colour and aroma rather than depth. Only neutral old barrels are used so the fruit stays in front.",
+        "deliverables": [
+          "Two current reds (sample)",
+          "Cellar room walkthrough",
+          "Bread and cheese (sample)"
+        ],
+        "vintage": "2021 (sample)",
+        "region": "Stone terraces (sample)",
+        "notes": [
+          "Cherry, dried rose, orange peel (sample)",
+          "Fine tannin, medium body (sample)",
+          "Slight chill helps (sample)"
+        ]
+      },
+      {
+        "id": "long-night-rose",
+        "name": "Long Night Rosé",
+        "category": "Rosé",
+        "summary": "A small late pick from the pergola strip — the glass for a summer evening.",
+        "image": "images/wine-long-night-rose.svg",
+        "imageAlt": "Long Night Rosé · sample label artwork",
+        "detail": "Demo wine: direct press, cool fermentation, bright pink. The site never states volumes because the figures are fictional; a real record needs annual production and release details.",
+        "deliverables": [
+          "A glass and a walk of the corridor",
+          "Evening session, 8 people (sample)",
+          "Non-alcoholic option (sample)"
+        ],
+        "vintage": "2023 (sample)",
+        "region": "Pergola strip (sample)",
+        "notes": [
+          "Strawberry, watermelon rind, blossom (sample)",
+          "Light and easy (sample)"
+        ]
+      },
+      {
+        "id": "lilac-sparkling",
+        "name": "Lilac Sparkling",
+        "category": "Sparkling",
+        "summary": "Base wine takes its second fermentation in the bottle and opens the visit.",
+        "image": "images/wine-lilac-sparkling.svg",
+        "imageAlt": "Lilac Sparkling · sample label artwork",
+        "detail": "Demo wine: dosage and ageing months are left out on purpose. A real product record should add disgorgement date, residual sugar range and storage advice.",
+        "deliverables": [
+          "First glass on arrival (sample)",
+          "Pergola path tour",
+          "15-minute winemaking note (sample)"
+        ],
+        "vintage": "Non-vintage (sample)",
+        "region": "Mixed lots (sample)",
+        "notes": [
+          "Citrus peel, yeast bread (sample)",
+          "Fine bubbles (sample)"
+        ]
+      },
+      {
+        "id": "pergola-dessert",
+        "name": "Pergola Late Harvest",
+        "category": "Late harvest",
+        "summary": "The fruit left on the vine under the trellis for the last few weeks of the year.",
+        "image": "images/wine-pergola-dessert.svg",
+        "imageAlt": "Pergola Late Harvest · sample label artwork",
+        "detail": "Demo wine: tiny yields that depend on the weather, so no vintage or release date is promised here. A real entry needs sugar levels, how fermentation stopped and ageing.",
+        "deliverables": [
+          "One glass with a dessert pairing (sample)",
+          "Autumn walk through the parcels",
+          "Sample bottle (sample)"
+        ],
+        "vintage": "2022 (sample)",
+        "region": "Pergola strip (sample)",
+        "notes": [
+          "Honey, dried apricot, tangerine peel (sample)",
+          "Sweet but held by acidity (sample)"
+        ]
+      }
+    ]
+  },
+  "process": {
+    "eyebrow": "03 / How booking works",
+    "title": "Four steps to a visit.",
+    "items": [
+      {
+        "title": "Tell us when",
+        "description": "Write with the date, the number of people, and whether you want to see the flowers."
+      },
+      {
+        "title": "We confirm",
+        "description": "Sessions depend on who is on site that day (this demo never replies)."
+      },
+      {
+        "title": "Walk the slope",
+        "description": "Start at the pergola entrance, pass the three sample parcels, end at the old store."
+      },
+      {
+        "title": "Sit down and drink",
+        "description": "A glass at the far end of the corridor; the rest of the time belongs to the sunset."
+      }
+    ]
+  },
+  "about": {
+    "eyebrow": "04 / The estate",
+    "title": "The pergola came\nbefore the winery.",
+    "description": "Lilac Arbor is a fictional demo brand: an old stone path covered in wisteria, a small hillside vineyard, and a store converted into a tasting room. Wine tastes like a specific place, so this site talks about the slope and the flowers first.",
+    "principles": [
+      "Look after the land before talking about style",
+      "Say what is uncertain; invent no awards or figures",
+      "A visit is a walk, not a performance"
+    ]
+  },
+  "story": {
+    "pageTitle": "Estate story",
+    "eyebrow": "OUR STORY · demo brand",
+    "lead": "Lilac Arbor did not become an estate overnight. It began as an old stone path furred with wisteria, then came the first vines on the slope, and only after that a bottle we were willing to hand you.",
+    "paragraphs": [
+      "At first this was just a hillside growing other crops. The idea to plant vines came from something small — the grapes under the wisteria ripened later than anywhere else and tasted clearer. So we did not rush to rows: we set aside a single test plot beside the corridor, only to learn which vines the slope actually wanted.",
+      "The first real harvest came after the test plot proved itself. There was barely any fruit, so we borrowed a friend's small press and a few old barrels, turned the grapes into wine, and for the first time tasted the slope speak for itself — slow, tight, with a shadow of wisteria.",
+      "The stone store was converted later. Its thick walls hold their temperature, so nothing needs cooling in summer; we kept a few barrels ageing inside and built a long tasting table from replaced trellis timber, the old screw holes still in the top.",
+      "Only after that did it grow. The test plot became several small parcels; volumes stayed low; we opened bookable visits so people willing to climb the slope could walk the arch and sit down to a glass. We never turned it into a polished line — grown slowly, made in small quantity, explained plainly. That is the whole story of how Lilac Arbor developed."
+    ],
+    "timeline": [
+      {
+        "year": "2014",
+        "title": "The stone path and the first wisteria",
+        "description": "Sample year: the slope path is cleared and the old wisteria kept — the story starts with this arch."
+      },
+      {
+        "year": "2016",
+        "title": "The slope turns to vines: first test plot",
+        "description": "A few rows are planted beside the corridor to watch how the site ripens — not winemaking yet."
+      },
+      {
+        "year": "2018",
+        "title": "The first real harvest",
+        "description": "The test plot bears fruit. There is barely enough, so we borrow a friend's press and old barrels to make wine for the first time."
+      },
+      {
+        "year": "2020",
+        "title": "The store becomes a tasting room",
+        "description": "Walls reinforced, a window cut, barrels left to age, one long table built, and friends begin to visit."
+      },
+      {
+        "year": "2023",
+        "title": "First small releases",
+        "description": "The slope and the pergola are bottled and labelled — the first time we pour for others, not just ourselves."
+      },
+      {
+        "year": "2025",
+        "title": "Bookable visits open",
+        "description": "The test plot grows into a few parcels and a visit route follows the arch; volumes stay small, but it is finally an estate."
+      }
+    ],
+    "quote": "During the weeks the wisteria is in flower, nobody on the slope needs to talk; the rest of the year we spend folding that quiet into the wine.",
+    "signature": "— fictional founder, demo quotation"
+  },
+  "vineyard": {
+    "pageTitle": "Vineyard",
+    "eyebrow": "01 / Vineyard",
+    "title": "Slope, stone wall\nand a wisteria corridor.",
+    "intro": "The figures below are placeholders that show what a vineyard page can hold; they are not real appellation data.",
+    "facts": [
+      {
+        "label": "Altitude",
+        "value": "380 m (sample)"
+      },
+      {
+        "label": "Aspect",
+        "value": "Gentle south slope (sample)"
+      },
+      {
+        "label": "Soil",
+        "value": "Gravel · limestone (sample)"
+      },
+      {
+        "label": "Planted area",
+        "value": "12 ha (sample)"
+      },
+      {
+        "label": "Main varieties",
+        "value": "Chardonnay · Pinot Noir (sample)"
+      },
+      {
+        "label": "Wisteria corridor",
+        "value": "120 m (sample)"
+      }
+    ],
+    "terraces": [
+      {
+        "title": "Coming up from the valley",
+        "description": "The pitch eases then steepens; wind enters from the valley mouth and nights cool down fast, which is why the whites keep their acidity."
+      },
+      {
+        "title": "What the old wall does",
+        "description": "The wall stores heat by day and gives it back at night; the row against it is always a few days early."
+      },
+      {
+        "title": "Wisteria and vines",
+        "description": "The vines never climb the wisteria. There is a narrow ventilated strip in between — the one rule on this site that is fixed."
+      }
+    ]
+  },
+  "visit": {
+    "pageTitle": "Visits and tastings",
+    "eyebrow": "02 / Visit",
+    "title": "Come when\nthe flowers are out.",
+    "intro": "The experiences below are fictional samples used to demonstrate the content structure; prices, capacity and dates are deliberately not configured.",
+    "note": "Demo note: this static site has no booking or form backend, so nothing is submitted, stored or sent.",
+    "experiences": [
+      {
+        "id": "canopy-tasting",
+        "title": "Pergola tasting (sample)",
+        "duration": "About 90 minutes (sample)",
+        "description": "Start under the wisteria, walk the three sample parcels, and finish at the far end of the corridor with a current wine.",
+        "includes": [
+          "Slope walk with notes",
+          "Two current wines (sample)",
+          "Non-alcoholic option (sample)"
+        ]
+      },
+      {
+        "id": "harvest-walk",
+        "title": "Harvest walk (sample)",
+        "duration": "About 2 hours (sample)",
+        "description": "Follow a picking morning: weighing at dawn, sorting, then a simple meal in the store.",
+        "includes": [
+          "Harvest floor, weather permitting",
+          "Sorting table",
+          "Simple meal (sample)"
+        ]
+      },
+      {
+        "id": "night-dinner",
+        "title": "Long table dinner (sample)",
+        "duration": "Evening (sample)",
+        "description": "The table is set under the pergola; four courses, four glasses, paced by the light. Capacity and dates are placeholders.",
+        "includes": [
+          "Four courses (sample)",
+          "Four glasses (sample)",
+          "Up to 12 guests (sample)"
+        ]
+      }
+    ]
+  },
+  "booking": {
+    "pageTitle": "Contact and booking",
+    "eyebrow": "04 / Contact and booking",
+    "title": "Visits and booking",
+    "description": "Visits are arranged in advance. The address, phone number and email below are obvious placeholders.",
+    "addressLabel": "Address (sample)",
+    "phoneLabel": "Phone (sample)",
+    "hoursLabel": "Opening hours (sample)",
+    "hours": [
+      {
+        "label": "Wednesday – Sunday",
+        "value": "11:00 – 19:00 (sample)"
+      },
+      {
+        "label": "Monday · Tuesday",
+        "value": "Closed (sample)"
+      },
+      {
+        "label": "June flowering",
+        "value": "Extra weekend sessions (sample)"
+      }
+    ],
+    "note": "This is a demo page: contact details are placeholders and do not form a real booking channel or business promise."
+  },
+  "faq": {
+    "title": "Before you come",
+    "items": [
+      {
+        "question": "Is this a real winery?",
+        "answer": "No. Lilac Arbor is a fictional brand for this demo; the wines, vintages, experiences, opening hours and contact details are all placeholders."
+      },
+      {
+        "question": "Why an animated pergola on the first screen?",
+        "answer": "The hero redraws wisteria hanging down as a WebGL point cloud: the cursor pushes blossoms aside and brightens them, scrolling moves the camera deeper into the corridor, and hovering the main button scatters the clusters and lets them re-form. If WebGL is unavailable or you prefer reduced motion, a static pergola poster is shown instead."
+      },
+      {
+        "question": "Can I book from the page?",
+        "answer": "No. This is a static deployment without a form backend; the site only displays an example email address and never submits, stores or sends information."
+      },
+      {
+        "question": "When do the flowers open?",
+        "answer": "Every flowering window, session and capacity on these pages is an example used to demonstrate content structure. A real estate would confirm those against the weather and staffing."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "LET'S MEET ON THE HILL",
+    "title": "Come when\nthe flowers are out.",
+    "description": "Write and tell us when you would like to come and how many of you there are. This demo has no booking system and the address is an example.",
+    "emailLabel": "Send an email",
+    "placeholder": "Contact email not configured",
+    "note": "This site presents the fictional brand Lilac Arbor as a demo. Wines, vintages, experiences, opening hours and contact details are placeholder examples, not real business information."
+  },
+  "ui": {
+    "menu": "Open menu",
+    "closeMenu": "Close menu",
+    "viewProject": "View wine",
+    "projectLabel": "Sample wine",
+    "closeProject": "Close wine detail",
+    "deliverables": "This tasting includes",
+    "skip": "Skip to main content",
+    "backTop": "Back to top",
+    "navigation": "Main navigation",
+    "categories": "Wine styles",
+    "language": "Choose language",
+    "home": "Home",
+    "allProjects": "All wines",
+    "backProjects": "Back to wines",
+    "notFound": "Wine not found",
+    "projectIntro": "About this wine",
+    "languageCurrent": "Current language",
+    "experienceDuration": "Duration",
+    "experienceIncludes": "Includes",
+    "vineyardFacts": "Vineyard at a glance",
+    "storyTimeline": "Estate timeline (sample)",
+    "demoLabel": "Demo content",
+    "wineVintage": "Vintage",
+    "wineRegion": "Parcel",
+    "wineStyle": "Style",
+    "wineNotes": "Tasting notes (sample)"
+  },
+  "meta": {
+    "title": "Lilac Arbor 紫藤酒庄 · Hillside vineyard and wisteria pergola",
+    "description": "A fictional demo brand: the multi-page website of Lilac Arbor, with estate story, vineyard, sample wines, visits and placeholder booking details."
+  }
+}

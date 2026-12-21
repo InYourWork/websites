@@ -1,0 +1,90 @@
+[
+  {
+    "file": "public/images/canopy-poster.svg",
+    "author": "Website agent (placeholder artwork)",
+    "source": "Drawn inside this project for the Lilac Arbor demo; no third-party imagery was fetched",
+    "license": "Demo placeholder - internal preview only",
+    "licenseUrl": "internal:workspace-demo-assets",
+    "note": "Reduced-motion and no-WebGL poster for the first screen / 首屏降级海报"
+  },
+  {
+    "file": "public/images/wine-canopy-white.svg",
+    "author": "Website agent (placeholder artwork)",
+    "source": "Drawn inside this project for the Lilac Arbor demo; no third-party imagery was fetched",
+    "license": "Demo placeholder - internal preview only",
+    "licenseUrl": "internal:workspace-demo-assets",
+    "note": "Sample wine label card / 示例酒款配图"
+  },
+  {
+    "file": "public/images/wine-canopy-red.svg",
+    "author": "Website agent (placeholder artwork)",
+    "source": "Drawn inside this project for the Lilac Arbor demo; no third-party imagery was fetched",
+    "license": "Demo placeholder - internal preview only",
+    "licenseUrl": "internal:workspace-demo-assets",
+    "note": "Sample wine label card / 示例酒款配图"
+  },
+  {
+    "file": "public/images/wine-long-night-rose.svg",
+    "author": "Website agent (placeholder artwork)",
+    "source": "Drawn inside this project for the Lilac Arbor demo; no third-party imagery was fetched",
+    "license": "Demo placeholder - internal preview only",
+    "licenseUrl": "internal:workspace-demo-assets",
+    "note": "Sample wine label card / 示例酒款配图"
+  },
+  {
+    "file": "public/images/wine-lilac-sparkling.svg",
+    "author": "Website agent (placeholder artwork)",
+    "source": "Drawn inside this project for the Lilac Arbor demo; no third-party imagery was fetched",
+    "license": "Demo placeholder - internal preview only",
+    "licenseUrl": "internal:workspace-demo-assets",
+    "note": "Sample wine label card / 示例酒款配图"
+  },
+  {
+    "file": "public/images/wine-pergola-dessert.svg",
+    "author": "Website agent (placeholder artwork)",
+    "source": "Drawn inside this project for the Lilac Arbor demo; no third-party imagery was fetched",
+    "license": "Demo placeholder - internal preview only",
+    "licenseUrl": "internal:workspace-demo-assets",
+    "note": "Sample wine label card / 示例酒款配图"
+  },
+  {
+    "file": "public/canopy/sheet_a.png",
+    "author": "Website agent (placeholder sprite atlas)",
+    "source": "Re-exported from the earlier Lilac Arbor demo build in this workspace and downscaled",
+    "license": "Demo placeholder - internal preview only",
+    "licenseUrl": "internal:workspace-demo-assets",
+    "note": "WebGL canopy sprite / ray texture, loaded same-origin / 花廊贴图，同源加载"
+  },
+  {
+    "file": "public/canopy/sheet_b.png",
+    "author": "Website agent (placeholder sprite atlas)",
+    "source": "Re-exported from the earlier Lilac Arbor demo build in this workspace and downscaled",
+    "license": "Demo placeholder - internal preview only",
+    "licenseUrl": "internal:workspace-demo-assets",
+    "note": "WebGL canopy sprite / ray texture, loaded same-origin / 花廊贴图，同源加载"
+  },
+  {
+    "file": "public/canopy/rays.png",
+    "author": "Website agent (placeholder sprite atlas)",
+    "source": "Re-exported from the earlier Lilac Arbor demo build in this workspace and downscaled",
+    "license": "Demo placeholder - internal preview only",
+    "licenseUrl": "internal:workspace-demo-assets",
+    "note": "WebGL canopy sprite / ray texture, loaded same-origin / 花廊贴图，同源加载"
+  },
+  {
+    "file": "public/fonts/antonio.woff2",
+    "author": "Antonio display font",
+    "source": "Reused from the earlier Lilac Arbor demo build in this workspace and inlined into src/styles/canopy.css",
+    "license": "SIL Open Font License 1.1 (verify before production use)",
+    "licenseUrl": "https://openfontlicense.org",
+    "note": "Hero display face / 首屏显示字体"
+  },
+  {
+    "file": "public/fonts/manrope.woff2",
+    "author": "Manrope",
+    "source": "Reused from the earlier Lilac Arbor demo build in this workspace and inlined into src/styles/canopy.css",
+    "license": "SIL Open Font License 1.1 (verify before production use)",
+    "licenseUrl": "https://openfontlicense.org",
+    "note": "Hero body face / 首屏正文字体"
+  }
+]
