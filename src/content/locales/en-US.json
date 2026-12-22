@@ -1,10 +1,10 @@
 {
   "brand": {
-    "name": "Lilac Arbor",
-    "english": "紫藤酒庄",
-    "mark": "L",
-    "descriptor": "Hillside vineyard · Wisteria pergola",
-    "copyright": "Lilac Arbor (fictional demo brand)"
+    "name": "Wisteria",
+    "english": "紫藤花园",
+    "mark": "W",
+    "descriptor": "Cultural tourism · Horticulture · Flower corridor",
+    "copyright": "Wisteria 紫藤花园 (fictional demo brand)"
   },
   "nav": [
     {
@@ -13,449 +13,569 @@
       "page": "home"
     },
     {
-      "label": "Story",
+      "label": "Garden Story",
       "href": "#story",
       "page": "story"
     },
     {
-      "label": "Vineyard",
+      "label": "The Garden",
       "href": "#vineyard",
       "page": "vineyard"
     },
     {
-      "label": "Wines",
-      "href": "#work",
-      "page": "projects"
-    },
-    {
-      "label": "Visit",
+      "label": "Experiences",
       "href": "#visit",
       "page": "visit"
     },
     {
-      "label": "Book a visit",
+      "label": "Book a Visit",
       "href": "#contact",
       "page": "contact"
+    },
+    {
+      "label": "Case Studies",
+      "href": "#work",
+      "page": "projects"
     }
   ],
   "hero": {
-    "eyebrow": "Hillside vineyard · Wisteria pergola",
-    "logo": "Lilac Arbor",
-    "display": "Hung with light.",
+    "eyebrow": "Cultural tourism · Horticulture · Flower corridor",
+    "logo": "Wisteria",
+    "display": "Draped in light.",
     "cap": [
-      "Wine and wisteria on the hill.",
-      "Open for long summer nights."
+      "A breathing wisteria corridor, born from century-old vines.",
+      "Cultivation · Design · Tourism — bringing wisteria back to city life."
     ],
-    "visitLabel": "Plan your visit",
+    "visitLabel": "Book bloom season",
     "title": [
       "Where the wisteria hangs",
-      "Lilac Arbor"
+      "Draped in light"
     ],
-    "description": "In June the racemes drop from the wooden pergola and leave a clear path down the slope; the last light catches the leaves and the cellar door stays open. Lilac Arbor is a fictional brand — the flowers, the light and the wine are placeholder material for this demo.",
-    "primary": "Book a visit",
-    "secondary": "See the wines",
+    "description": "Wisteria Garden is a cultural tourism and horticulture space anchored by century-old wisteria vines. From rescued mountain stumps, hand-built corridors, and three years of root cultivation to the first bloom — racemes cascade overhead and the whole corridor sways like a sea.",
+    "primary": "Book bloom season",
+    "secondary": "Explore the garden",
     "image": "images/canopy-poster.svg",
-    "imageAlt": "Night illustration of a wisteria pergola over a hillside vineyard (demo artwork)",
+    "imageAlt": "Night illustration of a wisteria flower corridor (demo artwork)",
     "caption": "Racemes hang like a corridor; the light waits at the end.",
-    "scrollHint": "Scroll to walk the pergola",
-    "soundLabel": "Toggle ambient sound"
+    "scrollHint": "Scroll to roam",
+    "soundLabel": "Toggle ambient sound",
+    "loading": "The canopy is blooming"
   },
   "services": {
-    "eyebrow": "01 / Slopes and parcels",
-    "title": "Every slope keeps\nits own temper.",
-    "intro": "Aspect, pitch and soil depth are written down at every harvest. The parcels below are demo records.",
+    "eyebrow": "01 / Services",
+    "title": "From a single vine\nto a sea of purple.",
+    "intro": "Full-lifecycle wisteria services spanning cultivation, garden design, flower-season tourism, and long-term care. The following are demo business lines.",
     "items": [
       {
-        "id": "west-slope",
-        "title": "West slope (sample)",
-        "description": "The longest afternoon light on the property; it ripens fast and gives direct aromatics for the fresher white.",
+        "id": "vine-cultivation",
+        "title": "Heritage Vine Cultivation (sample)",
+        "description": "Rescue century-old wisteria stumps from the wild, acclimate them in our nursery, and cultivate umbrella-shaped canopies through patient root care.",
         "tags": [
-          "gravel topsoil",
-          "afternoon sun",
+          "heritage rescue",
+          "3-year rooting",
           "sample"
         ]
       },
       {
-        "id": "terrace",
-        "title": "Stone terraces (sample)",
-        "description": "Three steps cut into an old retaining wall. Night wind comes up the valley and keeps acidity intact.",
+        "id": "garden-design",
+        "title": "Garden Design (sample)",
+        "description": "Custom wisteria trellis and climbing structures for courtyards, rooftops, corridors, and facades — balancing beauty, load-bearing, and maintenance access.",
         "tags": [
-          "three steps",
-          "night breeze",
+          "space planning",
+          "structural safety",
           "sample"
         ]
       },
       {
-        "id": "pergola",
-        "title": "Pergola strip (sample)",
-        "description": "A narrow band under the wisteria corridor, dappled with shade, picked a few days later than the rest and kept for rosé.",
+        "id": "flower-tourism",
+        "title": "Bloom-Season Tourism (sample)",
+        "description": "Design garden openings, night-light tours, themed markets, and guided routes around peak bloom — turning wisteria corridors into destinations.",
         "tags": [
-          "trellis shade",
-          "late pick",
+          "peak-season events",
+          "guided tours",
+          "sample"
+        ]
+      },
+      {
+        "id": "maintenance",
+        "title": "Horticulture Care (sample)",
+        "description": "Seasonal pruning, fertilisation, pest management and trellis upkeep to keep vines healthy, flowering abundant, and ornamental lifespan long.",
+        "tags": [
+          "four-season care",
+          "bloom guarantee",
+          "sample"
+        ]
+      },
+      {
+        "id": "cultural-products",
+        "title": "Wisteria Creative (sample)",
+        "description": "Floral installations, dried-flower products, themed tea ceremonies and visual content inspired by wisteria — bringing it into everyday city life.",
+        "tags": [
+          "floral art",
+          "content creation",
           "sample"
         ]
       }
     ]
   },
   "work": {
-    "eyebrow": "02 / Current wines",
-    "title": "From the pergola\nto the glass.",
-    "intro": "The wines below are fictional demo records used to show the collection and detail pages. They do not represent real vintages, volumes, prices or sales.",
+    "eyebrow": "02 / Projects",
+    "title": "From trellis\nto flower sea.",
+    "intro": "The projects below are fictional demo records used to show collection and detail pages. They do not represent real projects, data, or partnerships.",
     "allLabel": "All",
-    "pageTitle": "Wines",
+    "pageTitle": "Projects",
     "items": [
       {
-        "id": "canopy-white",
-        "name": "Canopy White",
-        "category": "White",
-        "summary": "Chardonnay-led, with the cool of the slope early in the morning and a note of white blossom.",
-        "image": "images/wine-canopy-white.svg",
-        "imageAlt": "Canopy White · sample label artwork",
-        "detail": "Demo wine: built for freshness rather than oak. Fermentation runs cool and the wine is bottled unfiltered so a hint of the hillside stays in the glass. Replace with the real blend, winemaking and ageing.",
+        "id": "urban-pergola",
+        "name": "Urban Wisteria Corridor",
+        "category": "Public space",
+        "summary": "A 120-metre wisteria pergola in a city park — flowers in spring, shade in summer.",
+        "image": "images/project-urban.jpg",
+        "imageAlt": "Urban wisteria corridor (stock photo)",
+        "detail": "Demo project: a lightweight steel frame designed over an existing walkway, planted with multi-flora and Japanese wisteria in mixed rows. After three years, spring flower coverage reaches 85%. Replace with actual length, varieties, and survival data for real projects.",
         "deliverables": [
-          "Two current whites (sample)",
-          "A seat under the pergola",
-          "25-minute estate walk (sample)"
+          "Corridor structural plan",
+          "Climbing and pruning guide",
+          "3-year maintenance schedule (sample)"
         ],
         "vintage": "2023 (sample)",
-        "region": "West slope and terraces (sample)",
+        "region": "City park (sample)",
         "notes": [
-          "Green apple, white flower, wet slate (sample)",
-          "Crisp acidity, short finish (sample)",
-          "Serve at 10–12°C (sample)"
+          "Steel + treated wood (sample)",
+          "Mixed wisteria species (sample)",
+          "Spring bloom · summer shade (sample)"
         ]
       },
       {
-        "id": "canopy-red",
-        "name": "Hillside Red",
-        "category": "Red",
-        "summary": "Pinot Noir: light, with dried petals and a trace of spice.",
-        "image": "images/wine-canopy-red.svg",
-        "imageAlt": "Hillside Red · sample label artwork",
-        "detail": "Demo wine: a low whole-bunch ratio and a short maceration, aiming for clarity of colour and aroma rather than depth. Only neutral old barrels are used so the fruit stays in front.",
+        "id": "private-courtyard",
+        "name": "Private Courtyard Wisteria",
+        "category": "Residential garden",
+        "summary": "An entrance arch and climbing wall designed for a detached home, creating a private flower-viewing space.",
+        "image": "images/project-courtyard.jpg",
+        "imageAlt": "Courtyard wisteria on a white wall (stock photo)",
+        "detail": "Demo project: using the courtyard wall as a climbing surface with a small arch feature, planted with dwarf wisteria kept under 4 metres. For real projects, fill in actual varieties, area, and design specs.",
         "deliverables": [
-          "Two current reds (sample)",
-          "Cellar room walkthrough",
-          "Bread and cheese (sample)"
+          "Courtyard wisteria design",
+          "Plant supply and planting",
+          "Year-one care guide (sample)"
         ],
-        "vintage": "2021 (sample)",
-        "region": "Stone terraces (sample)",
+        "vintage": "2024 (sample)",
+        "region": "Private residence (sample)",
         "notes": [
-          "Cherry, dried rose, orange peel (sample)",
-          "Fine tannin, medium body (sample)",
-          "Slight chill helps (sample)"
+          "Dwarf variety · compact size (sample)",
+          "Wall-climb + arch combo (sample)",
+          "Flowering April–May (sample)"
         ]
       },
       {
-        "id": "long-night-rose",
-        "name": "Long Night Rosé",
-        "category": "Rosé",
-        "summary": "A small late pick from the pergola strip — the glass for a summer evening.",
-        "image": "images/wine-long-night-rose.svg",
-        "imageAlt": "Long Night Rosé · sample label artwork",
-        "detail": "Demo wine: direct press, cool fermentation, bright pink. The site never states volumes because the figures are fictional; a real record needs annual production and release details.",
+        "id": "flower-valley",
+        "name": "Flower Valley Resort",
+        "category": "Cultural tourism",
+        "summary": "A thousand-vine wisteria valley in a scenic area, built around bloom-season tourism.",
+        "image": "images/project-valley.jpg",
+        "imageAlt": "Hanging wisteria flower valley (stock photo)",
+        "detail": "Demo project: terraced hillside converted into zoned wisteria sea, with walkways, viewing platforms, and market spaces. The site never states volumes because figures are fictional.",
         "deliverables": [
-          "A glass and a walk of the corridor",
-          "Evening session, 8 people (sample)",
-          "Non-alcoholic option (sample)"
-        ],
-        "vintage": "2023 (sample)",
-        "region": "Pergola strip (sample)",
-        "notes": [
-          "Strawberry, watermelon rind, blossom (sample)",
-          "Light and easy (sample)"
-        ]
-      },
-      {
-        "id": "lilac-sparkling",
-        "name": "Lilac Sparkling",
-        "category": "Sparkling",
-        "summary": "Base wine takes its second fermentation in the bottle and opens the visit.",
-        "image": "images/wine-lilac-sparkling.svg",
-        "imageAlt": "Lilac Sparkling · sample label artwork",
-        "detail": "Demo wine: dosage and ageing months are left out on purpose. A real product record should add disgorgement date, residual sugar range and storage advice.",
-        "deliverables": [
-          "First glass on arrival (sample)",
-          "Pergola path tour",
-          "15-minute winemaking note (sample)"
-        ],
-        "vintage": "Non-vintage (sample)",
-        "region": "Mixed lots (sample)",
-        "notes": [
-          "Citrus peel, yeast bread (sample)",
-          "Fine bubbles (sample)"
-        ]
-      },
-      {
-        "id": "pergola-dessert",
-        "name": "Pergola Late Harvest",
-        "category": "Late harvest",
-        "summary": "The fruit left on the vine under the trellis for the last few weeks of the year.",
-        "image": "images/wine-pergola-dessert.svg",
-        "imageAlt": "Pergola Late Harvest · sample label artwork",
-        "detail": "Demo wine: tiny yields that depend on the weather, so no vintage or release date is promised here. A real entry needs sugar levels, how fermentation stopped and ageing.",
-        "deliverables": [
-          "One glass with a dessert pairing (sample)",
-          "Autumn walk through the parcels",
-          "Sample bottle (sample)"
+          "Valley master plan",
+          "Bloom-event programming (sample)",
+          "Infrastructure recommendations"
         ],
         "vintage": "2022 (sample)",
-        "region": "Pergola strip (sample)",
+        "region": "Valley scenic area (sample)",
         "notes": [
-          "Honey, dried apricot, tangerine peel (sample)",
-          "Sweet but held by acidity (sample)"
+          "1000+ vines planted (sample)",
+          "Day tours + night lighting (sample)",
+          "Estimated 50,000 annual visitors (sample)"
+        ]
+      },
+      {
+        "id": "art-installation",
+        "name": "Wisteria Art Installation",
+        "category": "Public art",
+        "summary": "Living wisteria woven through sculptural steel, creating a growing public artwork.",
+        "image": "images/project-installation.jpg",
+        "imageAlt": "Wisteria bloom as an art installation (stock photo)",
+        "detail": "Demo project: stainless-steel armature shaped like a frozen waterfall, trained with wisteria that transforms the piece over time. Real collaborations need artist credit, dimensions, and care protocols.",
+        "deliverables": [
+          "Structural design",
+          "Plant training scheme",
+          "Annual maintenance plan (sample)"
+        ],
+        "vintage": "2024 (sample)",
+        "region": "Commercial plaza (sample)",
+        "notes": [
+          "Steel frame + living vines (sample)",
+          "Seasonal visual changes (sample)",
+          "Night lighting integration (sample)"
+        ]
+      },
+      {
+        "id": "vertical-garden",
+        "name": "Vertical Wisteria Facade",
+        "category": "Vertical greening",
+        "summary": "Wisteria growing up building roofs and facades, cooling and greening the city.",
+        "image": "images/project-vertical.jpg",
+        "imageAlt": "Vertical wisteria facade curtain (stock photo)",
+        "detail": "Demo project: structural load assessment paired with planter troughs and wire-mesh trellis, using drought-tolerant shallow-root wisteria lines for seasonal flower curtains on building exteriors.",
+        "deliverables": [
+          "Load assessment support",
+          "Vertical greening system design",
+          "Irrigation and care plan (sample)"
+        ],
+        "vintage": "2025 (sample)",
+        "region": "Urban building (sample)",
+        "notes": [
+          "Trough + wire trellis (sample)",
+          "Drought-tolerant cultivars (sample)",
+          "Summer shade and energy saving (sample)"
         ]
       }
     ]
   },
   "process": {
-    "eyebrow": "03 / How booking works",
-    "title": "Four steps to a visit.",
+    "eyebrow": "03 / From one vine to a sea",
+    "title": "Six steps to a wisteria bloom.",
     "items": [
       {
-        "title": "Tell us when",
-        "description": "Write with the date, the number of people, and whether you want to see the flowers."
+        "title": "Select & Propagate",
+        "description": "Choose wisteria varieties matched to site conditions; source heritage stumps from the wild or propagate from our nursery stock."
       },
       {
-        "title": "We confirm",
-        "description": "Sessions depend on who is on site that day (this demo never replies)."
+        "title": "Build & Train",
+        "description": "Design and construct trellis structures, complete planting and initial training to guide the main vine along the intended path."
       },
       {
-        "title": "Walk the slope",
-        "description": "Start at the pergola entrance, pass the three sample parcels, end at the old store."
+        "title": "Shape the Canopy",
+        "description": "Years of winter pruning and tying to build an umbrella or corridor-shaped crown, establishing a stable flowering framework."
       },
       {
-        "title": "Sit down and drink",
-        "description": "A glass at the far end of the corridor; the rest of the time belongs to the sunset."
+        "title": "Promote Bloom",
+        "description": "Scientific water and nutrient management, NPK balance adjustment, and pruning to trigger dense flower racemes and reliable bloom timing."
+      },
+      {
+        "title": "Peak-Season Operations",
+        "description": "Plan garden openings, guided tours, photo spots, and market events — converting the bloom window into a cultural tourism experience."
+      },
+      {
+        "title": "Long-Term Care",
+        "description": "Post-flower pruning, winter sanitation, pest control, and soil improvement to guarantee next year's bloom and vine health."
       }
     ]
   },
   "about": {
-    "eyebrow": "04 / The estate",
-    "title": "The pergola came\nbefore the winery.",
-    "description": "Lilac Arbor is a fictional demo brand: an old stone path covered in wisteria, a small hillside vineyard, and a store converted into a tasting room. Wine tastes like a specific place, so this site talks about the slope and the flowers first.",
+    "eyebrow": "04 / The garden",
+    "title": "One old vine came\nbefore the garden.",
+    "description": "Wisteria Garden is a fictional demo brand: century-old stumps rescued from the mountains, a first hand-built corridor, the first bloom after three years of patient root work, and then a walkable sea of purple. We believe a corridor of flowers can transform a space, so everything starts with the vine.",
     "principles": [
-      "Look after the land before talking about style",
-      "Say what is uncertain; invent no awards or figures",
-      "A visit is a walk, not a performance"
+      "Care for the vine first; talk about flowers later",
+      "Label data honestly; invent no awards or figures",
+      "Open the garden for people to walk through, not view from a fence"
     ]
   },
   "story": {
-    "pageTitle": "Estate story",
+    "pageTitle": "Garden story",
     "eyebrow": "OUR STORY · demo brand",
-    "lead": "Lilac Arbor did not become an estate overnight. It began as an old stone path furred with wisteria, then came the first vines on the slope, and only after that a bottle we were willing to hand you.",
-    "paragraphs": [
-      "At first this was just a hillside growing other crops. The idea to plant vines came from something small — the grapes under the wisteria ripened later than anywhere else and tasted clearer. So we did not rush to rows: we set aside a single test plot beside the corridor, only to learn which vines the slope actually wanted.",
-      "The first real harvest came after the test plot proved itself. There was barely any fruit, so we borrowed a friend's small press and a few old barrels, turned the grapes into wine, and for the first time tasted the slope speak for itself — slow, tight, with a shadow of wisteria.",
-      "The stone store was converted later. Its thick walls hold their temperature, so nothing needs cooling in summer; we kept a few barrels ageing inside and built a long tasting table from replaced trellis timber, the old screw holes still in the top.",
-      "Only after that did it grow. The test plot became several small parcels; volumes stayed low; we opened bookable visits so people willing to climb the slope could walk the arch and sit down to a glass. We never turned it into a polished line — grown slowly, made in small quantity, explained plainly. That is the whole story of how Lilac Arbor developed."
-    ],
+    "lead": "Wisteria Garden was not built overnight. It began with a single seed found in the mountains, went through trellis-building and three years of root cultivation, earned its first bloom, grew into a flower sea, and is now reaching into the city.",
     "timeline": [
       {
-        "year": "2014",
-        "title": "The stone path and the first wisteria",
-        "description": "Sample year: the slope path is cleared and the old wisteria kept — the story starts with this arch."
+        "year": "2015",
+        "title": "A single seed: rescuing heritage stumps",
+        "description": "Sample year: wisteria stumps brought back from the mountains, a nursery plot cleared on the slope, acclimatisation begins.",
+        "image": "images/story-act1.jpg",
+        "imageAlt": "wisteria raceme close-up (stock)"
       },
       {
-        "year": "2016",
-        "title": "The slope turns to vines: first test plot",
-        "description": "A few rows are planted beside the corridor to watch how the site ripens — not winemaking yet."
-      },
-      {
-        "year": "2018",
-        "title": "The first real harvest",
-        "description": "The test plot bears fruit. There is barely enough, so we borrow a friend's press and old barrels to make wine for the first time."
+        "year": "2017",
+        "title": "Building the frame: first corridor",
+        "description": "A twelve-metre corridor assembled from local timber, with the main vine trained overhead — the foundation for shaping.",
+        "image": "images/story-act2.jpg",
+        "imageAlt": "heritage vine trained onto a frame (stock)"
       },
       {
         "year": "2020",
-        "title": "The store becomes a tasting room",
-        "description": "Walls reinforced, a window cut, barrels left to age, one long table built, and friends begin to visit."
+        "title": "Shaping the canopy: three years of pruning",
+        "description": "After three consecutive winters of structural pruning, the old vine forms an umbrella canopy; roots anchor firmly beneath the trellis.",
+        "image": "images/story-act4.jpg",
+        "imageAlt": "corridor structure taking shape (stock)"
+      },
+      {
+        "year": "2021",
+        "title": "First bloom: the corridor appears",
+        "description": "The heritage vine flowers for the first time — a dozen racemes hang overhead. Small in quantity, but it confirms the direction.",
+        "image": "images/story-act3.jpg",
+        "imageAlt": "first-bloom racemes (stock)"
       },
       {
         "year": "2023",
-        "title": "First small releases",
-        "description": "The slope and the pergola are bottled and labelled — the first time we pour for others, not just ourselves."
+        "title": "A sea of flowers: garden expansion",
+        "description": "Nursery grows to over a thousand plants; the garden expands from one corridor to walkable flower valleys. Visitors begin arriving.",
+        "image": "images/story-kawachi.jpg",
+        "imageAlt": "flower tunnel in full bloom (stock)"
       },
       {
         "year": "2025",
-        "title": "Bookable visits open",
-        "description": "The test plot grows into a few parcels and a visit route follows the arch; volumes stay small, but it is finally an estate."
+        "title": "Into the city: design and operations",
+        "description": "Wisteria Garden starts exporting garden design and cultural tourism operations, bringing wisteria to city courtyards, rooftops, and public spaces.",
+        "image": "images/project-urban.jpg",
+        "imageAlt": "city flower viewing (stock)"
       }
     ],
-    "quote": "During the weeks the wisteria is in flower, nobody on the slope needs to talk; the rest of the year we spend folding that quiet into the wine.",
-    "signature": "— fictional founder, demo quotation"
+    "quote": "During the weeks the wisteria is in bloom, nobody under the corridor needs to talk; when the wind passes, the whole sea of purple sways like breathing.",
+    "signature": "— fictional founder, demo quotation",
+    "hero": {
+      "image": "images/story-hero.jpg",
+      "imageAlt": "Wisteria corridor entrance path (stock photo)"
+    },
+    "acts": [
+      {
+        "image": "images/story-act2.jpg",
+        "imageAlt": "heritage wisteria stump climbing a trellis (stock photo)",
+        "title": "A single stump, rooting in unfamiliar soil",
+        "body": "At first it was just one gnarled stump rescued from a mountainside — thick, twisted, showing no sign of future flowers. We built the simplest frame, watered it through the first year, and waited for it to root in unfamiliar soil."
+      },
+      {
+        "image": "images/story-act4.jpg",
+        "imageAlt": "wisteria corridor walkway (stock photo)",
+        "title": "A twelve-metre corridor, learning to prune",
+        "body": "In the second year, the frame became a twelve-metre corridor, and the main vine finally reached the far end. We started learning to prune: which side branches to keep as structure, which vigorous shoots to cut to trigger flower buds. The real craft came only after the third-year first bloom."
+      },
+      {
+        "image": "images/story-act3.jpg",
+        "imageAlt": "close-up of hanging wisteria racemes (stock photo)",
+        "title": "The first bloom, looking up beneath the beams",
+        "body": "That first flowering produced barely a dozen racemes, sparsely strung overhead. But standing beneath them and looking up, we knew this was worth continuing — the old vine had come alive, and the corridor had its shadow."
+      },
+      {
+        "image": "images/project-urban.jpg",
+        "imageAlt": "visitors beneath blooming wisteria (stock photo)",
+        "title": "A sea of flowers, reaching into the city",
+        "body": "Then came expansion: the nursery grew to over a thousand seedlings, the garden spread from one corridor to several hundred metres of flower valley. We began receiving visitors, and started bringing wisteria to city courtyards, rooftops, and parks — so it no longer only grows wild in the mountains."
+      }
+    ],
+    "quoteBg": {
+      "image": "images/story-act1.jpg",
+      "imageAlt": "Soft-lit wisteria racemes (stock photo)"
+    }
   },
   "vineyard": {
-    "pageTitle": "Vineyard",
-    "eyebrow": "01 / Vineyard",
-    "title": "Slope, stone wall\nand a wisteria corridor.",
-    "intro": "The figures below are placeholders that show what a vineyard page can hold; they are not real appellation data.",
+    "pageTitle": "Garden Zones & Bloom Calendar",
+    "eyebrow": "01 / Garden Zones & Bloom Calendar",
+    "title": "Zones, flowering\nand vine archives.",
+    "intro": "The figures below are placeholders that show what a garden page can hold; they are not real operating data.",
     "facts": [
       {
-        "label": "Altitude",
-        "value": "380 m (sample)"
+        "label": "Total area",
+        "value": "45 mu (sample)"
       },
       {
-        "label": "Aspect",
-        "value": "Gentle south slope (sample)"
+        "label": "Heritage vines",
+        "value": "120 plants (sample)"
       },
       {
-        "label": "Soil",
-        "value": "Gravel · limestone (sample)"
+        "label": "Corridor length",
+        "value": "680 m total (sample)"
       },
       {
-        "label": "Planted area",
-        "value": "12 ha (sample)"
+        "label": "Annual visitors",
+        "value": "80,000 (fictional)"
       },
       {
-        "label": "Main varieties",
-        "value": "Chardonnay · Pinot Noir (sample)"
+        "label": "Peak bloom",
+        "value": "April – May (sample)"
       },
       {
-        "label": "Wisteria corridor",
-        "value": "120 m (sample)"
+        "label": "Second flush",
+        "value": "August – September (sparse rebloom)"
       }
     ],
     "terraces": [
       {
-        "title": "Coming up from the valley",
-        "description": "The pitch eases then steepens; wind enters from the valley mouth and nights cool down fast, which is why the whites keep their acidity."
+        "title": "Heritage Zone",
+        "description": "The core conservation area where century-plus stumps are rehabilitated; foot traffic is restricted for observation and research."
       },
       {
-        "title": "What the old wall does",
-        "description": "The wall stores heat by day and gives it back at night; the row against it is always a few days early."
+        "title": "Corridor Zone",
+        "description": "Over 600 metres of wisteria corridor winding through the garden — the main flower walk and photography scene, reaching 90% canopy coverage at peak."
       },
       {
-        "title": "Wisteria and vines",
-        "description": "The vines never climb the wisteria. There is a narrow ventilated strip in between — the one rule on this site that is fixed."
+        "title": "Flower Valley Zone",
+        "description": "A sunken valley planted with mixed wisteria varieties to extend the viewing window, suited for strolling and family activities."
+      },
+      {
+        "title": "Nursery Zone",
+        "description": "The propagation and acclimatisation base supplying plants and hosting horticulture education; not open to the public."
       }
-    ]
+    ],
+    "hero": {
+      "image": "images/vineyard-hero.jpg",
+      "imageAlt": "Wisteria-lined garden path (stock photo)"
+    }
   },
   "visit": {
-    "pageTitle": "Visits and tastings",
-    "eyebrow": "02 / Visit",
+    "pageTitle": "Garden Experiences",
+    "eyebrow": "02 / Experiences",
     "title": "Come when\nthe flowers are out.",
-    "intro": "The experiences below are fictional samples used to demonstrate the content structure; prices, capacity and dates are deliberately not configured.",
+    "intro": "The experiences below are fictional samples used to demonstrate content structure; prices, capacity and dates are deliberately not configured.",
     "note": "Demo note: this static site has no booking or form backend, so nothing is submitted, stored or sent.",
     "experiences": [
       {
-        "id": "canopy-tasting",
-        "title": "Pergola tasting (sample)",
+        "id": "flower-tour",
+        "title": "Bloom-Season Tour (sample)",
         "duration": "About 90 minutes (sample)",
-        "description": "Start under the wisteria, walk the three sample parcels, and finish at the far end of the corridor with a current wine.",
+        "description": "A horticulturist leads a walk through the Corridor Zone and Flower Valley, explaining wisteria species, growth habits, and bloom management.",
         "includes": [
-          "Slope walk with notes",
-          "Two current wines (sample)",
-          "Non-alcoholic option (sample)"
-        ]
+          "Expert garden commentary",
+          "Wisteria species field guide",
+          "Photo spot recommendations"
+        ],
+        "image": "images/visit-hero.jpg",
+        "imageAlt": "guided bloom walk (stock photo)"
       },
       {
-        "id": "harvest-walk",
-        "title": "Harvest walk (sample)",
+        "id": "night-wisteria",
+        "title": "Night Wisteria Walk (sample)",
+        "duration": "Evening to night (sample)",
+        "description": "The corridor lights up and wisteria reveals another face after dark — night tours paired with ambient sound and floral light art.",
+        "includes": [
+          "Illuminated corridor walk",
+          "Night-time guided commentary",
+          "Limited drinks (sample)"
+        ],
+        "image": "images/story-kawachi.jpg",
+        "imageAlt": "night wisteria sea (stock photo)"
+      },
+      {
+        "id": "family-garden",
+        "title": "Family Gardening Class (sample)",
         "duration": "About 2 hours (sample)",
-        "description": "Follow a picking morning: weighing at dawn, sorting, then a simple meal in the store.",
+        "description": "Children try wisteria cuttings, potting, and plant identification in the Nursery Zone, then take home a small wisteria seedling they planted.",
         "includes": [
-          "Harvest floor, weather permitting",
-          "Sorting table",
-          "Simple meal (sample)"
-        ]
+          "Cutting starter kit",
+          "Horticulture mentor guidance",
+          "Take home a wisteria seedling (sample)"
+        ],
+        "image": "images/story-act2.jpg",
+        "imageAlt": "family vine training (stock photo)"
       },
       {
-        "id": "night-dinner",
-        "title": "Long table dinner (sample)",
-        "duration": "Evening (sample)",
-        "description": "The table is set under the pergola; four courses, four glasses, paced by the light. Capacity and dates are placeholders.",
+        "id": "photo-experience",
+        "title": "Photo Walk (sample)",
+        "duration": "Self-guided (sample)",
+        "description": "Recommended shooting spots and check-in markers set throughout during peak bloom. Tripod rental and professional photo sessions available by reservation.",
         "includes": [
-          "Four courses (sample)",
-          "Four glasses (sample)",
-          "Up to 12 guests (sample)"
-        ]
+          "Photo spot map",
+          "Tripod rental (sample)",
+          "Professional session (extra)"
+        ],
+        "image": "images/story-act3.jpg",
+        "imageAlt": "photo spot under the vines (stock photo)"
+      },
+      {
+        "id": "wisteria-tea",
+        "title": "Wisteria Tea Ceremony (sample)",
+        "duration": "About 60 minutes (sample)",
+        "description": "A Chinese-style tea seating at the corridor's end, with wisteria-inspired flower teas and seasonal confections for a slow moment.",
+        "includes": [
+          "Flower tea tasting (sample)",
+          "Seasonal tea pastries",
+          "Floral keepsake (sample)"
+        ],
+        "image": "images/story-act1.jpg",
+        "imageAlt": "wisteria tea setting racemes (stock photo)"
       }
-    ]
+    ],
+    "hero": {
+      "image": "images/visit-hero.jpg",
+      "imageAlt": "Wisteria pergola walkway (stock photo)"
+    }
   },
   "booking": {
-    "pageTitle": "Contact and booking",
-    "eyebrow": "04 / Contact and booking",
-    "title": "Visits and booking",
-    "description": "Visits are arranged in advance. The address, phone number and email below are obvious placeholders.",
+    "pageTitle": "Bloom Booking",
+    "eyebrow": "05 / Bloom Booking",
+    "title": "Book a visit",
+    "description": "Bloom-season visits require advance booking. The address, phone number and email below are obvious placeholders.",
     "addressLabel": "Address (sample)",
     "phoneLabel": "Phone (sample)",
     "hoursLabel": "Opening hours (sample)",
     "hours": [
       {
-        "label": "Wednesday – Sunday",
-        "value": "11:00 – 19:00 (sample)"
+        "label": "Peak bloom (Apr–May)",
+        "value": "9:00 – 21:00 (sample)"
       },
       {
-        "label": "Monday · Tuesday",
-        "value": "Closed (sample)"
+        "label": "Regular days",
+        "value": "9:00 – 17:30 (sample)"
       },
       {
-        "label": "June flowering",
-        "value": "Extra weekend sessions (sample)"
+        "label": "Monday",
+        "value": "Closed for care (sample)"
       }
     ],
-    "note": "This is a demo page: contact details are placeholders and do not form a real booking channel or business promise."
+    "note": "This is a demo page: contact details are placeholders and do not form a real booking channel or business promise. Best viewing period is generally mid-April to early May, subject to weather."
   },
   "faq": {
     "title": "Before you come",
     "items": [
       {
-        "question": "Is this a real winery?",
-        "answer": "No. Lilac Arbor is a fictional brand for this demo; the wines, vintages, experiences, opening hours and contact details are all placeholders."
+        "question": "How many years before wisteria flowers?",
+        "answer": "From cutting to first bloom typically takes 3–5 years; grafted plants may flower in 2–3 years. Our heritage vines bloomed for the first time after three years of root cultivation. Bloom management demands patience — which is why we offer long-term care services."
       },
       {
-        "question": "Why an animated pergola on the first screen?",
-        "answer": "The hero redraws wisteria hanging down as a WebGL point cloud: the cursor pushes blossoms aside and brightens them, scrolling moves the camera deeper into the corridor, and hovering the main button scatters the clusters and lets them re-form. If WebGL is unavailable or you prefer reduced motion, a static pergola poster is shown instead."
+        "question": "How long does the bloom last?",
+        "answer": "A single raceme lasts about 10–15 days; the full corridor viewing period is typically 3–4 weeks. Some varieties produce a sparse second flush in August–September, but volume is far below spring. Exact timing varies with climate and variety."
       },
       {
-        "question": "Can I book from the page?",
-        "answer": "No. This is a static deployment without a form backend; the site only displays an example email address and never submits, stores or sends information."
+        "question": "Is the garden wheelchair accessible?",
+        "answer": "Main corridor paths are about 1.8 m wide and wheelchair-friendly; the Flower Valley has some steps and slopes — flat shoes are recommended. Night sessions have dim lighting; visitors with mobility challenges should bring an escort."
       },
       {
-        "question": "When do the flowers open?",
-        "answer": "Every flowering window, session and capacity on these pages is an example used to demonstrate content structure. A real estate would confirm those against the weather and staffing."
+        "question": "Can I adopt a wisteria vine?",
+        "answer": "Wisteria Garden runs corporate and family vine adoption programmes in the Nursery Zone (sample). Adopters receive a nameplate, regular care reports, and priority bloom-season access. Details are announced seasonally."
+      },
+      {
+        "question": "How do we start a corporate or courtyard project?",
+        "answer": "Email us the site size, light conditions, and your vision. Our horticulturist will schedule a site visit and return a design proposal. Courtyard projects typically take 2–4 weeks; public-space projects need 1–3 months for planning."
       }
     ]
   },
   "contact": {
-    "eyebrow": "LET'S MEET ON THE HILL",
+    "eyebrow": "LET'S MEET UNDER THE VINES",
     "title": "Come when\nthe flowers are out.",
     "description": "Write and tell us when you would like to come and how many of you there are. This demo has no booking system and the address is an example.",
     "emailLabel": "Send an email",
     "placeholder": "Contact email not configured",
-    "note": "This site presents the fictional brand Lilac Arbor as a demo. Wines, vintages, experiences, opening hours and contact details are placeholder examples, not real business information."
+    "note": "This site presents the fictional brand Wisteria 紫藤花园 as a demo. All business data, experiences, opening hours and contact details are placeholder examples, not real business information."
   },
   "ui": {
     "menu": "Open menu",
     "closeMenu": "Close menu",
-    "viewProject": "View wine",
-    "projectLabel": "Sample wine",
-    "closeProject": "Close wine detail",
-    "deliverables": "This tasting includes",
+    "viewProject": "View project",
+    "projectLabel": "Sample project",
+    "closeProject": "Close project detail",
+    "deliverables": "This project includes",
     "skip": "Skip to main content",
     "backTop": "Back to top",
     "navigation": "Main navigation",
-    "categories": "Wine styles",
+    "categories": "Project types",
     "language": "Choose language",
     "home": "Home",
-    "allProjects": "All wines",
-    "backProjects": "Back to wines",
-    "notFound": "Wine not found",
-    "projectIntro": "About this wine",
+    "allProjects": "All projects",
+    "backProjects": "Back to projects",
+    "notFound": "Project not found",
+    "projectIntro": "About this project",
     "languageCurrent": "Current language",
     "experienceDuration": "Duration",
     "experienceIncludes": "Includes",
-    "vineyardFacts": "Vineyard at a glance",
-    "storyTimeline": "Estate timeline (sample)",
+    "vineyardFacts": "Garden at a glance",
+    "storyTimeline": "Garden timeline (sample)",
     "demoLabel": "Demo content",
-    "wineVintage": "Vintage",
-    "wineRegion": "Parcel",
-    "wineStyle": "Style",
-    "wineNotes": "Tasting notes (sample)"
+    "wineVintage": "Completed",
+    "wineRegion": "Location",
+    "wineStyle": "Type",
+    "wineNotes": "Project notes (sample)"
   },
   "meta": {
-    "title": "Lilac Arbor 紫藤酒庄 · Hillside vineyard and wisteria pergola",
-    "description": "A fictional demo brand: the multi-page website of Lilac Arbor, with estate story, vineyard, sample wines, visits and placeholder booking details."
+    "title": "Wisteria 紫藤花园 · Cultural tourism and wisteria corridors",
+    "description": "A fictional demo brand: the multi-page website of Wisteria Garden, with garden story, services, project cases, garden experiences and bloom-season booking."
   }
 }

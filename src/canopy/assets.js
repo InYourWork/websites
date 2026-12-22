@@ -5,7 +5,7 @@
    final hanging orientation; the shader cancels the mirrored stage flip.
    精灵按最终垂落朝向绘制并带真实 alpha；着色器补偿画布的镜像翻转。 */
 
-import { PALETTE, rng, fbm } from "./palette.js";
+import { PALETTE, rng, fbmTiledY } from "./palette.js";
 
 export const COLS = 8;
 export const ROWS = 7;
@@ -278,19 +278,45 @@ export function buildTerrainMap(width = 100, height = 129) {
   const c = canvas(width, height);
   const ctx = c.getContext("2d");
   const image = ctx.createImageData(width, height);
+  const random = rng(20261222);
+  // GLSL-style three-argument smoothstep (the palette helper is single-argument).
+  // GLSL 风格的三参数 smoothstep（palette 里那个是单参数版，不能直接拿来用）。
+  const sstep = (a, b, x) => {
+    const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+    return t * t * (3 - 2 * t);
+  };
   for (let y = 0; y < height; y += 1) {
     for (let x = 0; x < width; x += 1) {
       const nx = (x / width) * 6;
       const ny = (y / height) * 6;
-      const field = fbm(nx, ny, 21);
-      const lanes = fbm(nx * 0.55 + 4.2, ny * 0.55 - 2.1, 5);
+      // Depth-tiled so the flower cover matches at the wrap seam (top row == bottom
+      // row), removing the sudden canopy gap when the endless loop restarts.
+      // 沿深度平铺，使花盖在回绕接缝处首尾一致（顶行==底行），消除循环重启时的突然空洞。
+      const field = fbmTiledY(nx, ny, 6, 21);
+      const lanes = fbmTiledY(nx * 0.55 + 4.2, ny * 0.5, 3, 5);
       const across = x / width - 0.5;
-      // Pool 1 is the largest zone and sits on the arch shoulders.
-      // 分区 1 面积最大，位于拱形两肩。
+      // Soft density instead of a hard cut-off: the old `field > 0.6` test turned
+      // the smooth noise into step-shaped bands, so the hanging racemes appeared or
+      // vanished within a single frame as the camera crossed a band edge — the
+      // abrupt "canopy snaps thin" the recording shows (a single row could be half
+      // empty, up to 52/100 cells of solid void). Each pixel now takes a pool with a
+      // probability that eases with the field, and a generous 0.42 flower floor keeps
+      // even the sparsest depth from opening a large black hole (worst void drops to
+      // ~12 cells) while dense stretches still reach ~0.9, so the canopy keeps its
+      // natural breathing without the snap. The tiled field still matches at the seam.
+      // 用软概率取代硬阈值：旧的 field>0.6 判定把平滑噪声变成阶跃状疏密带，相机越过带边界
+      // 时垂挂花串在一帧内出现/消失（录屏里“花盖突然变稀”，最坏一行近半是实心空洞）。现按
+      // 随场强渐变的概率分配分区，并保留 0.42 的较高基础花量，使最稀段也不会张开大黑洞（最大
+      // 空洞降到约 12 格），而密处仍可达约 0.9，花廊保留自然起伏却不再突变；平铺场在接缝处仍首尾一致。
+      const flowerProb = 0.42 + 0.58 * sstep(0.436, 0.644, field);
+      const darkProb = 0.1 + 0.45 * sstep(0.42, 0.28, field);
+      const archProb =
+        sstep(0.48, 0.58, lanes) * sstep(0.4, 0.14, Math.abs(across));
       let pool = -1;
-      if (lanes > 0.52 && Math.abs(across) < 0.4) pool = 1;
-      else if (field > 0.6) pool = 0;
-      else if (field < 0.36) pool = 2;
+      const roll = random();
+      if (roll < archProb) pool = 1;
+      else if (random() < flowerProb) pool = 0;
+      else if (random() < darkProb) pool = 2;
       const i = (y * width + x) * 4;
       const rgb = pool >= 0 ? POOL_COLORS[pool] : [12, 12, 12];
       image.data[i] = rgb[0];

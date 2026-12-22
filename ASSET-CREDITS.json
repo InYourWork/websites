@@ -8,46 +8,6 @@
     "note": "Reduced-motion and no-WebGL poster for the first screen / 首屏降级海报"
   },
   {
-    "file": "public/images/wine-canopy-white.svg",
-    "author": "Website agent (placeholder artwork)",
-    "source": "Drawn inside this project for the Lilac Arbor demo; no third-party imagery was fetched",
-    "license": "Demo placeholder - internal preview only",
-    "licenseUrl": "internal:workspace-demo-assets",
-    "note": "Sample wine label card / 示例酒款配图"
-  },
-  {
-    "file": "public/images/wine-canopy-red.svg",
-    "author": "Website agent (placeholder artwork)",
-    "source": "Drawn inside this project for the Lilac Arbor demo; no third-party imagery was fetched",
-    "license": "Demo placeholder - internal preview only",
-    "licenseUrl": "internal:workspace-demo-assets",
-    "note": "Sample wine label card / 示例酒款配图"
-  },
-  {
-    "file": "public/images/wine-long-night-rose.svg",
-    "author": "Website agent (placeholder artwork)",
-    "source": "Drawn inside this project for the Lilac Arbor demo; no third-party imagery was fetched",
-    "license": "Demo placeholder - internal preview only",
-    "licenseUrl": "internal:workspace-demo-assets",
-    "note": "Sample wine label card / 示例酒款配图"
-  },
-  {
-    "file": "public/images/wine-lilac-sparkling.svg",
-    "author": "Website agent (placeholder artwork)",
-    "source": "Drawn inside this project for the Lilac Arbor demo; no third-party imagery was fetched",
-    "license": "Demo placeholder - internal preview only",
-    "licenseUrl": "internal:workspace-demo-assets",
-    "note": "Sample wine label card / 示例酒款配图"
-  },
-  {
-    "file": "public/images/wine-pergola-dessert.svg",
-    "author": "Website agent (placeholder artwork)",
-    "source": "Drawn inside this project for the Lilac Arbor demo; no third-party imagery was fetched",
-    "license": "Demo placeholder - internal preview only",
-    "licenseUrl": "internal:workspace-demo-assets",
-    "note": "Sample wine label card / 示例酒款配图"
-  },
-  {
     "file": "public/canopy/sheet_a.png",
     "author": "Website agent (placeholder sprite atlas)",
     "source": "Re-exported from the earlier Lilac Arbor demo build in this workspace and downscaled",
@@ -86,5 +46,109 @@
     "license": "SIL Open Font License 1.1 (verify before production use)",
     "licenseUrl": "https://openfontlicense.org",
     "note": "Hero body face / 首屏正文字体"
+  },
+  {
+    "file": "public/images/story-hero.jpg",
+    "author": "Mohamed B.",
+    "source": "https://www.pexels.com/photo/serene-garden-path-with-wisteria-canopy-32140869/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "花园故事全屏 hero / story hero；stock photo, not the brand's real premises / 图库实拍，非品牌真实场地"
+  },
+  {
+    "file": "public/images/story-act1.jpg",
+    "author": "Aysegul Aytoren",
+    "source": "https://www.pexels.com/photo/purple-flowers-on-branches-16939997/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "花串特写，绘本质感锚点 / raceme close-up；stock photo, not the brand's real premises / 图库实拍，非品牌真实场地"
+  },
+  {
+    "file": "public/images/story-act2.jpg",
+    "author": "leeloothefirst",
+    "source": "https://www.pexels.com/photo/hanging-purple-chinese-wisteria-flowers-5237389/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "老桩引藤上棚 / vine on trellis；stock photo, not the brand's real premises / 图库实拍，非品牌真实场地"
+  },
+  {
+    "file": "public/images/story-act3.jpg",
+    "author": "Anita Dombi",
+    "source": "https://www.pexels.com/photo/vibrant-purple-wisteria-blooms-on-vine-36753152/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "第一次花开特写 / first bloom；stock photo, not the brand's real premises / 图库实拍，非品牌真实场地"
+  },
+  {
+    "file": "public/images/story-act4.jpg",
+    "author": "mh92",
+    "source": "https://www.pexels.com/photo/a-park-in-city-with-hanging-wisteria-flowers-7841742/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "城市花下赏游 / city flower viewing；stock photo, not the brand's real premises / 图库实拍，非品牌真实场地"
+  },
+  {
+    "file": "public/images/story-kawachi.jpg",
+    "author": "Suki Lee",
+    "source": "https://www.pexels.com/photo/kawachi-wisteria-garden-in-japan-17892591/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "花海隧道盛放 / flower tunnel；stock photo, not the brand's real premises / 图库实拍，非品牌真实场地"
+  },
+  {
+    "file": "public/images/vineyard-hero.jpg",
+    "author": "tugba",
+    "source": "https://www.pexels.com/photo/flowers-above-path-14030372/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "园区页 hero，紫藤夹道 / garden path hero；stock photo, not the brand's real premises / 图库实拍，非品牌真实场地"
+  },
+  {
+    "file": "public/images/visit-hero.jpg",
+    "author": "Mohamed B.",
+    "source": "https://www.pexels.com/photo/peaceful-garden-path-with-blooming-wisteria-37784076/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "体验页 hero，棚架步道 / pergola walkway；stock photo, not the brand's real premises / 图库实拍，非品牌真实场地"
+  },
+  {
+    "file": "public/images/project-urban.jpg",
+    "author": "ekrulila",
+    "source": "https://www.pexels.com/photo/relaxing-outdoor-scene-with-wisteria-blooms-34080248/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "城市紫藤长廊案例 / urban corridor；stock photo, not the brand's real premises / 图库实拍，非品牌真实场地"
+  },
+  {
+    "file": "public/images/project-courtyard.jpg",
+    "author": "Gang Liang",
+    "source": "https://www.pexels.com/photo/wisteria-vine-blooming-against-white-wall-37158142/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "私家庭院白墙紫藤 / courtyard wall；stock photo, not the brand's real premises / 图库实拍，非品牌真实场地"
+  },
+  {
+    "file": "public/images/project-valley.jpg",
+    "author": "Nati",
+    "source": "https://www.pexels.com/photo/hanging-wisteria-vines-with-white-and-purple-flowers-16375263/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "文旅花谷垂挂紫藤 / flower valley；stock photo, not the brand's real premises / 图库实拍，非品牌真实场地"
+  },
+  {
+    "file": "public/images/project-installation.jpg",
+    "author": "Budget Bizar",
+    "source": "https://www.pexels.com/photo/purple-wisteria-flowers-21938200/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "紫藤艺术装置花串 / art installation；stock photo, not the brand's real premises / 图库实拍，非品牌真实场地"
+  },
+  {
+    "file": "public/images/project-vertical.jpg",
+    "author": "Jeremy Wong",
+    "source": "https://www.pexels.com/photo/vibrant-wisteria-blooms-in-springtime-39647839/",
+    "license": "Pexels License",
+    "licenseUrl": "https://www.pexels.com/license/",
+    "note": "立面垂直紫藤 / vertical facade；stock photo, not the brand's real premises / 图库实拍，非品牌真实场地"
   }
 ]

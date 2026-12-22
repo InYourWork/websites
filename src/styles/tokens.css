@@ -15,4 +15,23 @@
   --gutter: clamp(22px, 5vw, 72px);
   --space-section: clamp(64px, 8vw, 112px);
   --radius: 6px;
+
+  /* Storybook / 绘本风扩展紫藤色板，与花廊 PALETTE 同源，供各页淡彩背景与遮罩使用。
+     Extended wisteria palette sourced from the canopy PALETTE, for the illustrated
+     storybook look across the four content pages. */
+  --wisteria-violet: #7a63a8;
+  --wisteria-plum: #4a3b63;
+  --wisteria-dusk: #332f4d;
+  --wisteria-lilac: #b7a6d6;
+  --wisteria-lilac-light: #d9cdec;
+  --wisteria-rose: #c99ab0;
+  --wisteria-peach: #e7c7b4;
+  --wisteria-seed: #7a6552;
+  --wisteria-mist: #f3eef9;
+  --wisteria-paper: #faf7fd;
+
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+  --font-display: "Antonio", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-body: "Manrope", var(--font-sans);
 }

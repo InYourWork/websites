@@ -93,6 +93,28 @@ export function CanopyHero() {
       data-revealed={revealed ? "yes" : "no"}
       aria-labelledby="canopy-title"
     >
+      {/* Breathing loader: covers the raw WebGL warm-up frames (big blurred raceme
+        discs before the camera has lifted) with a calm pulsing wisteria mark, then
+        fades out once the canopy is ready.
+        呼吸加载层：用一颗柔和脉动的紫藤标记盖住花廊预热时的粗糙帧（相机未抬升前
+        的放大花穗圆片），花廊就绪后淡出。 */}
+      <div
+        className="canopy-loader"
+        data-hidden={revealed ? "yes" : "no"}
+        aria-hidden={revealed ? "true" : "false"}
+        role="status"
+      >
+        <span className="canopy-loader__mark" aria-hidden="true">
+          <svg viewBox="0 0 44 78">
+            <circle cx="22" cy="11" r="9" />
+            <circle cx="22" cy="31" r="7.5" />
+            <circle cx="22" cy="49" r="5.5" />
+            <circle cx="22" cy="63" r="3.6" />
+            <circle cx="22" cy="73" r="2.2" />
+          </svg>
+        </span>
+        <p className="canopy-loader__text">{site.hero.loading}</p>
+      </div>
       <img
         className="canopy-poster"
         src={asset(site.hero.image)}

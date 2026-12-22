@@ -31,6 +31,8 @@ export interface SiteContent {
     caption: string;
     scrollHint: string;
     soundLabel: string;
+    /** Text shown by the breathing loader while the canopy warms up. / 花廊加载时呼吸图标旁的提示文案。 */
+    loading: string;
   };
   services: {
     eyebrow: string;
@@ -81,20 +83,30 @@ export interface SiteContent {
     pageTitle: string;
     eyebrow: string;
     lead: string;
-    paragraphs: Array<string>;
+    hero: { image: string; imageAlt: string };
+    acts: Array<{
+      image: string;
+      imageAlt: string;
+      title: string;
+      body: string;
+    }>;
     timeline: Array<{
       year: string;
       title: string;
       description: string;
+      image: string;
+      imageAlt: string;
     }>;
     quote: string;
     signature: string;
+    quoteBg: { image: string; imageAlt: string };
   };
   vineyard: {
     pageTitle: string;
     eyebrow: string;
     title: string;
     intro: string;
+    hero: { image: string; imageAlt: string };
     facts: Array<{
       label: string;
       value: string;
@@ -110,11 +122,14 @@ export interface SiteContent {
     title: string;
     intro: string;
     note: string;
+    hero: { image: string; imageAlt: string };
     experiences: Array<{
       id: string;
       title: string;
       duration: string;
       description: string;
+      image: string;
+      imageAlt: string;
       includes: Array<string>;
     }>;
   };

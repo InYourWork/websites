@@ -8,29 +8,48 @@
    支持光标推挤增亮、虚拟滚动穿越、待机前移、按钮悬停爆散，以及 bloom / 色差 /
    暗角 / 神光 / 颗粒后期。规格常量名保留，尺度换算见注释。 */
 
-import { PALETTE, clamp, floorY, lerp, pathX, pathY, rng, smoothstep } from "./palette.js";
+import { PALETTE, DEPTH, clamp, floorY, lerp, pathX, pathY, rng, smoothstep } from "./palette.js";
 import { POOL_COLORS } from "./assets.js";
 
 /* World scale. The brief's camera near 10 / far 77 are kept, so fog and sprite
    constants stay in the same unit range.
    世界尺度沿用规格的相机近远平面（10/77），雾与精灵常量可直接使用。 */
-const DEPTH = 56;
+/* DEPTH (the loop period) comes from palette.js as the single source of truth,
+   shared with the path frequencies so wrap and lane never desync. A longer
+   DEPTH means the corridor takes many more wheel notches before it repeats.
+   循环周期 DEPTH 由 palette.js 统一导出，与路径频率同源，回绕与弯道不会错拍。
+   DEPTH 越大，花廊要走很多格滚轮才会重复一次。 */
+/* BACK keeps a margin of corridor behind the camera inside the wrap band, so
+   points slide past the viewer instead of popping at the near plane.
+   BACK 为相机身后保留一段回绕带，花簇从视野后方滑出而不是在近裁剪面闪现。 */
+const BACK = 10;
 const ENTRY_Z = 22;
 const HALF_WIDTH = 15;
 const HEIGHT = 9;
 const CEILING_HANG = 6;
 const FOG_NEAR = 10;
-const FOG_FAR = 77;
+const FOG_FAR = 86;
 /* The brief's uFlowerBaseScale 3853 / uLeavesBaseScale 2500 are pixel constants for
    its reference canvas; viewportScale converts them to this canvas and depth range.
    规格的 baseScale 是其参考画布下的像素常量，viewportScale 负责换算到本场景尺度。 */
-const SCALE_TO_PIXELS = 0.86;
+const SCALE_TO_PIXELS = 1.02;
+
+/* Scroll feel constants, kept together so sensitivity, easing and the idle crawl
+   can be tuned without fighting each other.
+   手感常量集中定义：灵敏度、缓动与自动巡航互不干扰。
+   WHEEL_TRAVEL：每单位滚轮像素推动多少世界单位（旧值约 0.002，故滑很久才动一点）。
+   CAMERA_SMOOTH：相机追随输入的逐帧比例（60fps 基准），越大越跟手。
+   IDLE_CRAWL：无操作时自动巡航速度（世界单位/秒），沿用原有的极缓呼吸感。 */
+const WHEEL_TRAVEL = 0.028;
+const CAMERA_SMOOTH = 0.3;
+const IDLE_CRAWL = 0.15;
 
 /* GLSL has no access to the JS world constants, so the ones the shaders use are
    injected as defines. 着色器无法读取 JS 常量，用到的以 #define 注入。
    HEIGHT/FOG_NEAR/FOG_FAR 等在此声明，避免顶点着色器出现未声明标识符。 */
 const SHADER_DEFS = `#define HEIGHT ${HEIGHT.toFixed(1)}
 #define DEPTH ${DEPTH.toFixed(1)}
+#define BACK ${BACK.toFixed(1)}
 #define ENTRY_Z ${ENTRY_Z.toFixed(1)}
 #define HALF_WIDTH ${HALF_WIDTH.toFixed(1)}
 #define FOG_NEAR ${FOG_NEAR.toFixed(1)}
@@ -75,6 +94,12 @@ varying float vDisperse;
 
 void main() {
   vec3 p = aPos;
+  // Endless fly-through: wrap every point around the camera in DEPTH-sized
+   // tiles. The path functions share the same period, so the wrapped world
+   // looks identical cycle after cycle and forward travel never ends.
+   // 无限穿越：每点相对相机按 DEPTH 为单位回绕；路径函数同周期，
+   // 循环间无缝，前行永不停止。
+  p.z = uCamPos.z - (mod(uCamPos.z - p.z + BACK, DEPTH) - BACK);
   float seed = aMisc.x;
   float tintIndex = aMisc.y;
   float isFlower = aMisc.z;
@@ -219,12 +244,14 @@ void main() {
 }
 `;
 
-const POINT_VERT = `
-precision mediump float;
+const POINT_VERT = `precision mediump float;
+#define DEPTH ${DEPTH.toFixed(1)}
+#define BACK ${BACK.toFixed(1)}
 attribute vec3 aPos;
 attribute vec2 aMisc;
 uniform mat4 uProj;
 uniform mat4 uView;
+uniform vec3 uCamPos;
 uniform float uTime;
 uniform float uDustSize;
 uniform float uViewportScale;
@@ -232,6 +259,9 @@ varying vec2 vSeed;
 varying float vFade;
 void main() {
   vec3 p = aPos;
+  // Dust shares the canopy's wrap band so the motes stay endless too.
+  // 尘埃与花廊共用回绕带，同样无限延伸。
+  p.z = uCamPos.z - (mod(uCamPos.z - p.z + BACK, DEPTH) - BACK);
   p.y += sin(uTime * 0.11 + aMisc.y * 6.2831) * 1.4;
   p.x += cos(uTime * 0.08 + aMisc.x * 6.2831) * 1.8;
   vec4 mv = uView * vec4(p, 1.0);
@@ -708,8 +738,12 @@ export function createEngine({
     );
     const rayTexes = rayCanvases.map((source) => imageTexture(gl, source));
 
-    const cloud = buildCloud(terrain, reducedMotion ? 9000 : 62000);
-    const dust = buildDust(reducedMotion ? 260 : 900);
+    // Target scales with DEPTH but stays near the original vertex budget so the
+    // longer corridor does not cost framerate; sprite size carries the fullness.
+    // 目标点数随 DEPTH 上调但尽量贴近原有顶点预算，让更长的走廊不牺牲帧率，
+    // 饱满度主要由 sprite 尺寸承担。
+    const cloud = buildCloud(terrain, reducedMotion ? 13000 : 84000);
+    const dust = buildDust(reducedMotion ? 360 : 1100);
 
     const buffers = {};
     const bindData = (name, data) => {
@@ -745,8 +779,7 @@ export function createEngine({
       introShown: false,
       scrollRaw: 0,
       scrollRange: 1,
-      steps: 1,
-      easedProgress: 0,
+      easedPhase: 0,
       velocity: 0,
       driftEase: pageMode ? 0 : 1,
       autoScroll: pageMode ? 0 : 1,
@@ -776,10 +809,14 @@ export function createEngine({
         // Progress maps straight onto the document scroll, so one unit interval is enough.
         // 进度直接映射文档滚动，一个单位区间即可。
         state.scrollRange = 1000;
-        state.steps = 1;
       } else {
-        state.scrollRange = Math.min(15 * Math.max(window.innerWidth, window.innerHeight), 20000);
-        state.steps = clamp(state.scrollRange / 1200, 1, 20);
+        // One phase unit spans one wrapped corridor, so the range follows directly from
+        // the desired travel per wheel pixel. This keeps responsiveness independent of
+        // viewport size; the old 15 x viewport formula needed roughly 200 wheel notches
+        // to cover a single corridor cycle.
+        // 一个相位单位等于一段完整循环走廊，故行程区间直接由“每单位滚轮像素走多远”推出，
+        // 灵敏度不再随视口变大而变暗（旧公式走完一段需约 200 次滚轮刻度）。
+        state.scrollRange = (DEPTH - 16) / WHEEL_TRAVEL;
       }
       // Split pass intensity from the brief: stronger below 1440 CSS px (§3.1).
       split = 0.18 + 0.16 * clamp((window.innerWidth - 768) / 672, 0, 1);
@@ -813,24 +850,52 @@ export function createEngine({
     }
 
     function advanceScroll(delta) {
-      state.scrollRaw = (state.scrollRaw + delta) % state.scrollRange;
-      if (state.scrollRaw < 0) state.scrollRaw += state.scrollRange;
+      // Unbounded accumulation: cycles are fractional, the integer part is the
+      // tile index of the endless corridor — there is no end to reach.
+      // 滚动量不再取模：小数部分是当前循环内的进度，整数部分是无限花廊的格子序号。
+      state.scrollRaw += delta;
+    }
+
+    // Wheel deltas arrive in different units depending on the browser: 0 = pixels,
+    // 1 = lines, 2 = pages. Normalising to pixels keeps one gesture the same speed
+    // everywhere (Firefox and Linux report lines, roughly 33x smaller).
+    // 滚轮增量单位因浏览器而异（0=像素、1=行、2=页），统一换算为像素，
+    // 保证同一手势在各浏览器一致（Firefox / Linux 以“行”上报，约差 33 倍）。
+    const WHEEL_LINE = 33;
+    function wheelPixels(event) {
+      if (event.deltaMode === 1) return event.deltaY * WHEEL_LINE;
+      if (event.deltaMode === 2) return event.deltaY * window.innerHeight;
+      return event.deltaY;
     }
 
     function update(dt) {
-      // Idle forward drift, eased toward the auto-scroll flag (§3.2, 0.25 per frame).
+      // Idle forward drift, eased toward the auto-scroll flag (§3.2).
+      // Expressed in phase units so retuning wheel sensitivity never changes the crawl.
+      // 缓行以相位表达，因此调整滚轮灵敏度不会连带改变巡航速度。
       state.driftEase = lerp(state.driftEase, state.autoScroll, clamp(dt * 2.5, 0, 1));
-      if (!reducedMotion) {
-        const units = (-5 * state.driftEase * clamp((dt * 1000) / 16.67, 0, 10)) / state.steps;
-        advanceScroll(-units);
+      if (!reducedMotion && state.driftEase > 0.001) {
+        state.scrollRaw +=
+          state.driftEase * ((IDLE_CRAWL / (DEPTH - 16)) * state.scrollRange) * dt;
       }
       const target = state.scrollRaw / state.scrollRange;
-      const previous = state.easedProgress;
-      // cameraEase 0.15 so flicks glide rather than snap (§3.2).
-      state.easedProgress = lerp(state.easedProgress, target, clamp(0.15 * dt * 60, 0, 1));
-      if (state.easedProgress < 0.1 && previous > 0.9) state.easedProgress = previous - (1 - state.easedProgress);
-      let diff = state.easedProgress - previous;
-      state.velocity = lerp(state.velocity, Math.abs(diff) * 60, clamp(dt * 8, 0, 1));
+      const previous = state.easedPhase;
+      // Frame-rate independent follow, one step of CAMERA_SMOOTH at 60fps: flicks still
+      // glide but no longer trail far behind the input, which read as stutter. Phase is
+      // continuous across tile boundaries, so the camera never rewinds.
+      // 与帧率无关的追随（以 60fps 单帧比例为基准）：惯性滑行保留，但不再明显滞后于输入
+      // （即卡顿感来源）；相位跨格子连续，相机只会前行、永不退回。
+      state.easedPhase +=
+        (target - state.easedPhase) *
+        (1 - Math.pow(1 - CAMERA_SMOOTH, clamp(dt * 60, 0.2, 4)));
+      // Motion read in wheel pixels per frame, keeping the split / vignette response
+      // calibrated however sensitivity is tuned.
+      // 速度量以“每帧滚轮像素”计量，使色散与暗角反馈不随灵敏度调节而失真。
+      let diff = state.easedPhase - previous;
+      state.velocity = lerp(
+        state.velocity,
+        (Math.abs(diff) * state.scrollRange) / 220,
+        clamp(dt * 8, 0, 1),
+      );
       if (state.velocity > 10) state.velocity = 10;
 
       // Hover dispersal: out at 2.5/s, back at 3/s (§3.2).
@@ -860,8 +925,15 @@ export function createEngine({
         ? 0
         : Math.sin(state.time * 0.19) * 0.5 + Math.sin(state.time * 0.071) * 0.3;
       const introLift = lerp(-2.6, 0, smoothstep(clamp(state.intro / 0.7, 0, 1)));
-      const forward = 8 + state.easedProgress * (DEPTH - 16);
-      const z = -(ENTRY_Z + forward);
+      // Phase wraps inside one DEPTH tile for the periodic path functions while
+      // the integer tile index carries the camera ever forward; every shader
+      // distance is camera-relative and small, so precision never degrades.
+      // 相位在一个 DEPTH 格子内循环以匹配周期化路径，整数格子序号推动相机持续前行；
+      // 着色器中的坐标差始终以相机为锚且数值很小，精度不会退化。
+      const forward =
+        8 + (((state.easedPhase % 1) + 1) % 1) * (DEPTH - 16);
+      const tile = Math.floor(state.easedPhase);
+      const z = -(ENTRY_Z + forward) - tile * DEPTH;
       const laneX = pathX(forward);
       const laneY = pathY(forward) * HEIGHT * 0.9 + 0.9 + breath * 0.1;
       const eye = [laneX, laneY, z];
@@ -942,6 +1014,9 @@ export function createEngine({
       gl.useProgram(dustProgram.handle);
       gl.uniformMatrix4fv(u.uProj, false, proj);
       gl.uniformMatrix4fv(u.uView, false, viewMatrix);
+      // Dust wraps around the live camera position, same band as the canopy.
+      // 尘埃以相机为锚回绕，与花廊共用同一循环带。
+      gl.uniform3fv(u.uCamPos, eye);
       gl.uniform1f(u.uTime, state.time);
       gl.uniform1f(u.uDustSize, 72);
       gl.uniform1f(u.uViewportScale, height / 900);
@@ -964,7 +1039,7 @@ export function createEngine({
       for (let i = 0; i < rayTexes.length; i += 1) {
         gl.bindTexture(gl.TEXTURE_2D, rayTexes[i]);
         gl.uniform1f(u.uAlpha, (0.16 - i * 0.04) * (1 - state.disperse * 0.5));
-        gl.uniform1f(u.uOffset, Math.sin(state.time * 0.05 + i) * 0.06 + state.easedProgress * 0.2);
+        gl.uniform1f(u.uOffset, Math.sin(state.time * 0.05 + i) * 0.06 + (((state.easedPhase % 1) + 1) % 1) * 0.2);
         fullscreen(rayProgram);
       }
       disableAttributes(rayProgram);
@@ -1033,7 +1108,8 @@ export function createEngine({
       if (pageMode) return;
       event.preventDefault();
       // Every wheel delta accumulates; scrolling down moves the camera forward (§3.2).
-      advanceScroll(event.deltaY);
+      // 滚轮增量先按单位归一化再累加，向下滚动即向前穿越。
+      advanceScroll(wheelPixels(event));
     };
     let touchY = null;
     const onTouchStart = (event) => {
@@ -1043,8 +1119,10 @@ export function createEngine({
       if (event.touches.length !== 1 || touchY === null) return;
       event.preventDefault();
       const y = event.touches[0].clientY;
-      // touchMultiplier 20 (§3.2): dragging up advances the fly-through.
-      advanceScroll((touchY - y) * 20);
+      // touchMultiplier 20 (§3.2): dragging up advances the fly-through. Lowered to
+      // match the new wheel gain so touch does not become oversensitive.
+      // 触控拖拽倍率调低以与新滚轮灵敏度对齐，避免手机端反向变得过敏。
+      advanceScroll((touchY - y) * 6);
       touchY = y;
       state.mouse.x = event.touches[0].clientX / window.innerWidth;
       state.mouse.y = 1 - event.touches[0].clientY / window.innerHeight;
@@ -1055,8 +1133,8 @@ export function createEngine({
     const onKeyDown = (event) => {
       if (pageMode) return;
       // keyStep 120 (§3.2)
-      if (event.key === "ArrowDown" || event.key === "PageDown") advanceScroll(120);
-      else if (event.key === "ArrowUp" || event.key === "PageUp") advanceScroll(-120);
+      if (event.key === "ArrowDown" || event.key === "PageDown") advanceScroll(300);
+      else if (event.key === "ArrowUp" || event.key === "PageUp") advanceScroll(-300);
       else return;
       event.preventDefault();
     };

@@ -1,4 +1,4 @@
-import { site } from "../content";
+import { site, asset } from "../content";
 import { SectionHeading } from "../components/SectionHeading";
 import { Arrow } from "../components/Arrow";
 
@@ -10,7 +10,14 @@ export function VisitExperiences() {
       <SectionHeading {...site.visit} />
       <div className="experience-grid">
         {site.visit.experiences.map((experience) => (
-          <article className="experience" key={experience.id}>
+          <article className="experience" key={experience.id} data-reveal="">
+            <div className="experience__media sb-media">
+              <img
+                src={asset(experience.image)}
+                alt={experience.imageAlt}
+                loading="lazy"
+              />
+            </div>
             <div className="experience-top">
               <h3>{experience.title}</h3>
               <span className="experience-duration">

@@ -80,6 +80,88 @@ body.canopy-lock {
   opacity: 0;
 }
 
+/* ---------- breathing loader ---------- */
+/* A full-bleed veil over the warm-up frames. A hanging wisteria raceme of dots
+   breathes in sequence, then the whole veil fades away once the canopy is ready.
+   盖住预热帧的全屏遮罩。一串下垂的紫藤圆点依次呼吸，花廊就绪后整层淡出。 */
+.canopy-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: calc(26 * var(--u));
+  background: radial-gradient(
+    120% 95% at 50% 38%,
+    #1d1728 0%,
+    #140f1d 52%,
+    #08060d 100%
+  );
+  opacity: 1;
+  transition: opacity 0.9s ease;
+}
+.canopy-loader[data-hidden="yes"] {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity 0.9s ease, visibility 0s linear 0.9s;
+}
+.canopy-loader__mark svg {
+  width: calc(52 * var(--u));
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 calc(18 * var(--u)) rgba(185, 163, 221, 0.35));
+}
+.canopy-loader__mark circle {
+  fill: var(--canopy-lilac);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: canopy-breathe 1.9s ease-in-out infinite;
+}
+.canopy-loader__mark circle:nth-child(2) {
+  animation-delay: 0.16s;
+}
+.canopy-loader__mark circle:nth-child(3) {
+  animation-delay: 0.32s;
+}
+.canopy-loader__mark circle:nth-child(4) {
+  animation-delay: 0.48s;
+}
+.canopy-loader__mark circle:nth-child(5) {
+  animation-delay: 0.64s;
+}
+.canopy-loader__text {
+  margin: 0;
+  font-family: var(--canopy-body);
+  font-size: calc(13 * var(--u));
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(231, 222, 244, 0.62);
+  animation: canopy-text 2.6s ease-in-out infinite;
+}
+@keyframes canopy-breathe {
+  0%,
+  100% {
+    opacity: 0.32;
+    transform: scale(0.78);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+@keyframes canopy-text {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+
 /* ---------- overlaid interface ---------- */
 
 .canopy-ui {
@@ -371,6 +453,16 @@ body.canopy-lock {
   .canopy-go,
   .canopy-nav > a,
   .canopy-sound .w {
+    transition: none;
+  }
+  .canopy-loader__mark circle,
+  .canopy-loader__text {
+    animation: none;
+  }
+  .canopy-loader__mark circle {
+    opacity: 0.85;
+  }
+  .canopy-loader {
     transition: none;
   }
 }

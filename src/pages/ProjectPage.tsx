@@ -35,8 +35,9 @@ export function ProjectPage() {
         className="detail-cover"
         src={asset(project.image)}
         alt={project.imageAlt}
+        data-reveal=""
       />
-      <div className="detail-body">
+      <div className="detail-body" data-reveal="">
         <div>
           <h2>{site.ui.projectIntro}</h2>
           <p>{project.detail}</p>

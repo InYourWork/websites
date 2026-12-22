@@ -1,4 +1,5 @@
 import { useState } from "react";
+import type { CSSProperties } from "react";
 import { site, asset } from "../content";
 import { SectionHeading } from "../components/SectionHeading";
 import { pageUrl } from "../content/links";
@@ -34,8 +35,13 @@ export function Projects({ collection = false }: { collection?: boolean }) {
               (item) =>
                 filter === site.work.allLabel || item.category === filter,
             )
-            .map((item) => (
-              <article className="project" key={item.id}>
+            .map((item, index) => (
+              <article
+                className="project"
+                key={item.id}
+                data-reveal=""
+                style={{ "--reveal-delay": `${(index % 2) * 120}ms` } as CSSProperties}
+              >
                 <a
                   className="project-open"
                   href={pageUrl("project", { id: item.id })}

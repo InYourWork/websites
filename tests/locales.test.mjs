@@ -46,8 +46,8 @@ test("default locale has no prefix and other locales retain page paths", () => {
       for (const project of baseline.work.items) {
         const path = routePath(variant, entry.code, "project", project.id);
         // Page paths come from src/pages/registry.json, which places the collection under
-        // wines/. / 页面路径来自 pages/registry.json，本站点集合页为 wines/。
-        assert.equal(path, `${prefix}wines/${project.id}/`);
+        // projects/. / 页面路径来自 pages/registry.json，本站点集合页为 projects/。
+        assert.equal(path, `${prefix}projects/${project.id}/`);
         assert.equal(
           rootPrefix(path),
           "../".repeat(path.split("/").filter(Boolean).length),
