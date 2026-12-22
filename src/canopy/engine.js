@@ -8,17 +8,7 @@
    支持光标推挤增亮、虚拟滚动穿越、待机前移、按钮悬停爆散，以及 bloom / 色差 /
    暗角 / 神光 / 颗粒后期。规格常量名保留，尺度换算见注释。 */
 
-import {
-  PALETTE,
-  DEPTH,
-  clamp,
-  floorY,
-  lerp,
-  pathX,
-  pathY,
-  rng,
-  smoothstep,
-} from "./palette.js";
+import { PALETTE, DEPTH, clamp, floorY, lerp, pathX, pathY, rng, smoothstep } from "./palette.js";
 import { POOL_COLORS } from "./assets.js";
 
 /* World scale. The brief's camera near 10 / far 77 are kept, so fog and sprite
@@ -441,14 +431,7 @@ function radialCanvas(size, stops) {
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext("2d");
-  const gradient = ctx.createRadialGradient(
-    size / 2,
-    size / 2,
-    0,
-    size / 2,
-    size / 2,
-    size / 2,
-  );
+  const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
   for (const [at, colour] of stops) gradient.addColorStop(at, colour);
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, size, size);
@@ -458,46 +441,20 @@ function radialCanvas(size, stops) {
 function createTarget(gl, width, height, depth) {
   const tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.texImage2D(
-    gl.TEXTURE_2D,
-    0,
-    gl.RGBA,
-    width,
-    height,
-    0,
-    gl.RGBA,
-    gl.UNSIGNED_BYTE,
-    null,
-  );
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   const framebuffer = gl.createFramebuffer();
   gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
-  gl.framebufferTexture2D(
-    gl.FRAMEBUFFER,
-    gl.COLOR_ATTACHMENT0,
-    gl.TEXTURE_2D,
-    tex,
-    0,
-  );
+  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
   let renderbuffer = null;
   if (depth) {
     renderbuffer = gl.createRenderbuffer();
     gl.bindRenderbuffer(gl.RENDERBUFFER, renderbuffer);
-    gl.renderbufferStorage(
-      gl.RENDERBUFFER,
-      gl.DEPTH_COMPONENT16,
-      width,
-      height,
-    );
-    gl.framebufferRenderbuffer(
-      gl.FRAMEBUFFER,
-      gl.DEPTH_ATTACHMENT,
-      gl.RENDERBUFFER,
-      renderbuffer,
-    );
+    gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, width, height);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, renderbuffer);
   }
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   return { tex, framebuffer, renderbuffer, width, height };
@@ -625,7 +582,7 @@ function buildCloud(mapCanvas, target) {
       tint = pool;
       [rowLow, rowHigh] = POOL_ROWS[pool];
       isFlower = 1;
-    } else if (random() < 0.4) {
+    } else if (random() < 0.40) {
       tint = 3 + Math.floor(random() * 3);
       rowLow = LEAF_ROW;
       rowHigh = LEAF_ROW;
@@ -654,7 +611,7 @@ function buildCloud(mapCanvas, target) {
     const heightGap = Math.abs(y + 0.8);
     if (laneGap < 2.6 && heightGap < 3.4) {
       const crowding = (1 - laneGap / 2.6) * (1 - heightGap / 3.4);
-      if (random() < crowding * 0.3) continue;
+      if (random() < crowding * 0.30) continue;
     }
     const p3 = count * 3;
     pos[p3] = lateral + (random() - 0.5) * 0.5;
@@ -663,10 +620,7 @@ function buildCloud(mapCanvas, target) {
     // Column = ceil(noise x 8) for flowers and ceil(seed x 8) for leaves (§3.1).
     // 花朵列由噪声取值，叶片列由种子取值。
     const column = Math.min(7, Math.floor((pool >= 0 ? random() : seed) * 8));
-    const row =
-      rowLow === rowHigh
-        ? rowLow
-        : rowLow + Math.floor(random() * (rowHigh - rowLow + 1));
+    const row = rowLow === rowHigh ? rowLow : rowLow + Math.floor(random() * (rowHigh - rowLow + 1));
     cell[p3] = row;
     cell[p3 + 1] = column;
     // Only leaves and floor sprites take a random angle; flowers hang straight.
@@ -838,10 +792,7 @@ export function createEngine({
     };
 
     function resize() {
-      const dpr = Math.min(
-        window.devicePixelRatio || 1,
-        reducedMotion ? 1.5 : 1.75,
-      );
+      const dpr = Math.min(window.devicePixelRatio || 1, reducedMotion ? 1.5 : 1.75);
       width = Math.max(2, Math.round(window.innerWidth * dpr));
       height = Math.max(2, Math.round(window.innerHeight * dpr));
       canvasElement.width = width;
@@ -921,16 +872,10 @@ export function createEngine({
       // Idle forward drift, eased toward the auto-scroll flag (§3.2).
       // Expressed in phase units so retuning wheel sensitivity never changes the crawl.
       // 缓行以相位表达，因此调整滚轮灵敏度不会连带改变巡航速度。
-      state.driftEase = lerp(
-        state.driftEase,
-        state.autoScroll,
-        clamp(dt * 2.5, 0, 1),
-      );
+      state.driftEase = lerp(state.driftEase, state.autoScroll, clamp(dt * 2.5, 0, 1));
       if (!reducedMotion && state.driftEase > 0.001) {
         state.scrollRaw +=
-          state.driftEase *
-          ((IDLE_CRAWL / (DEPTH - 16)) * state.scrollRange) *
-          dt;
+          state.driftEase * ((IDLE_CRAWL / (DEPTH - 16)) * state.scrollRange) * dt;
       }
       const target = state.scrollRaw / state.scrollRange;
       const previous = state.easedPhase;
@@ -959,27 +904,11 @@ export function createEngine({
         state.disperseTarget,
         clamp(dt * (state.disperseTarget > state.disperse ? 2.5 : 3), 0, 1),
       );
-      state.gust = lerp(
-        state.gust,
-        state.disperseTarget,
-        clamp(dt * 2.5, 0, 1),
-      );
+      state.gust = lerp(state.gust, state.disperseTarget, clamp(dt * 2.5, 0, 1));
 
-      state.mouse.animX = lerp(
-        state.mouse.animX,
-        state.mouse.x,
-        clamp(dt * 6, 0, 1),
-      );
-      state.mouse.animY = lerp(
-        state.mouse.animY,
-        state.mouse.y,
-        clamp(dt * 6, 0, 1),
-      );
-      state.mouse.active = lerp(
-        state.mouse.active,
-        state.mouse.wanted,
-        clamp(dt * 4, 0, 1),
-      );
+      state.mouse.animX = lerp(state.mouse.animX, state.mouse.x, clamp(dt * 6, 0, 1));
+      state.mouse.animY = lerp(state.mouse.animY, state.mouse.y, clamp(dt * 6, 0, 1));
+      state.mouse.active = lerp(state.mouse.active, state.mouse.wanted, clamp(dt * 4, 0, 1));
 
       if (state.intro < 1) {
         state.intro = clamp(state.intro + dt * 0.45, 0, 1);
@@ -994,29 +923,21 @@ export function createEngine({
       // Breath container: a slow rotation on X, eased from the intro angle (§3.1).
       const breath = reducedMotion
         ? 0
-        : Math.sin(state.time * 0.19) * 0.5 +
-          Math.sin(state.time * 0.071) * 0.3;
-      const introLift = lerp(
-        -2.6,
-        0,
-        smoothstep(clamp(state.intro / 0.7, 0, 1)),
-      );
+        : Math.sin(state.time * 0.19) * 0.5 + Math.sin(state.time * 0.071) * 0.3;
+      const introLift = lerp(-2.6, 0, smoothstep(clamp(state.intro / 0.7, 0, 1)));
       // Phase wraps inside one DEPTH tile for the periodic path functions while
       // the integer tile index carries the camera ever forward; every shader
       // distance is camera-relative and small, so precision never degrades.
       // 相位在一个 DEPTH 格子内循环以匹配周期化路径，整数格子序号推动相机持续前行；
       // 着色器中的坐标差始终以相机为锚且数值很小，精度不会退化。
-      const forward = 8 + (((state.easedPhase % 1) + 1) % 1) * (DEPTH - 16);
+      const forward =
+        8 + (((state.easedPhase % 1) + 1) % 1) * (DEPTH - 16);
       const tile = Math.floor(state.easedPhase);
       const z = -(ENTRY_Z + forward) - tile * DEPTH;
       const laneX = pathX(forward);
       const laneY = pathY(forward) * HEIGHT * 0.9 + 0.9 + breath * 0.1;
       const eye = [laneX, laneY, z];
-      const target = [
-        laneX * 0.6,
-        laneY - 0.5 - introLift * 0.08 - breath * 0.04,
-        z - 14,
-      ];
+      const target = [laneX * 0.6, laneY - 0.5 - introLift * 0.08 - breath * 0.04, z - 14];
       state.camera = eye;
 
       const aspect = width / height;
@@ -1118,11 +1039,7 @@ export function createEngine({
       for (let i = 0; i < rayTexes.length; i += 1) {
         gl.bindTexture(gl.TEXTURE_2D, rayTexes[i]);
         gl.uniform1f(u.uAlpha, (0.16 - i * 0.04) * (1 - state.disperse * 0.5));
-        gl.uniform1f(
-          u.uOffset,
-          Math.sin(state.time * 0.05 + i) * 0.06 +
-            (((state.easedPhase % 1) + 1) % 1) * 0.2,
-        );
+        gl.uniform1f(u.uOffset, Math.sin(state.time * 0.05 + i) * 0.06 + (((state.easedPhase % 1) + 1) % 1) * 0.2);
         fullscreen(rayProgram);
       }
       disableAttributes(rayProgram);
@@ -1216,10 +1133,8 @@ export function createEngine({
     const onKeyDown = (event) => {
       if (pageMode) return;
       // keyStep 120 (§3.2)
-      if (event.key === "ArrowDown" || event.key === "PageDown")
-        advanceScroll(300);
-      else if (event.key === "ArrowUp" || event.key === "PageUp")
-        advanceScroll(-300);
+      if (event.key === "ArrowDown" || event.key === "PageDown") advanceScroll(300);
+      else if (event.key === "ArrowUp" || event.key === "PageUp") advanceScroll(-300);
       else return;
       event.preventDefault();
     };
@@ -1255,15 +1170,10 @@ export function createEngine({
     resize();
     syncPageScroll();
     on(window, "resize", resize);
-    on(
-      window,
-      "scroll",
-      () => {
-        syncPageScroll();
-        onScrollState();
-      },
-      { passive: true },
-    );
+    on(window, "scroll", () => {
+      syncPageScroll();
+      onScrollState();
+    }, { passive: true });
     on(document, "visibilitychange", onScrollState);
     on(window, "pointermove", onPointerMove, { passive: true });
     on(window, "pointerout", onPointerOut, { passive: true });
@@ -1309,10 +1219,7 @@ export function createEngine({
       },
     };
   } catch (error) {
-    console.warn(
-      "[lilac-arbor] WebGL engine failed, using the painted fallback",
-      error,
-    );
+    console.warn("[lilac-arbor] WebGL engine failed, using the painted fallback", error);
     listeners.forEach(([target, type, handler, options]) =>
       target.removeEventListener(type, handler, options),
     );

@@ -47,7 +47,10 @@
       "Cultivation · Design · Tourism — bringing wisteria back to city life."
     ],
     "visitLabel": "Book bloom season",
-    "title": ["Where the wisteria hangs", "Draped in light"],
+    "title": [
+      "Where the wisteria hangs",
+      "Draped in light"
+    ],
     "description": "Wisteria Garden is a cultural tourism and horticulture space anchored by century-old wisteria vines. From rescued mountain stumps, hand-built corridors, and three years of root cultivation to the first bloom — racemes cascade overhead and the whole corridor sways like a sea.",
     "primary": "Book bloom season",
     "secondary": "Explore the garden",
@@ -56,8 +59,11 @@
     "caption": "Racemes hang like a corridor; the light waits at the end.",
     "scrollHint": "Scroll to roam",
     "soundLabel": "Toggle ambient sound",
-    "downloadLabel": "Download ambient sound",
-    "loading": "The canopy is blooming"
+    "loading": "The canopy is blooming",
+    "volumeLabel": "Volume",
+    "bgmLabel": "Background music",
+    "envSound": "Ambient wind",
+    "bgmPending": "Background music coming soon"
   },
   "services": {
     "eyebrow": "01 / Services",
@@ -68,31 +74,51 @@
         "id": "vine-cultivation",
         "title": "Heritage Vine Cultivation (sample)",
         "description": "Rescue century-old wisteria stumps from the wild, acclimate them in our nursery, and cultivate umbrella-shaped canopies through patient root care.",
-        "tags": ["heritage rescue", "3-year rooting", "sample"]
+        "tags": [
+          "heritage rescue",
+          "3-year rooting",
+          "sample"
+        ]
       },
       {
         "id": "garden-design",
         "title": "Garden Design (sample)",
         "description": "Custom wisteria trellis and climbing structures for courtyards, rooftops, corridors, and facades — balancing beauty, load-bearing, and maintenance access.",
-        "tags": ["space planning", "structural safety", "sample"]
+        "tags": [
+          "space planning",
+          "structural safety",
+          "sample"
+        ]
       },
       {
         "id": "flower-tourism",
         "title": "Bloom-Season Tourism (sample)",
         "description": "Design garden openings, night-light tours, themed markets, and guided routes around peak bloom — turning wisteria corridors into destinations.",
-        "tags": ["peak-season events", "guided tours", "sample"]
+        "tags": [
+          "peak-season events",
+          "guided tours",
+          "sample"
+        ]
       },
       {
         "id": "maintenance",
         "title": "Horticulture Care (sample)",
         "description": "Seasonal pruning, fertilisation, pest management and trellis upkeep to keep vines healthy, flowering abundant, and ornamental lifespan long.",
-        "tags": ["four-season care", "bloom guarantee", "sample"]
+        "tags": [
+          "four-season care",
+          "bloom guarantee",
+          "sample"
+        ]
       },
       {
         "id": "cultural-products",
         "title": "Wisteria Creative (sample)",
         "description": "Floral installations, dried-flower products, themed tea ceremonies and visual content inspired by wisteria — bringing it into everyday city life.",
-        "tags": ["floral art", "content creation", "sample"]
+        "tags": [
+          "floral art",
+          "content creation",
+          "sample"
+        ]
       }
     ]
   },

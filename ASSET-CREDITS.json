@@ -8,14 +8,6 @@
     "note": "Reduced-motion and no-WebGL poster for the first screen / 首屏降级海报"
   },
   {
-    "file": "public/audio/canopy-ambient.mp3",
-    "author": "Website agent (placeholder ambience)",
-    "source": "Decoded from the base64 audio loop embedded in the earlier Lilac Arbor demo build (fernhollow.html) and saved as a local file",
-    "license": "Demo placeholder - internal preview only",
-    "licenseUrl": "internal:workspace-demo-assets",
-    "note": "Looping ambient bed for the canopy hero, also offered for download / 花廊首屏循环环境音，同时提供下载"
-  },
-  {
     "file": "public/canopy/sheet_a.png",
     "author": "Website agent (placeholder sprite atlas)",
     "source": "Re-exported from the earlier Lilac Arbor demo build in this workspace and downscaled",
@@ -158,5 +150,13 @@
     "license": "Pexels License",
     "licenseUrl": "https://www.pexels.com/license/",
     "note": "立面垂直紫藤 / vertical facade；stock photo, not the brand's real premises / 图库实拍，非品牌真实场地"
+  },
+  {
+    "file": "public/audio/bgm.mp3",
+    "author": "Website agent (programmatic synthesis)",
+    "source": "Generated via numpy additive synthesis + ffmpeg encode inside this project session",
+    "license": "CC0 / Public Domain (original synthetic work)",
+    "licenseUrl": "internal:agent-generated-asset",
+    "note": "59s seamless ambient piano loop for hero BGM / 首屏背景音乐循环"
   }
 ]

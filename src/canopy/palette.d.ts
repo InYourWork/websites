@@ -12,18 +12,8 @@ export const easeTo: (
 export function rng(seed: number): () => number;
 export function valueNoise(x: number, y: number, seed?: number): number;
 export function fbm(x: number, y: number, seed?: number): number;
-export function valueNoiseTiledY(
-  x: number,
-  y: number,
-  period: number,
-  seed?: number,
-): number;
-export function fbmTiledY(
-  x: number,
-  y: number,
-  period: number,
-  seed?: number,
-): number;
+export function valueNoiseTiledY(x: number, y: number, period: number, seed?: number): number;
+export function fbmTiledY(x: number, y: number, period: number, seed?: number): number;
 export const DEPTH: number;
 export function floorY(u: number, z: number): number;
 export const pathY: (z: number) => number;

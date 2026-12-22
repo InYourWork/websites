@@ -62,8 +62,7 @@ test("project identifiers and navigation targets remain unambiguous", () => {
     );
     for (const link of content.nav) {
       assert.ok(link.label && link.href);
-      if (link.page)
-        assert.ok(registryIds.has(link.page), `unknown page: ${link.page}`);
+      if (link.page) assert.ok(registryIds.has(link.page), `unknown page: ${link.page}`);
     }
     for (const item of content.work.items)
       assert.ok(item.name && item.category && item.deliverables.length);

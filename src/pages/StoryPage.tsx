@@ -100,9 +100,7 @@ export function StoryPage() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const vine = vineRef.current;
     const path = pathRef.current;
     const svg = path ? path.ownerSVGElement : null;
@@ -188,10 +186,7 @@ export function StoryPage() {
       />
       <div className="page-flow">
         {/* Illustrated zigzag narrative / 图文交错之字形叙事 */}
-        <section
-          className="container story-acts"
-          aria-label={site.story.pageTitle}
-        >
+        <section className="container story-acts" aria-label={site.story.pageTitle}>
           {site.story.acts.map((act, i) => (
             <article
               className="story-act"
@@ -214,10 +209,7 @@ export function StoryPage() {
         </section>
 
         {/* Growing vine timeline / 会自己长出来的竖向藤蔓时间线 */}
-        <section
-          className="container section tint-band"
-          style={{ borderRadius: "var(--radius-xl)" }}
-        >
+        <section className="container section tint-band" style={{ borderRadius: "var(--radius-xl)" }}>
           <h2 className="story-subheading" data-reveal="">
             {site.ui.storyTimeline}
           </h2>
@@ -237,18 +229,9 @@ export function StoryPage() {
             </svg>
             <ol className="story-vine__list">
               {site.story.timeline.map((entry, i) => (
-                <li
-                  className="story-node"
-                  key={entry.year}
-                  data-reveal=""
-                  style={delay(i)}
-                >
+                <li className="story-node" key={entry.year} data-reveal="" style={delay(i)}>
                   <span className="story-node__dot">
-                    <img
-                      src={asset(entry.image)}
-                      alt={entry.imageAlt}
-                      loading="lazy"
-                    />
+                    <img src={asset(entry.image)} alt={entry.imageAlt} loading="lazy" />
                   </span>
                   <p className="story-node__year">{entry.year}</p>
                   <h3>{entry.title}</h3>
@@ -268,15 +251,8 @@ export function StoryPage() {
               alt=""
               aria-hidden="true"
             />
-            <canvas
-              className="story-quote-visual__petals"
-              ref={petalsRef}
-              aria-hidden="true"
-            />
-            <blockquote
-              className="story-quote-visual__text"
-              style={{ margin: 0 }}
-            >
+            <canvas className="story-quote-visual__petals" ref={petalsRef} aria-hidden="true" />
+            <blockquote className="story-quote-visual__text" style={{ margin: 0 }}>
               {site.story.quote}
             </blockquote>
             <p className="story-quote-visual__sign">{site.story.signature}</p>

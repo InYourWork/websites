@@ -31,10 +31,16 @@ export interface SiteContent {
     caption: string;
     scrollHint: string;
     soundLabel: string;
-    /** Accessible label for the ambience download link. / 环境音下载链接的无障碍标签。 */
-    downloadLabel: string;
     /** Text shown by the breathing loader while the canopy warms up. / 花廊加载时呼吸图标旁的提示文案。 */
     loading: string;
+    /** Accessible label for the volume slider. / 音量滑块的无障碍标签。 */
+    volumeLabel: string;
+    /** Label for BGM background music. / 背景音乐标签文字。 */
+    bgmLabel: string;
+    /** Short label for the non-tonal wind bed in the mobile menu. / 移动端菜单里环境风声的短标签。 */
+    envSound: string;
+    /** Shown while no finished track is deployed yet. / 尚未接入成品音乐时的提示文字。 */
+    bgmPending: string;
   };
   services: {
     eyebrow: string;

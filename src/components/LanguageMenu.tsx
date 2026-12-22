@@ -42,9 +42,27 @@ export function LanguageMenu() {
           <ellipse cx="12" cy="12" rx="4" ry="9" />
           <path d="M3 12h18" />
         </svg>
-        {locales.find((item) => item.code === locale)?.label}
+        <span className="language-label">
+          {locales.find((item) => item.code === locale)?.label}
+        </span>
+        {/* Chevron is an inline SVG rather than a text glyph: text arrowheads such as
+            "⌄" sit on their own baseline, so they never look vertically centred next to the
+            label and the globe icon. A block-level SVG inside a flex item centres exactly.
+            箭头改用内联 SVG：文字符号（如 ⌄）会按自身基线排版，与地球图标和文字看起来不居中；
+            SVG 在 flex 子项内居中更稳定。 */}
         <span className="language-chevron" aria-hidden="true">
-          ⌄
+          <svg
+            width="10"
+            height="10"
+            viewBox="0 0 12 12"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M2.5 4.5 6 8l3.5-3.5" />
+          </svg>
         </span>
       </button>
       {open && (

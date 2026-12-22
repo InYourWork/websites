@@ -40,11 +40,7 @@ export function Projects({ collection = false }: { collection?: boolean }) {
                 className="project"
                 key={item.id}
                 data-reveal=""
-                style={
-                  {
-                    "--reveal-delay": `${(index % 2) * 120}ms`,
-                  } as CSSProperties
-                }
+                style={{ "--reveal-delay": `${(index % 2) * 120}ms` } as CSSProperties}
               >
                 <a
                   className="project-open"
