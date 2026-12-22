@@ -100,20 +100,16 @@ export function StoryPage() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     const vine = vineRef.current;
     const path = pathRef.current;
     const svg = path ? path.ownerSVGElement : null;
     let len = 0;
     if (path) {
-      // The SVG is stretched to the list height with preserveAspectRatio="none", so the
-      // on-screen path is far longer than getTotalLength() (viewBox units ~1000). With
-      // non-scaling-stroke the dash is measured in screen pixels, so a viewBox-length
-      // dasharray can never reveal the tail — the vine stopped before the 2025 node.
-      // Size the dash from the rendered height instead so it always reaches the bottom.
-      // SVG 以 preserveAspectRatio="none" 纵向拉伸到列表高度，屏幕路径远长于 getTotalLength()
-      // （viewBox 单位约 1000）；叠加 non-scaling-stroke 后虚线按屏幕像素计，按 viewBox 长度
-      // 设虚线永远画不满尾巴（藤蔓停在 2025 之前）。改用渲染高度来定虚线长度，确保长到底部。
+      // Measure the rendered height for stroke reveal after SVG scaling.
+      // SVG 缩放后按实际显示高度计算描边展开长度。
       const svgH = svg ? svg.getBoundingClientRect().height : 0;
       len = Math.max(path.getTotalLength(), svgH * 1.3, 1);
       path.style.strokeDasharray = String(len);
@@ -131,8 +127,8 @@ export function StoryPage() {
       const end = vh * 0.2;
       let p = (start - r.top) / (start - end);
       // Once the whole vine has scrolled into view, finish drawing it so the final node
-      // (2025) is always reached even with limited scroll room below.
-      // 整段藤蔓进入视口后即画满，确保最后一节（2025）一定被连上。
+      // is always reached even with limited scroll room below.
+      // 整段藤蔓进入视口后即画满，确保最后一节一定被连上。
       if (r.bottom <= vh) p = 1;
       p = Math.max(0, Math.min(1, p));
       path.style.strokeDashoffset = String(len * (1 - p));
@@ -186,7 +182,10 @@ export function StoryPage() {
       />
       <div className="page-flow">
         {/* Illustrated zigzag narrative / 图文交错之字形叙事 */}
-        <section className="container story-acts" aria-label={site.story.pageTitle}>
+        <section
+          className="container story-acts"
+          aria-label={site.story.pageTitle}
+        >
           {site.story.acts.map((act, i) => (
             <article
               className="story-act"
@@ -209,7 +208,10 @@ export function StoryPage() {
         </section>
 
         {/* Growing vine timeline / 会自己长出来的竖向藤蔓时间线 */}
-        <section className="container section tint-band" style={{ borderRadius: "var(--radius-xl)" }}>
+        <section
+          className="container section tint-band"
+          style={{ borderRadius: "var(--radius-xl)" }}
+        >
           <h2 className="story-subheading" data-reveal="">
             {site.ui.storyTimeline}
           </h2>
@@ -229,9 +231,18 @@ export function StoryPage() {
             </svg>
             <ol className="story-vine__list">
               {site.story.timeline.map((entry, i) => (
-                <li className="story-node" key={entry.year} data-reveal="" style={delay(i)}>
+                <li
+                  className="story-node"
+                  key={entry.year}
+                  data-reveal=""
+                  style={delay(i)}
+                >
                   <span className="story-node__dot">
-                    <img src={asset(entry.image)} alt={entry.imageAlt} loading="lazy" />
+                    <img
+                      src={asset(entry.image)}
+                      alt={entry.imageAlt}
+                      loading="lazy"
+                    />
                   </span>
                   <p className="story-node__year">{entry.year}</p>
                   <h3>{entry.title}</h3>
@@ -251,8 +262,15 @@ export function StoryPage() {
               alt=""
               aria-hidden="true"
             />
-            <canvas className="story-quote-visual__petals" ref={petalsRef} aria-hidden="true" />
-            <blockquote className="story-quote-visual__text" style={{ margin: 0 }}>
+            <canvas
+              className="story-quote-visual__petals"
+              ref={petalsRef}
+              aria-hidden="true"
+            />
+            <blockquote
+              className="story-quote-visual__text"
+              style={{ margin: 0 }}
+            >
               {site.story.quote}
             </blockquote>
             <p className="story-quote-visual__sign">{site.story.signature}</p>

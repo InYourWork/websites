@@ -1,0 +1,4 @@
+Background track permission / 背景音轨授权
+
+The template owner confirmed that the bundled audio/bgm.mp3 may be publicly redistributed and used in websites. This permission does not assert a CC0 license or authorship by the template code author.
+模板所有者确认内置 audio/bgm.mp3 可公开分发及用于建站。本授权不宣称 CC0 许可，也不宣称音轨由模板代码作者创作。

@@ -87,7 +87,7 @@ export function Header() {
           </span>
           <span>
             {site.brand.name}
-            <small>{site.brand.english}</small>
+            <small>{site.brand.subtitle}</small>
           </span>
         </a>
         <LanguageMenu />

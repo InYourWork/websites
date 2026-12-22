@@ -1,7 +1,7 @@
-# Company / 企业官网
+# Wisteria garden / 紫藤花园
 
-A standalone company website template built with React, TypeScript and Vite. Each branch contains one template; this branch is `templates/company`.
-使用 React、TypeScript 和 Vite 构建的独立企业官网模板；每个分支一个模板，本分支为 `templates/company`。
+A standalone garden showcase template built with React, TypeScript and Vite. Each branch contains one template; this branch is `templates/wisteria-company`.
+使用 React、TypeScript 和 Vite 构建的独立花园展示模板；每个分支一个模板，本分支为 `templates/wisteria-company`。
 
 ## Commands / 命令
 
@@ -49,8 +49,11 @@ ASSET-CREDITS.json     Asset provenance / 素材来源
 Start with src/content/locales/*.json, then adjust components. Keep localized meta titles/descriptions and public/favicon.svg aligned with the brand.
 先修改 src/content/locales/*.json，再按需调整组件；同步各语言 meta 标题与描述以及 public/favicon.svg。
 
-business.email in src/content/business.json defaults to null. A real email enables the mail link; there is no simulated form, payment or successful submission. Photos illustrate architecture, not real client projects; demo projects are labeled.
-src/content/business.json 中的 business.email 默认为 null，配置真实邮箱后启用邮件链接；没有模拟表单、支付或提交成功。建筑照片不代表真实客户项目，演示项目已标记。
+business.email in src/content/business.json defaults to null. A real email enables the mail link; there is no simulated form, payment or successful submission. Photos illustrate gardens, not real client projects; demo projects are labeled.
+src/content/business.json 中的 business.email 默认为 null，配置真实邮箱后启用邮件链接；没有模拟表单、支付或提交成功。花园照片不代表真实客户项目，演示项目已标记。
+
+Configure email, phone and address in business.json before real use. Unconfigured contact fields are omitted. Audio lives in public/audio; canopy textures and fonts are local assets.
+正式使用前在 business.json 配置邮箱、电话和地址；未配置的联系方式不显示。音频放在 public/audio；花廊贴图和字体均使用本地素材。
 
 Code uses MIT; images have separate licenses recorded in ASSET-CREDITS.json. See DESIGN.md for design references.
 代码采用 MIT；图片许可单独记录在 ASSET-CREDITS.json，设计参考见 DESIGN.md。
@@ -70,10 +73,10 @@ React 在构建时生成完整 HTML，在浏览器中接管菜单和筛选交互
 ```text
 /                         English home / 英文首页
 /projects/                English collection / 英文集合页
-/projects/field/          English content / 英文内容页
+/projects/urban-pergola/          English content / 英文内容页
 /zh/                      Chinese home / 中文首页
 /zh/projects/             Chinese collection / 中文集合页
-/zh/projects/field/       Chinese content / 中文内容页
+/zh/projects/urban-pergola/       Chinese content / 中文内容页
 ```
 
 

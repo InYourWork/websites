@@ -1,10 +1,10 @@
 {
   "brand": {
     "name": "Wisteria",
-    "english": "紫藤花园",
     "mark": "W",
     "descriptor": "Cultural tourism · Horticulture · Flower corridor",
-    "copyright": "Wisteria 紫藤花园 (fictional demo brand)"
+    "copyright": "Wisteria Garden (fictional demo brand)",
+    "subtitle": "Wisteria Garden"
   },
   "nav": [
     {
@@ -47,10 +47,7 @@
       "Cultivation · Design · Tourism — bringing wisteria back to city life."
     ],
     "visitLabel": "Book bloom season",
-    "title": [
-      "Where the wisteria hangs",
-      "Draped in light"
-    ],
+    "title": ["Where the wisteria hangs", "Draped in light"],
     "description": "Wisteria Garden is a cultural tourism and horticulture space anchored by century-old wisteria vines. From rescued mountain stumps, hand-built corridors, and three years of root cultivation to the first bloom — racemes cascade overhead and the whole corridor sways like a sea.",
     "primary": "Book bloom season",
     "secondary": "Explore the garden",
@@ -62,8 +59,7 @@
     "loading": "The canopy is blooming",
     "volumeLabel": "Volume",
     "bgmLabel": "Background music",
-    "envSound": "Ambient wind",
-    "bgmPending": "Background music coming soon"
+    "envSound": "Ambient wind"
   },
   "services": {
     "eyebrow": "01 / Services",
@@ -74,51 +70,31 @@
         "id": "vine-cultivation",
         "title": "Heritage Vine Cultivation (sample)",
         "description": "Rescue century-old wisteria stumps from the wild, acclimate them in our nursery, and cultivate umbrella-shaped canopies through patient root care.",
-        "tags": [
-          "heritage rescue",
-          "3-year rooting",
-          "sample"
-        ]
+        "tags": ["heritage rescue", "3-year rooting", "sample"]
       },
       {
         "id": "garden-design",
         "title": "Garden Design (sample)",
         "description": "Custom wisteria trellis and climbing structures for courtyards, rooftops, corridors, and facades — balancing beauty, load-bearing, and maintenance access.",
-        "tags": [
-          "space planning",
-          "structural safety",
-          "sample"
-        ]
+        "tags": ["space planning", "structural safety", "sample"]
       },
       {
         "id": "flower-tourism",
         "title": "Bloom-Season Tourism (sample)",
         "description": "Design garden openings, night-light tours, themed markets, and guided routes around peak bloom — turning wisteria corridors into destinations.",
-        "tags": [
-          "peak-season events",
-          "guided tours",
-          "sample"
-        ]
+        "tags": ["peak-season events", "guided tours", "sample"]
       },
       {
         "id": "maintenance",
         "title": "Horticulture Care (sample)",
         "description": "Seasonal pruning, fertilisation, pest management and trellis upkeep to keep vines healthy, flowering abundant, and ornamental lifespan long.",
-        "tags": [
-          "four-season care",
-          "bloom guarantee",
-          "sample"
-        ]
+        "tags": ["four-season care", "bloom guarantee", "sample"]
       },
       {
         "id": "cultural-products",
         "title": "Wisteria Creative (sample)",
         "description": "Floral installations, dried-flower products, themed tea ceremonies and visual content inspired by wisteria — bringing it into everyday city life.",
-        "tags": [
-          "floral art",
-          "content creation",
-          "sample"
-        ]
+        "tags": ["floral art", "content creation", "sample"]
       }
     ]
   },
@@ -497,7 +473,7 @@
     "pageTitle": "Bloom Booking",
     "eyebrow": "05 / Bloom Booking",
     "title": "Book a visit",
-    "description": "Bloom-season visits require advance booking. The address, phone number and email below are obvious placeholders.",
+    "description": "Contact us to arrange a bloom-season visit. Configure real contact details before using this template for bookings.",
     "addressLabel": "Address (sample)",
     "phoneLabel": "Phone (sample)",
     "hoursLabel": "Opening hours (sample)",
@@ -545,10 +521,10 @@
   "contact": {
     "eyebrow": "LET'S MEET UNDER THE VINES",
     "title": "Come when\nthe flowers are out.",
-    "description": "Write and tell us when you would like to come and how many of you there are. This demo has no booking system and the address is an example.",
+    "description": "Tell us your preferred dates and group size. This demonstration has no online booking service.",
     "emailLabel": "Send an email",
     "placeholder": "Contact email not configured",
-    "note": "This site presents the fictional brand Wisteria 紫藤花园 as a demo. All business data, experiences, opening hours and contact details are placeholder examples, not real business information."
+    "note": "This site presents the fictional brand Wisteria Garden as a demo. All business data, experiences, opening hours and contact details are placeholder examples, not real business information."
   },
   "ui": {
     "menu": "Open menu",
@@ -573,13 +549,15 @@
     "vineyardFacts": "Garden at a glance",
     "storyTimeline": "Garden timeline (sample)",
     "demoLabel": "Demo content",
-    "wineVintage": "Completed",
-    "wineRegion": "Location",
-    "wineStyle": "Type",
-    "wineNotes": "Project notes (sample)"
+    "projectYear": "Completed",
+    "projectLocation": "Location",
+    "projectCategory": "Type",
+    "projectNotes": "Project notes (sample)",
+    "creditsTitle": "Photography",
+    "creditsNote": "Stock photographs from Pexels under the Pexels License; illustrative imagery, not the fictional brand’s real premises."
   },
   "meta": {
-    "title": "Wisteria 紫藤花园 · Cultural tourism and wisteria corridors",
+    "title": "Wisteria Garden · Cultural tourism and wisteria corridors",
     "description": "A fictional demo brand: the multi-page website of Wisteria Garden, with garden story, services, project cases, garden experiences and bloom-season booking."
   }
 }

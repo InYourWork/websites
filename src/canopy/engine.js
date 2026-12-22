@@ -1,19 +1,21 @@
-/* Lilac Arbor canopy engine: a WebGL point-cloud valley rendered upside down so it
-   reads as a hanging wisteria canopy, with cursor push and glow, virtual scroll
-   fly-through, idle forward drift, arrow-hover dispersal, and a bloom / split /
-   vignette / god-ray / grain post chain.
-   No third-party renderer is used so the demo stays dependency-free and offline; the
-   point model, uniform names and motion follow the brief (§3).
-   自建 WebGL 点云引擎（无第三方库，保证零网络请求）：粒子花谷上下镜像成垂落花廊，
-   支持光标推挤增亮、虚拟滚动穿越、待机前移、按钮悬停爆散，以及 bloom / 色差 /
-   暗角 / 神光 / 颗粒后期。规格常量名保留，尺度换算见注释。 */
+/* WebGL point-cloud canopy with virtual scrolling, cursor interaction and bloom post-processing.
+   WebGL 点云花廊，支持虚拟滚动、光标交互与辉光后期处理。 */
 
-import { PALETTE, DEPTH, clamp, floorY, lerp, pathX, pathY, rng, smoothstep } from "./palette.js";
+import {
+  PALETTE,
+  DEPTH,
+  clamp,
+  floorY,
+  lerp,
+  pathX,
+  pathY,
+  rng,
+  smoothstep,
+} from "./palette.js";
 import { POOL_COLORS } from "./assets.js";
 
-/* World scale. The brief's camera near 10 / far 77 are kept, so fog and sprite
-   constants stay in the same unit range.
-   世界尺度沿用规格的相机近远平面（10/77），雾与精灵常量可直接使用。 */
+/* World scale: camera clipping planes, fog and sprites use the same units.
+   世界尺度：相机裁剪面、雾与精灵使用统一单位。 */
 /* DEPTH (the loop period) comes from palette.js as the single source of truth,
    shared with the path frequencies so wrap and lane never desync. A longer
    DEPTH means the corridor takes many more wheel notches before it repeats.
@@ -29,15 +31,13 @@ const HEIGHT = 9;
 const CEILING_HANG = 6;
 const FOG_NEAR = 10;
 const FOG_FAR = 86;
-/* The brief's uFlowerBaseScale 3853 / uLeavesBaseScale 2500 are pixel constants for
-   its reference canvas; viewportScale converts them to this canvas and depth range.
-   规格的 baseScale 是其参考画布下的像素常量，viewportScale 负责换算到本场景尺度。 */
+/* Convert sprite scale to viewport pixels. / 将精灵尺寸换算为视口像素。 */
 const SCALE_TO_PIXELS = 1.02;
 
 /* Scroll feel constants, kept together so sensitivity, easing and the idle crawl
    can be tuned without fighting each other.
    手感常量集中定义：灵敏度、缓动与自动巡航互不干扰。
-   WHEEL_TRAVEL：每单位滚轮像素推动多少世界单位（旧值约 0.002，故滑很久才动一点）。
+   WHEEL_TRAVEL：每单位滚轮像素推动多少世界单位。
    CAMERA_SMOOTH：相机追随输入的逐帧比例（60fps 基准），越大越跟手。
    IDLE_CRAWL：无操作时自动巡航速度（世界单位/秒），沿用原有的极缓呼吸感。 */
 const WHEEL_TRAVEL = 0.028;
@@ -106,7 +106,7 @@ void main() {
   float baseScale = mix(uLeavesBaseScale, uFlowerBaseScale, isFlower);
 
   // Negative space: a pocket of open dark stays around the camera lane so the
-  // headline reads against emptiness instead of blossoms (§3.1, deepness .184).
+  // headline reads against emptiness instead of blossoms.
   // 留白深度：相机通道附近保留空开的暗区，让标题背景保持暗与空。
   float lane = 1.0 - smoothstep(0.0, 6.0, abs(p.x - uCamPos.x));
   float pocket = 1.0 - smoothstep(0.0, 3.6, abs(p.y - uCamPos.y + 0.6));
@@ -116,7 +116,7 @@ void main() {
   float dist = max(-mv.z, 0.001);
 
   // Points grow and bloom as the camera approaches, then settle as they pass, so no
-  // giant billboard is dumped on the near plane (§3.1).
+  // giant billboard is dumped on the near plane.
   // 花簇随相机接近而生长绽放，掠过后回落，避免近处出现巨大贴片。
   float grow = mix(
     1.0 - smoothstep(uLeafGrowDistance * 0.35, uLeafGrowDistance, dist),
@@ -126,7 +126,7 @@ void main() {
   grow *= mix(0.45, 1.0, smoothstep(2.0, 11.0, dist));
   grow *= uGrow;
 
-  // Sway. Flowers never spin, so wisteria always hangs straight down (§3.1).
+  // Sway. Flowers never spin, so wisteria always hangs straight down.
   // 摆动：花朵不旋转，紫藤只轻微摇曳并保持垂直下垂。
   float growAnim = grow * (1.0 - uDisperse);
   vGrowAnim = aCell.z * growAnim
@@ -134,7 +134,7 @@ void main() {
   vDisperse = uDisperse;
 
   // Cursor push and glow: nearby points drift outward and brighten, carving a
-  // glowing hole that follows the pointer (§3.2, strength .5, offset .32).
+  // glowing hole that follows the pointer.
   // 光标推挤与增亮：附近花簇外推并增亮，形成跟随指针的发光空洞。
   vec3 toCursor = p - uMouseWorld;
   float reach = (1.0 - smoothstep(0.0, 6.0, length(toCursor))) * uMouseActive;
@@ -209,7 +209,7 @@ void main() {
   float column = floor(vUv.y);
   vec4 a = sampleSheet(uSheetA, rotated, row, column);
   vec4 b = sampleSheet(uSheetB, rotated, row, column);
-  // Sheet B is A mirrored; a sigmoid over the point seed mixes the two (§3.1).
+  // Sheet B is A mirrored; a sigmoid over the point seed mixes the two.
   // B 图为 A 的水平镜像，按点种子经 sigmoid 混合选取。
   float pick = 1.0 / (1.0 + exp(-uSigmoidSteepness * (seed - uSpriteSheetMix)));
   vec4 sprite = mix(a, b, pick);
@@ -217,7 +217,7 @@ void main() {
 
   vec3 rgb = sprite.rgb * vTint;
   float alpha = sprite.a * vTintAlpha;
-  // Foliage colour = tint x (0.35 + 1.1 x luminance) (§3.1 row 5).
+  // Foliage colour = tint x (0.35 + 1.1 x luminance).
   // 叶片颜色 = 色相 x (0.35 + 1.1 x 亮度)。
   if (vLeaf > 0.5) {
     float luma = dot(sprite.rgb, vec3(0.299, 0.587, 0.114));
@@ -350,7 +350,7 @@ varying vec2 vUv;
 void main() {
   vec2 centred = vUv - 0.5;
   float radius = length(centred) * 1.42;
-  // Chromatic split pass: red and blue drift outward with scroll and width (§3.1).
+  // Chromatic split pass: red and blue drift outward with scroll and width.
   // 色差分离：红蓝通道按强度与滚动速度向外/向内偏移。
   // The reference confines the split to the outer halo, so the canopy stays sharp.
   // 参考稿的色差只作用于画面外圈，花冠本体保持清晰。
@@ -363,7 +363,7 @@ void main() {
   // The scene is the full-resolution buffer; the quarter-res bright pass is added on top.
   // 场景为全分辨率缓冲，叠加其上的才是 1/4 分辨率亮部。
   scene += texture2D(uBloom, vUv).rgb * uBloomStrength;
-  // Vignette that shrinks with scroll speed (§3.1).
+  // Vignette that shrinks with scroll speed.
   // 暗角随滚动速度收缩。
   float inner = 0.32 - uVignetteShrink * 0.16;
   float outer = 1.02 - uVignetteShrink * 0.28;
@@ -431,7 +431,14 @@ function radialCanvas(size, stops) {
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext("2d");
-  const gradient = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  const gradient = ctx.createRadialGradient(
+    size / 2,
+    size / 2,
+    0,
+    size / 2,
+    size / 2,
+    size / 2,
+  );
   for (const [at, colour] of stops) gradient.addColorStop(at, colour);
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, size, size);
@@ -441,20 +448,46 @@ function radialCanvas(size, stops) {
 function createTarget(gl, width, height, depth) {
   const tex = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, tex);
-  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  gl.texImage2D(
+    gl.TEXTURE_2D,
+    0,
+    gl.RGBA,
+    width,
+    height,
+    0,
+    gl.RGBA,
+    gl.UNSIGNED_BYTE,
+    null,
+  );
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   const framebuffer = gl.createFramebuffer();
   gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
-  gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+  gl.framebufferTexture2D(
+    gl.FRAMEBUFFER,
+    gl.COLOR_ATTACHMENT0,
+    gl.TEXTURE_2D,
+    tex,
+    0,
+  );
   let renderbuffer = null;
   if (depth) {
     renderbuffer = gl.createRenderbuffer();
     gl.bindRenderbuffer(gl.RENDERBUFFER, renderbuffer);
-    gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT16, width, height);
-    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, renderbuffer);
+    gl.renderbufferStorage(
+      gl.RENDERBUFFER,
+      gl.DEPTH_COMPONENT16,
+      width,
+      height,
+    );
+    gl.framebufferRenderbuffer(
+      gl.FRAMEBUFFER,
+      gl.DEPTH_ATTACHMENT,
+      gl.RENDERBUFFER,
+      renderbuffer,
+    );
   }
   gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   return { tex, framebuffer, renderbuffer, width, height };
@@ -515,7 +548,7 @@ function lookAt(out, eye, target, up) {
   return out;
 }
 
-/* Sprite rows per pool (§3.1): pool 0 rows 0-1, pool 1 row 2, pool 2 rows 3-4,
+/* Sprite rows per pool: pool 0 rows 0-1, pool 1 row 2, pool 2 rows 3-4,
    leaves row 5, floor row 6.
    分区行范围：花池 0 为 0-1 行，池 1 为第 2 行，池 2 为 3-4 行，叶为第 5 行，地面层为第 6 行。 */
 const POOL_ROWS = [
@@ -541,7 +574,7 @@ const TINTS = [
 const LEAF_TINTS = [PALETTE.wine, PALETTE.bronze, PALETTE.plum];
 
 /* Generate the cloud from the terrain map: its RGB decides whether a point is a
-   flower pool, a leaf or a ceiling sprite (§3.1).
+   flower pool, a leaf or a ceiling sprite.
    依据地形分区图采样生成点云：颜色决定花池、叶片或顶层点。 */
 function buildCloud(mapCanvas, target) {
   const ctx = mapCanvas.getContext("2d", { willReadFrequently: true });
@@ -582,7 +615,7 @@ function buildCloud(mapCanvas, target) {
       tint = pool;
       [rowLow, rowHigh] = POOL_ROWS[pool];
       isFlower = 1;
-    } else if (random() < 0.40) {
+    } else if (random() < 0.4) {
       tint = 3 + Math.floor(random() * 3);
       rowLow = LEAF_ROW;
       rowHigh = LEAF_ROW;
@@ -605,22 +638,25 @@ function buildCloud(mapCanvas, target) {
     } else {
       y = floor - random() * CEILING_HANG;
     }
-    // Carve the open centre so nothing crowds the headline (§3.1 negative space).
+    // Carve the open centre so nothing crowds the headline.
     // 中央留白：紧贴标题区的花簇按密度跳过，保证拱形中央暗而空。
     const laneGap = Math.abs(lateral - lane);
     const heightGap = Math.abs(y + 0.8);
     if (laneGap < 2.6 && heightGap < 3.4) {
       const crowding = (1 - laneGap / 2.6) * (1 - heightGap / 3.4);
-      if (random() < crowding * 0.30) continue;
+      if (random() < crowding * 0.3) continue;
     }
     const p3 = count * 3;
     pos[p3] = lateral + (random() - 0.5) * 0.5;
     pos[p3 + 1] = y + (random() - 0.5) * 0.3;
     pos[p3 + 2] = depth + (random() - 0.5) * 0.6;
-    // Column = ceil(noise x 8) for flowers and ceil(seed x 8) for leaves (§3.1).
+    // Column = ceil(noise x 8) for flowers and ceil(seed x 8) for leaves.
     // 花朵列由噪声取值，叶片列由种子取值。
     const column = Math.min(7, Math.floor((pool >= 0 ? random() : seed) * 8));
-    const row = rowLow === rowHigh ? rowLow : rowLow + Math.floor(random() * (rowHigh - rowLow + 1));
+    const row =
+      rowLow === rowHigh
+        ? rowLow
+        : rowLow + Math.floor(random() * (rowHigh - rowLow + 1));
     cell[p3] = row;
     cell[p3 + 1] = column;
     // Only leaves and floor sprites take a random angle; flowers hang straight.
@@ -629,7 +665,7 @@ function buildCloud(mapCanvas, target) {
     misc[p3] = seed;
     misc[p3 + 1] = tint;
     misc[p3 + 2] = isFlower;
-    // Dispersal offsets, shaped by randomnessWeight .53 (§3.2).
+    // Dispersal offsets, shaped by randomnessWeight .53. / 随机加权的散开偏移。
     const jitter = () => (random() * 2 - 1) ** 3;
     disp[p3] = jitter() * HALF_WIDTH * 1.2;
     disp[p3 + 1] = jitter() * HEIGHT * 1.6;
@@ -792,7 +828,10 @@ export function createEngine({
     };
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, reducedMotion ? 1.5 : 1.75);
+      const dpr = Math.min(
+        window.devicePixelRatio || 1,
+        reducedMotion ? 1.5 : 1.75,
+      );
       width = Math.max(2, Math.round(window.innerWidth * dpr));
       height = Math.max(2, Math.round(window.innerHeight * dpr));
       canvasElement.width = width;
@@ -818,7 +857,7 @@ export function createEngine({
         // 灵敏度不再随视口变大而变暗（旧公式走完一段需约 200 次滚轮刻度）。
         state.scrollRange = (DEPTH - 16) / WHEEL_TRAVEL;
       }
-      // Split pass intensity from the brief: stronger below 1440 CSS px (§3.1).
+      // Split pass intensity: stronger below 1440 CSS px. / 窄视口增强色差强度。
       split = 0.18 + 0.16 * clamp((window.innerWidth - 768) / 672, 0, 1);
     }
 
@@ -869,13 +908,19 @@ export function createEngine({
     }
 
     function update(dt) {
-      // Idle forward drift, eased toward the auto-scroll flag (§3.2).
+      // Idle forward drift, eased toward the auto-scroll flag.
       // Expressed in phase units so retuning wheel sensitivity never changes the crawl.
       // 缓行以相位表达，因此调整滚轮灵敏度不会连带改变巡航速度。
-      state.driftEase = lerp(state.driftEase, state.autoScroll, clamp(dt * 2.5, 0, 1));
+      state.driftEase = lerp(
+        state.driftEase,
+        state.autoScroll,
+        clamp(dt * 2.5, 0, 1),
+      );
       if (!reducedMotion && state.driftEase > 0.001) {
         state.scrollRaw +=
-          state.driftEase * ((IDLE_CRAWL / (DEPTH - 16)) * state.scrollRange) * dt;
+          state.driftEase *
+          ((IDLE_CRAWL / (DEPTH - 16)) * state.scrollRange) *
+          dt;
       }
       const target = state.scrollRaw / state.scrollRange;
       const previous = state.easedPhase;
@@ -898,17 +943,33 @@ export function createEngine({
       );
       if (state.velocity > 10) state.velocity = 10;
 
-      // Hover dispersal: out at 2.5/s, back at 3/s (§3.2).
+      // Hover dispersal: out at 2.5/s, back at 3/s. / 悬停时散开，离开时收回。
       state.disperse = lerp(
         state.disperse,
         state.disperseTarget,
         clamp(dt * (state.disperseTarget > state.disperse ? 2.5 : 3), 0, 1),
       );
-      state.gust = lerp(state.gust, state.disperseTarget, clamp(dt * 2.5, 0, 1));
+      state.gust = lerp(
+        state.gust,
+        state.disperseTarget,
+        clamp(dt * 2.5, 0, 1),
+      );
 
-      state.mouse.animX = lerp(state.mouse.animX, state.mouse.x, clamp(dt * 6, 0, 1));
-      state.mouse.animY = lerp(state.mouse.animY, state.mouse.y, clamp(dt * 6, 0, 1));
-      state.mouse.active = lerp(state.mouse.active, state.mouse.wanted, clamp(dt * 4, 0, 1));
+      state.mouse.animX = lerp(
+        state.mouse.animX,
+        state.mouse.x,
+        clamp(dt * 6, 0, 1),
+      );
+      state.mouse.animY = lerp(
+        state.mouse.animY,
+        state.mouse.y,
+        clamp(dt * 6, 0, 1),
+      );
+      state.mouse.active = lerp(
+        state.mouse.active,
+        state.mouse.wanted,
+        clamp(dt * 4, 0, 1),
+      );
 
       if (state.intro < 1) {
         state.intro = clamp(state.intro + dt * 0.45, 0, 1);
@@ -920,34 +981,43 @@ export function createEngine({
     }
 
     function render() {
-      // Breath container: a slow rotation on X, eased from the intro angle (§3.1).
+      // Breath container: a slow rotation on X, eased from the intro angle. / 从入场角度缓动到缓慢的 X 轴旋转。
       const breath = reducedMotion
         ? 0
-        : Math.sin(state.time * 0.19) * 0.5 + Math.sin(state.time * 0.071) * 0.3;
-      const introLift = lerp(-2.6, 0, smoothstep(clamp(state.intro / 0.7, 0, 1)));
+        : Math.sin(state.time * 0.19) * 0.5 +
+          Math.sin(state.time * 0.071) * 0.3;
+      const introLift = lerp(
+        -2.6,
+        0,
+        smoothstep(clamp(state.intro / 0.7, 0, 1)),
+      );
       // Phase wraps inside one DEPTH tile for the periodic path functions while
       // the integer tile index carries the camera ever forward; every shader
       // distance is camera-relative and small, so precision never degrades.
       // 相位在一个 DEPTH 格子内循环以匹配周期化路径，整数格子序号推动相机持续前行；
       // 着色器中的坐标差始终以相机为锚且数值很小，精度不会退化。
-      const forward =
-        8 + (((state.easedPhase % 1) + 1) % 1) * (DEPTH - 16);
+      const forward = 8 + (((state.easedPhase % 1) + 1) % 1) * (DEPTH - 16);
       const tile = Math.floor(state.easedPhase);
       const z = -(ENTRY_Z + forward) - tile * DEPTH;
       const laneX = pathX(forward);
       const laneY = pathY(forward) * HEIGHT * 0.9 + 0.9 + breath * 0.1;
       const eye = [laneX, laneY, z];
-      const target = [laneX * 0.6, laneY - 0.5 - introLift * 0.08 - breath * 0.04, z - 14];
+      const target = [
+        laneX * 0.6,
+        laneY - 0.5 - introLift * 0.08 - breath * 0.04,
+        z - 14,
+      ];
       state.camera = eye;
 
       const aspect = width / height;
-      // fovMultiplier 1.2, widening by 1 + p x 1.2 while dispersing (§3.1, §3.2).
+      // fovMultiplier 1.2, widening by 1 + p x 1.2 while dispersing. / 散开时扩大视野。
       const fov = 27 * 1.2 * (1 + state.disperse * 1.2);
       perspective(proj, fov, aspect, 1, 120);
       lookAt(viewMatrix, eye, target, [0, 1, 0]);
 
       // Pointer into world space at the focal plane. y is inverted because the stage is
-      // mirrored, so the glow stays under the real cursor (§3.2).
+      // mirrored, so the glow stays under the real cursor.
+      // 舞台上下镜像，反转光标纵坐标以让辉光跟随实际光标。
       const planeDistance = 16;
       const tanHalf = Math.tan((fov * Math.PI) / 360);
       const halfHeight = tanHalf * planeDistance;
@@ -1008,7 +1078,7 @@ export function createEngine({
       gl.drawArrays(gl.POINTS, 0, cloud.count);
       disableAttributes(cloudProgram);
 
-      // Floating dust, additive, faint (§3.1: uDustSize 72, max alpha .05, fade 1.3).
+      // Floating dust, additive, faint. / 使用微弱叠加混合绘制浮尘。
       gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
       u = dustProgram.uniforms;
       gl.useProgram(dustProgram.handle);
@@ -1030,7 +1100,7 @@ export function createEngine({
       gl.drawArrays(gl.POINTS, 0, dust.count);
       disableAttributes(dustProgram);
 
-      // Soft god rays over the canopy (§3.1: three textures).
+      // Soft god rays over the canopy. / 花廊上方的柔和光束。
       gl.disable(gl.DEPTH_TEST);
       u = rayProgram.uniforms;
       gl.useProgram(rayProgram.handle);
@@ -1039,12 +1109,16 @@ export function createEngine({
       for (let i = 0; i < rayTexes.length; i += 1) {
         gl.bindTexture(gl.TEXTURE_2D, rayTexes[i]);
         gl.uniform1f(u.uAlpha, (0.16 - i * 0.04) * (1 - state.disperse * 0.5));
-        gl.uniform1f(u.uOffset, Math.sin(state.time * 0.05 + i) * 0.06 + (((state.easedPhase % 1) + 1) % 1) * 0.2);
+        gl.uniform1f(
+          u.uOffset,
+          Math.sin(state.time * 0.05 + i) * 0.06 +
+            (((state.easedPhase % 1) + 1) % 1) * 0.2,
+        );
         fullscreen(rayProgram);
       }
       disableAttributes(rayProgram);
 
-      // Bloom: bright pass and separable blur at quarter resolution (§3.1).
+      // Bloom: bright pass and separable blur at quarter resolution. / 以四分之一分辨率提取高亮并进行可分离模糊。
       gl.disable(gl.BLEND);
       gl.bindFramebuffer(gl.FRAMEBUFFER, blurA.framebuffer);
       gl.viewport(0, 0, blurA.width, blurA.height);
@@ -1062,7 +1136,7 @@ export function createEngine({
       gl.uniform2f(u.uDirection, 0, 1.4 / blurA.height);
       fullscreen(blurProgram);
 
-      // Composite: bloom add, split pass, vignette shrinking with speed, grain (§3.1).
+      // Composite: bloom add, split pass, vignette shrinking with speed, grain. / 合成辉光、色差、随速度收缩的暗角及颗粒。
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       gl.viewport(0, 0, width, height);
       u = compositeProgram.uniforms;
@@ -1094,7 +1168,7 @@ export function createEngine({
     }
 
     const onPointerMove = (event) => {
-      // Normalised as x = pageX / innerWidth, y = 1 - (pageY - scrollY) / innerHeight (§3.2).
+      // Normalised as x = pageX / innerWidth, y = 1 - (pageY - scrollY) / innerHeight. / 将光标位置归一化到视口坐标。
       state.mouse.x = event.clientX / window.innerWidth;
       state.mouse.y = 1 - (event.clientY - window.scrollY) / window.innerHeight;
       if (event.pointerType !== "touch") state.mouse.wanted = 1;
@@ -1102,26 +1176,34 @@ export function createEngine({
     const onPointerOut = () => {
       state.mouse.wanted = 0;
     };
+    const isControl = (event) =>
+      event.target instanceof Element &&
+      Boolean(
+        event.target.closest(
+          "button, a, input, select, textarea, [role=dialog]",
+        ),
+      );
     const onWheel = (event) => {
       // In page mode the document must keep scrolling; the camera reads scrollY instead.
       // 页面模式下文档必须继续滚动，镜头改由 scrollY 驱动。
-      if (pageMode) return;
+      if (pageMode || isControl(event)) return;
       event.preventDefault();
-      // Every wheel delta accumulates; scrolling down moves the camera forward (§3.2).
+      // Every wheel delta accumulates; scrolling down moves the camera forward.
       // 滚轮增量先按单位归一化再累加，向下滚动即向前穿越。
       advanceScroll(wheelPixels(event));
     };
     let touchY = null;
     const onTouchStart = (event) => {
-      if (event.touches.length === 1) touchY = event.touches[0].clientY;
+      touchY =
+        !isControl(event) && event.touches.length === 1
+          ? event.touches[0].clientY
+          : null;
     };
     const onTouchMove = (event) => {
       if (event.touches.length !== 1 || touchY === null) return;
       event.preventDefault();
       const y = event.touches[0].clientY;
-      // touchMultiplier 20 (§3.2): dragging up advances the fly-through. Lowered to
-      // match the new wheel gain so touch does not become oversensitive.
-      // 触控拖拽倍率调低以与新滚轮灵敏度对齐，避免手机端反向变得过敏。
+      // Dragging up advances the camera. / 向上拖动推进镜头。
       advanceScroll((touchY - y) * 6);
       touchY = y;
       state.mouse.x = event.touches[0].clientX / window.innerWidth;
@@ -1131,10 +1213,11 @@ export function createEngine({
       touchY = null;
     };
     const onKeyDown = (event) => {
-      if (pageMode) return;
-      // keyStep 120 (§3.2)
-      if (event.key === "ArrowDown" || event.key === "PageDown") advanceScroll(300);
-      else if (event.key === "ArrowUp" || event.key === "PageUp") advanceScroll(-300);
+      if (pageMode || isControl(event)) return;
+      if (event.key === "ArrowDown" || event.key === "PageDown")
+        advanceScroll(300);
+      else if (event.key === "ArrowUp" || event.key === "PageUp")
+        advanceScroll(-300);
       else return;
       event.preventDefault();
     };
@@ -1170,10 +1253,15 @@ export function createEngine({
     resize();
     syncPageScroll();
     on(window, "resize", resize);
-    on(window, "scroll", () => {
-      syncPageScroll();
-      onScrollState();
-    }, { passive: true });
+    on(
+      window,
+      "scroll",
+      () => {
+        syncPageScroll();
+        onScrollState();
+      },
+      { passive: true },
+    );
     on(document, "visibilitychange", onScrollState);
     on(window, "pointermove", onPointerMove, { passive: true });
     on(window, "pointerout", onPointerOut, { passive: true });
@@ -1200,7 +1288,7 @@ export function createEngine({
         return state.gust;
       },
       setHover(active) {
-        // Hover bursts the scene and stops the drift; leaving reassembles it (§3.2).
+        // Hover bursts the scene and stops the drift; leaving reassembles it. / 悬停时散开并停止漂移，离开时重新聚合。
         state.disperseTarget = active ? 1 : 0;
         if (!pageMode) state.autoScroll = active ? 0 : 1;
       },
@@ -1219,7 +1307,10 @@ export function createEngine({
       },
     };
   } catch (error) {
-    console.warn("[lilac-arbor] WebGL engine failed, using the painted fallback", error);
+    console.warn(
+      "[lilac-arbor] WebGL engine failed, using the painted fallback",
+      error,
+    );
     listeners.forEach(([target, type, handler, options]) =>
       target.removeEventListener(type, handler, options),
     );

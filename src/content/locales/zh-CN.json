@@ -1,10 +1,10 @@
 {
   "brand": {
     "name": "紫藤花园",
-    "english": "WISTERIA",
     "mark": "紫",
     "descriptor": "文旅 · 园艺 · 花廊",
-    "copyright": "Wisteria 紫藤花园（虚构演示品牌）"
+    "copyright": "Wisteria 紫藤花园（虚构演示品牌）",
+    "subtitle": "WISTERIA"
   },
   "nav": [
     {
@@ -47,10 +47,7 @@
       "培育 · 设计 · 文旅 —— 让紫藤回到城市生活。"
     ],
     "visitLabel": "预约花期",
-    "title": [
-      "垂落成光",
-      "Draped in light"
-    ],
+    "title": ["垂落成光", "Draped in light"],
     "description": "紫藤花园是一座以百年老藤为核心的文旅园艺空间。从山野寻回的老桩、亲手搭建的长廊、三年养根后第一次盛放——花穗自头顶倾泻而下，风过时整条花廊像海。",
     "primary": "预约花期",
     "secondary": "看看园区",
@@ -62,8 +59,7 @@
     "loading": "花廊正在盛开",
     "volumeLabel": "音量",
     "bgmLabel": "背景音乐",
-    "envSound": "环境风声",
-    "bgmPending": "背景音乐待接入"
+    "envSound": "环境风声"
   },
   "services": {
     "eyebrow": "01 / 紫藤业务体系",
@@ -74,51 +70,31 @@
         "id": "vine-cultivation",
         "title": "老藤培育（示例）",
         "description": "从山野寻回百年紫藤老桩，在育苗基地完成定根、养冠与驯化，逐步培育出适合移植的伞状花盖老藤。",
-        "tags": [
-          "老桩驯化",
-          "养根三年",
-          "示例"
-        ]
+        "tags": ["老桩驯化", "养根三年", "示例"]
       },
       {
         "id": "garden-design",
         "title": "花园设计（示例）",
         "description": "根据庭院、屋顶、长廊或立面空间，定制紫藤攀援方案与花架结构，兼顾美学、承重与后期养护需求。",
-        "tags": [
-          "空间规划",
-          "结构安全",
-          "示例"
-        ]
+        "tags": ["空间规划", "结构安全", "示例"]
       },
       {
         "id": "flower-tourism",
         "title": "花期文旅（示例）",
         "description": "围绕盛花期策划园区开放、夜游灯光、主题市集与导览线路，将紫藤花廊打造为目的地文旅体验。",
-        "tags": [
-          "盛放运营",
-          "主题导览",
-          "示例"
-        ]
+        "tags": ["盛放运营", "主题导览", "示例"]
       },
       {
         "id": "maintenance",
         "title": "园艺养护（示例）",
         "description": "提供紫藤四季修剪、施肥、病虫害防治与支架维护，确保藤体健康、花量稳定，延长观赏寿命。",
-        "tags": [
-          "四季管理",
-          "花量保障",
-          "示例"
-        ]
+        "tags": ["四季管理", "花量保障", "示例"]
       },
       {
         "id": "cultural-products",
         "title": "紫藤文创（示例）",
         "description": "以紫藤为灵感开发花艺装置、干花制品、主题茶席与视觉内容，让紫藤走进日常与城市空间。",
-        "tags": [
-          "花艺装置",
-          "内容创作",
-          "示例"
-        ]
+        "tags": ["花艺装置", "内容创作", "示例"]
       }
     ]
   },
@@ -427,11 +403,7 @@
         "title": "花期导览（示例）",
         "duration": "约 90 分钟（示例）",
         "description": "由园艺师带队走过长廊区与花谷区，讲解紫藤品种辨识、生长习性与花期管理知识。",
-        "includes": [
-          "专业园艺讲解",
-          "紫藤品种科普手册",
-          "摄影机位推荐"
-        ],
+        "includes": ["专业园艺讲解", "紫藤品种科普手册", "摄影机位推荐"],
         "image": "images/visit-hero.jpg",
         "imageAlt": "花期导览步道（图库实拍）"
       },
@@ -440,11 +412,7 @@
         "title": "夜游紫藤（示例）",
         "duration": "傍晚至夜间（示例）",
         "description": "花廊亮起灯光，紫藤在光下呈现另一面。夜间导览配合环境音乐与花艺光影。",
-        "includes": [
-          "灯光花廊漫步",
-          "夜间讲解",
-          "限定饮品（示例）"
-        ],
+        "includes": ["灯光花廊漫步", "夜间讲解", "限定饮品（示例）"],
         "image": "images/story-kawachi.jpg",
         "imageAlt": "夜游紫藤花海（图库实拍）"
       },
@@ -479,11 +447,7 @@
         "title": "紫藤茶席（示例）",
         "duration": "约 60 分钟（示例）",
         "description": "在花廊尽头布置中式茶席，以紫藤为灵感搭配花茶与时令茶点，享受慢时光。",
-        "includes": [
-          "花茶品鉴（示例）",
-          "时令茶点",
-          "花艺小物（示例）"
-        ],
+        "includes": ["花茶品鉴（示例）", "时令茶点", "花艺小物（示例）"],
         "image": "images/story-act1.jpg",
         "imageAlt": "紫藤茶席花串（图库实拍）"
       }
@@ -497,7 +461,7 @@
     "pageTitle": "花期预约",
     "eyebrow": "05 / 花期预约",
     "title": "预约赏花",
-    "description": "花期开放需提前预约。下面的地址、电话与邮箱都是明显的示例值。",
+    "description": "赏花到访请提前联系；将模板用于预约前，请配置真实联系方式。",
     "addressLabel": "地址（示例）",
     "phoneLabel": "电话（示例）",
     "hoursLabel": "示例开放时间",
@@ -545,7 +509,7 @@
   "contact": {
     "eyebrow": "LET'S MEET UNDER THE VINES",
     "title": "在花开的时候\n见一面。",
-    "description": "写信告诉我们你想来的时间与人数。演示站点没有预订系统，邮件地址为示例。",
+    "description": "欢迎告知希望到访的日期与人数。本演示站点未接入在线预约服务。",
     "emailLabel": "通过邮件联系",
     "placeholder": "联系邮箱待配置",
     "note": "本站为虚构品牌「Wisteria 紫藤花园」的演示站点，所有经营数据、体验项目、开放时间与联系方式均为占位示例，不构成真实经营信息。"
@@ -573,10 +537,12 @@
     "vineyardFacts": "园区速览",
     "storyTimeline": "花园大事记（示例）",
     "demoLabel": "演示内容",
-    "wineVintage": "完成年份",
-    "wineRegion": "项目地点",
-    "wineStyle": "类型",
-    "wineNotes": "项目说明（示例）"
+    "projectYear": "完成年份",
+    "projectLocation": "项目地点",
+    "projectCategory": "类型",
+    "projectNotes": "项目说明（示例）",
+    "creditsTitle": "图片来源",
+    "creditsNote": "图片来自 Pexels，遵循 Pexels License；均为演示图库素材，非虚构品牌的真实场地。"
   },
   "meta": {
     "title": "Wisteria 紫藤花园 · 文旅园艺与紫藤花廊",

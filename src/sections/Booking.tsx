@@ -13,14 +13,18 @@ export function Booking() {
           <h2>{site.booking.title}</h2>
           <p className="booking-description">{site.booking.description}</p>
           <dl className="booking-lines">
-            <div>
-              <dt>{site.booking.addressLabel}</dt>
-              <dd>{business.address}</dd>
-            </div>
-            <div>
-              <dt>{site.booking.phoneLabel}</dt>
-              <dd>{business.phone}</dd>
-            </div>
+            {business.address && (
+              <div>
+                <dt>{site.booking.addressLabel}</dt>
+                <dd>{business.address}</dd>
+              </div>
+            )}
+            {business.phone && (
+              <div>
+                <dt>{site.booking.phoneLabel}</dt>
+                <dd>{business.phone}</dd>
+              </div>
+            )}
             {business.email && (
               <div>
                 <dt>{site.contact.emailLabel}</dt>

@@ -1,7 +1,7 @@
 export interface SiteContent {
   brand: {
     name: string;
-    english: string;
+    subtitle: string;
     mark: string;
     descriptor: string;
     copyright: string;
@@ -40,7 +40,6 @@ export interface SiteContent {
     /** Short label for the non-tonal wind bed in the mobile menu. / 移动端菜单里环境风声的短标签。 */
     envSound: string;
     /** Shown while no finished track is deployed yet. / 尚未接入成品音乐时的提示文字。 */
-    bgmPending: string;
   };
   services: {
     eyebrow: string;
@@ -190,13 +189,15 @@ export interface SiteContent {
     languageCurrent: string;
     experienceDuration: string;
     experienceIncludes: string;
-    wineVintage: string;
-    wineRegion: string;
-    wineStyle: string;
-    wineNotes: string;
+    projectYear: string;
+    projectLocation: string;
+    projectCategory: string;
+    projectNotes: string;
     vineyardFacts: string;
     storyTimeline: string;
     demoLabel: string;
+    creditsTitle: string;
+    creditsNote: string;
   };
   meta: {
     title: string;
@@ -207,6 +208,6 @@ export interface SiteContent {
 export type Project = SiteContent["work"]["items"][number];
 export interface BusinessConfig {
   email: string | null;
-  phone: string;
-  address: string;
+  phone: string | null;
+  address: string | null;
 }

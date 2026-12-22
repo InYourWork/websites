@@ -1,9 +1,7 @@
 import { site, asset, projectId } from "../content";
 import { pageUrl } from "../content/links";
 
-/* Collection detail page. The template's "work" records carry the sample wines: vintage,
-   region, tasting notes and what a tasting flight includes are placeholder copy.
-   集合详情页沿用模板的 work 记录承载示例酒款：年份、产区、品鉴笔记与包含内容均为占位文案。 */
+/* Garden project detail. / 花园项目详情。 */
 export function ProjectPage() {
   const project = site.work.items.find((item) => item.id === projectId);
   if (!project)
@@ -41,7 +39,7 @@ export function ProjectPage() {
         <div>
           <h2>{site.ui.projectIntro}</h2>
           <p>{project.detail}</p>
-          <h3 className="detail-subheading">{site.ui.wineNotes}</h3>
+          <h3 className="detail-subheading">{site.ui.projectNotes}</h3>
           <ul className="detail-notes">
             {project.notes.map((note) => (
               <li key={note}>{note}</li>
@@ -52,15 +50,15 @@ export function ProjectPage() {
           <h2>{site.ui.vineyardFacts}</h2>
           <dl className="detail-specs">
             <div>
-              <dt>{site.ui.wineVintage}</dt>
+              <dt>{site.ui.projectYear}</dt>
               <dd>{project.vintage}</dd>
             </div>
             <div>
-              <dt>{site.ui.wineRegion}</dt>
+              <dt>{site.ui.projectLocation}</dt>
               <dd>{project.region}</dd>
             </div>
             <div>
-              <dt>{site.ui.wineStyle}</dt>
+              <dt>{site.ui.projectCategory}</dt>
               <dd>{project.category}</dd>
             </div>
           </dl>

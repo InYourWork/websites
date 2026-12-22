@@ -2,8 +2,7 @@ import type { CSSProperties } from "react";
 import { site } from "../content";
 import { SectionHeading } from "../components/SectionHeading";
 
-/* Vineyard overview: quick facts plus the terraces that shape the wines.
-   葡萄园概览：速览数据与决定酒款风格的坡地地块。 */
+/* Garden overview and seasonal growing areas. / 园区概览与季节种植区域。 */
 export function Vineyard() {
   return (
     <section

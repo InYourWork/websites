@@ -31,7 +31,7 @@ export function Contact() {
         <div className="footer-top">
           <span className="footer-brand">
             {site.brand.name}
-            <small>{site.brand.english}</small>
+            <small>{site.brand.subtitle}</small>
           </span>
           <a href="#top">
             {site.ui.backTop}

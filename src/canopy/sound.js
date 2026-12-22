@@ -1,22 +1,5 @@
-/* Ambient night-garden bed, synthesised with WebAudio instead of an inlined mp3
-   loop (§3.2). It starts muted, is only created after a user gesture, and is muffled
-   while the arrow button is hovered.
-   环境夜园声景：用 WebAudio 实时合成替代规格中的 base64 音频循环。默认静音，
-   仅在用户手势后创建，按钮悬停时自动闷音。
-
-   IMPORTANT — there is no melody layer in this file any more.
-   The previous build scheduled sparse triangle-wave chimes on a pentatonic scale. Those
-   isolated attacks are exactly what the visitor heard as scattered "syllables", so the
-   whole tonal path (SCALE, chime(), the nextChime scheduler and its animation frame
-   loop) has been deleted. What is left is strictly non-tonal atmosphere: a very low sine
-   drone plus a band-passed noise "breath of wind", which reads as wind rather than music.
-   The finished background track arrives as an MP3 through the single hook documented in
-   src/hero/bgm.ts — nothing melodic is synthesised here.
-   重要：本文件不再合成任何旋律。上一版会在五声音阶上随机触发三角波铃音，那些零散音头
-   正是用户听到的“音节”，因此整条调性链路（SCALE、chime()、nextChime 调度与
-   requestAnimationFrame 循环）已整体删除。仅保留非调性氛围：极低正弦持续音与带通噪声
-   风声，听感是“风”而不是“音乐”。成品背景音乐将以 MP3 形式通过 src/hero/bgm.ts 中
-   唯一入口接入，本文件不合成任何旋律。 */
+/* Quiet wind ambience synthesized after a user gesture. Music playback is handled separately in src/hero/bgm.ts.
+   用户交互后合成轻柔风声；背景音乐由 src/hero/bgm.ts 独立播放。 */
 
 export function createAmbient() {
   let context = null;
@@ -24,6 +7,8 @@ export function createAmbient() {
   let muffle = null;
   let enabled = false;
   let hovering = false;
+  let disposed = false;
+  let generation = 0;
 
   function noiseBuffer(sampleRate) {
     const length = Math.floor(sampleRate * 2);
@@ -85,8 +70,6 @@ export function createAmbient() {
     noise.start();
     lfo.start();
 
-    // Chime scheduling removed on purpose — see the note at the top of this file.
-    // 铃音调度已按要求移除，说明见文件顶部注释。
     return true;
   }
 
@@ -94,26 +77,49 @@ export function createAmbient() {
     if (!context) return;
     const target = enabled ? (hovering ? 0.45 : 1) : 0;
     master.gain.setTargetAtTime(target * 0.9, context.currentTime, 0.35);
-    muffle.frequency.setTargetAtTime(hovering ? 700 : 12000, context.currentTime, 0.25);
+    muffle.frequency.setTargetAtTime(
+      hovering ? 700 : 12000,
+      context.currentTime,
+      0.25,
+    );
   }
 
   return {
     get muted() {
       return !enabled;
     },
-    toggleMute() {
-      if (!context && !build()) return false;
-      if (context.state === "suspended") context.resume();
-      enabled = !enabled;
-      applyTarget();
-      return enabled;
+    async setEnabled(value) {
+      const request = ++generation;
+      if (disposed) return false;
+      if (!value) {
+        enabled = false;
+        applyTarget();
+        return false;
+      }
+      try {
+        if (!context && !build()) return false;
+        await context.resume();
+        if (disposed || request !== generation) return false;
+        enabled = context.state === "running";
+        applyTarget();
+        return enabled;
+      } catch {
+        if (!disposed && request === generation) {
+          enabled = false;
+          applyTarget();
+        }
+        return false;
+      }
     },
     setHover(value) {
       hovering = value;
       applyTarget();
     },
     dispose() {
-      context?.close();
+      disposed = true;
+      enabled = false;
+      generation++;
+      void context?.close().catch(() => {});
       context = null;
     },
   };

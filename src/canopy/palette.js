@@ -1,5 +1,4 @@
-/* Lilac Arbor palette, maths and deterministic noise helpers.
-   配色、数学与确定性噪声工具。所有颜色取自规格书 §2。 */
+/* Canopy palette, geometry and deterministic noise helpers. / 花廊配色、几何与确定性噪声工具。 */
 
 export const PALETTE = {
   // Lilac wisteria / 淡紫紫藤
@@ -26,7 +25,7 @@ export const PALETTE = {
   sparkle: "#FFE0C0",
 };
 
-/* Petal colour pairs, deep -> light, exactly as specified (§4). */
+/* Petal colour pairs, deep -> light, used by the petal layer. / 花瓣图层使用的深浅配色。 */
 export const PETAL_COLORS = [
   ["#c93a7c", "#ffc2de"],
   ["#d8466e", "#ffd0d9"],
@@ -41,14 +40,14 @@ export const lerp = (a, b, t) => a + (b - a) * t;
 
 export const smoothstep = (t) => t * t * (3 - 2 * t);
 
-/* Frame-rate independent easing toward a target; rate is per second. */
+/* Frame-rate independent easing toward a target; rate is per second. / 与帧率无关的目标缓动，速率单位为每秒。 */
 export const easeTo = (current, target, rate, dt) =>
   current + (target - current) * clamp(1 - Math.exp(-rate * dt), 0, 1);
 
 /* Deterministic 32-bit PRNG so every reload builds the same canopy.
    确定性伪随机数：每次加载生成同一套花幕。 */
 export function rng(seed) {
-  let state = (seed >>> 0) || 1;
+  let state = seed >>> 0 || 1;
   return () => {
     state ^= state << 13;
     state ^= state >>> 17;
@@ -64,7 +63,7 @@ const hash2 = (x, y, seed) => {
   return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
 };
 
-/* Smooth value noise, bilinear over an integer lattice. */
+/* Smooth value noise, bilinear over an integer lattice. / 在整数网格上进行双线性插值的平滑值噪声。 */
 export function valueNoise(x, y, seed = 7) {
   const xi = Math.floor(x);
   const yi = Math.floor(y);
@@ -79,7 +78,7 @@ export function valueNoise(x, y, seed = 7) {
   return lerp(lerp(a, b, u), lerp(c, d, u), v);
 }
 
-/* Fractal Brownian motion, four octaves. */
+/* Fractal Brownian motion, four octaves. / 四层分形布朗运动。 */
 export function fbm(x, y, seed = 7) {
   let total = 0;
   let amplitude = 0.5;

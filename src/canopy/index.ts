@@ -1,4 +1,4 @@
-/* Lilac Arbor canopy hero bootstrap: loads local sprite atlases, starts the WebGL
+/* Wisteria canopy bootstrap: loads local sprite atlases, starts the WebGL
    engine, the 2D petal layer and the synthesised ambience, and degrades to a painted
    poster whenever WebGL or motion is unavailable.
    紫藤花廊首屏装配：加载本地精灵图集，启动 WebGL 引擎、2D 花瓣层与合成环境音；
@@ -20,7 +20,7 @@ export type CanopyMode = "on" | "fallback";
 export interface CanopyController {
   mode: CanopyMode;
   setHover(active: boolean): void;
-  toggleSound(): boolean;
+  setSound(enabled: boolean): Promise<boolean>;
   dispose(): void;
 }
 
@@ -90,7 +90,8 @@ function idleController(
   return {
     mode,
     setHover() {},
-    toggleSound: () => (sound ? sound.toggleMute() : false),
+    setSound: (enabled) =>
+      sound ? sound.setEnabled(enabled) : Promise.resolve(false),
     dispose() {
       sound?.dispose();
     },
@@ -114,9 +115,8 @@ export async function startCanopy(
     authored?.sheetA ?? procedural!.sheetA;
   const sheetB: HTMLCanvasElement | HTMLImageElement =
     authored?.sheetB ?? procedural!.sheetB;
-  const rayCanvases: Array<HTMLImageElement | HTMLCanvasElement> = authored?.rays
-    ? [authored.rays]
-    : buildGodRays();
+  const rayCanvases: Array<HTMLImageElement | HTMLCanvasElement> =
+    authored?.rays ? [authored.rays] : buildGodRays();
   const terrain = buildTerrainMap();
   const ambient = createAmbient();
   const petals: PetalLayer | null =
@@ -131,7 +131,8 @@ export async function startCanopy(
 
   const visibility = () => {
     const rect = container.getBoundingClientRect();
-    onScreen = !document.hidden && rect.bottom > 0 && rect.top < window.innerHeight;
+    onScreen =
+      !document.hidden && rect.bottom > 0 && rect.top < window.innerHeight;
     if (running && onScreen && !raf) {
       raf = requestAnimationFrame(step);
     } else if (!onScreen && raf) {
@@ -166,7 +167,7 @@ export async function startCanopy(
     engine.dispose?.();
     petals?.dispose();
     ambient.dispose();
-    return idleController("fallback", options, ambient);
+    return idleController("fallback", options);
   }
 
   window.addEventListener("scroll", visibility, { passive: true });
@@ -182,7 +183,7 @@ export async function startCanopy(
       engine?.setHover?.(active);
       ambient.setHover(active);
     },
-    toggleSound: () => ambient.toggleMute(),
+    setSound: (enabled) => ambient.setEnabled(enabled),
     dispose() {
       running = false;
       if (raf) cancelAnimationFrame(raf);

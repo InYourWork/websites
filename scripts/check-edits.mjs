@@ -32,6 +32,25 @@ try {
   }
   await symlink(resolve("node_modules"), join(fixture, "node_modules"), "dir");
   const config = await readJson("src/content/config.json");
+  const alternate = config.locales.find(
+    (entry) => entry.code !== config.defaultLocale,
+  );
+  if (alternate) {
+    await writeJson("src/content/config.json", {
+      ...config,
+      defaultLocale: alternate.code,
+    });
+    const result = spawnSync("pnpm", ["build"], {
+      cwd: fixture,
+      encoding: "utf8",
+    });
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+    const html = await readFile(join(fixture, "dist/index.html"), "utf8");
+    assert.ok(html.includes(`lang="${alternate.code}"`));
+    console.log(
+      "PASS: alternate default language builds at the root with all language counterparts.",
+    );
+  }
   const language = config.defaultLocale;
   config.locales = config.locales.filter((entry) => entry.code === language);
   await writeJson("src/content/config.json", config);
@@ -52,7 +71,10 @@ try {
     name: "Added project",
   });
   await writeJson(contentPath, content);
-  await writeJson("src/content/business.json", { email: "hello@example.com" });
+  await writeJson("src/content/business.json", {
+    ...(await readJson("src/content/business.json")),
+    email: "hello@example.com",
+  });
   const registry = await readJson("src/pages/registry.json");
   registry.push({
     id: "about",
@@ -80,14 +102,17 @@ export function AboutPage() { return <section><h1>{site.about.title}</h1><p>{sit
     });
     assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   }
-  const homepage = await readFile(join(fixture, "dist/index.html"), "utf8");
+  const homepage = await readFile(
+    join(fixture, "dist/booking/index.html"),
+    "utf8",
+  );
   assert.ok(homepage.includes("mailto:hello@example.com"));
   const collection = await readFile(
     join(fixture, "dist/projects/index.html"),
     "utf8",
   );
   assert.ok(collection.includes("Authoring fixture"));
-  assert.ok(collection.includes(`<h1>${content.work.pageTitle}</h1>`));
+  assert.ok(collection.includes(`>${content.work.pageTitle}</h1>`));
   assert.ok(
     (await readFile(join(fixture, "dist/about/index.html"), "utf8")).includes(
       "<h1>",

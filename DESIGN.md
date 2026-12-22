@@ -1,31 +1,15 @@
-# Company design / 企业官网设计
+# Wisteria garden design / 紫藤花园设计
 
-Reference: https://designmd.ai/heerentanna/clutch-clean-trust (the reference page labels its license as MIT).
-参考：https://designmd.ai/heerentanna/clutch-clean-trust （参考页面标注 MIT）。
+Use an immersive wisteria canopy as the home page, followed by separate project, story, garden and visit pages. Preserve the template’s garden showcase scope.
+首页采用沉浸式紫藤花廊，项目、故事、园区和参观内容使用独立页面；保留花园展示的模板定位。
 
-This is an independent implementation inspired by clear typography, restrained blue-green accents and whitespace. Do not copy the Clutch brand, pages or business data.
-本工程为独立实现，借鉴清晰排版、克制蓝绿色和留白，不复制 Clutch 品牌、页面或业务数据。
-
-- Use white surfaces, dark blue-gray text and blue-green accents. Exact values live in `src/styles/tokens.css`.
-  使用白色页面、深蓝灰文字和蓝绿色强调色；准确值以 `src/styles/tokens.css` 为准。
-
-- On wide screens, use a split hero, three service columns and two project columns. Stack content and collapse navigation on narrow screens.
-  宽屏采用左右首屏、三列服务和两列项目；窄屏纵向排列并折叠导航。
-
-- Keep headings structured and body text comfortably spaced. Prioritize content over decoration.
-  标题保持清晰结构，正文保留充足行距，内容优先于装饰。
-
-- Use local images with recorded provenance. Never present stock photos as actual client projects.
-  使用记录来源的本地图片，不将图库照片宣称为真实客户项目。
-
-- Use fine borders and modest rounding. Avoid large gradients, glow and elaborate animation.
-  使用细边框和适量圆角，避免大面积渐变、发光和复杂动画。
-
-- Preserve native button/link behavior and visible focus. Respect reduced-motion preferences; do not add custom keyboard navigation.
-  保留按钮与链接的原生行为和可见焦点，遵循减少动态效果偏好，不添加自定义键盘导航。
-
-- Use a fixed light brand theme independent of the host console theme.
-  使用独立于主站控制台的固定浅色品牌主题。
-
-- Keep demo labels until real project information is supplied. Do not invent client logos, testimonials, certifications or performance figures.
-  提供真实资料前保留演示标记，不编造客户 Logo、评价、认证或业绩。
+- Use purple accents, pale surfaces and botanical imagery. Design values live in `src/styles/tokens.css`; canopy styling lives in `src/styles/canopy.css`.
+  使用紫色强调、浅色底面与植物素材；设计变量位于 `src/styles/tokens.css`，花廊样式位于 `src/styles/canopy.css`。
+- Keep the WebGL experience optional: preserve the poster fallback for reduced motion or unavailable WebGL. Start audio only after visitor interaction.
+  WebGL 为可选体验：减少动态效果或 WebGL 不可用时保留海报降级；音频仅在访客交互后启动。
+- Keep navigation and language selection usable at desktop and mobile widths. Content pages use normal document scrolling.
+  桌面和移动端都应能使用导航及语言选择；内容页采用正常文档滚动。
+- Keep image provenance in `ASSET-CREDITS.json`. Photos and projects illustrate a fictional brand; do not present them as real clients or premises.
+  素材来源集中于 `ASSET-CREDITS.json`；照片与案例用于虚构品牌演示，不宣称为真实客户或场地。
+- Preserve native links, buttons and visible focus. Do not add simulated booking success or fabricated business contact details.
+  保留原生链接、按钮和可见焦点；不添加模拟预约成功或虚构的业务联系方式。

@@ -1,6 +1,6 @@
 export interface AmbientSound {
   readonly muted: boolean;
-  toggleMute(): boolean;
+  setEnabled(enabled: boolean): Promise<boolean>;
   setHover(value: boolean): void;
   dispose(): void;
 }

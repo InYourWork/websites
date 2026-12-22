@@ -1,12 +1,5 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import {
-  asset,
-  site,
-  page,
-  locale,
-  locales,
-  localizedPath,
-} from "../content";
+import { asset, site, page, locale, locales, localizedPath } from "../content";
 import { pageUrl } from "../content/links";
 import { startCanopy } from "../canopy";
 import type { CanopyController, CanopyMode } from "../canopy";
@@ -14,38 +7,8 @@ import { createBgm, BGM_URL } from "../hero/bgm";
 import type { BgmController } from "../hero/bgm";
 import { LanguageMenu } from "../components/LanguageMenu";
 
-/* The home page, built to the reference composition: a full-screen WebGL wisteria canopy
-   with its own floating wordmark, inline navigation and pill call to action, one huge
-   condensed headline, two short lines beneath it, a circular arrow action, and a scroll
-   hint with the ambient-sound toggle in the lower corner. Nothing else sits on this page —
-   no contact block, no footer.
-   首页按参考稿构成：全屏 WebGL 紫藤花廊，自带悬浮字标、横排导航与胶囊按钮，
-   一行超大压缩体标题、下方两行短句、圆形箭头按钮，右下角为滚动提示与环境音开关。
-   本页不含「联系预订」区块，也不含页脚。
-   Reduced motion and a missing WebGL context both keep the painted poster, so the copy
-   always has a backdrop and nothing animates against the visitor's preference.
-   减少动效与缺少 WebGL 时使用静态海报，文案始终有底，且不会违背用户偏好而动画。
-
-   v35 additions:
-   - BGM loop (WebAudio + local mp3) layered with ambient synthesis.
-   - Volume slider next to sound button.
-   - Autoplay-safe: BGM only starts after first user gesture via the sound button.
-   新增：BGM 循环（WebAudio + 本地 mp3）与环境音叠加；自定义光标与花瓣粒子拖尾、
-   CTA 磁吸、点击涟漪（仅花廊 hero 区域）；音量滑块。遵循自动播放策略：首次手势后起播。
-
-   v36 fixes / v36 修正：
-   - The magnetic CTA pull is gone; buttons use plain CSS hover only.
-     已移除 CTA 磁吸，按钮只保留普通 hover 反馈。
-   - Full mobile navigation: below 820px the inline links collapse into a hamburger that
-     opens a drawer with every nav entry, the primary call to action, the language switcher
-     and the sound control. Background scroll is locked, and Esc / scrim / close dismiss it.
-     完整移动端导航：小于 820px 时横排链接收敛为汉堡按钮，展开抽屉后包含全部导航项、
-     主行动按钮、语言切换与声音开关；背景滚动锁定，Esc / 遮罩 / 关闭按钮均可收起。
-   - Music layer: the user's finished MP3 is wired through src/hero/bgm.ts (media/bgm.mp3),
-     layered over the very light wind ambience bed. The sound button plays / pauses it and the
-     corner slider sets its volume — no scattered synthesised chimes remain.
-     音乐层：用户成品 MP3 经 src/hero/bgm.ts（media/bgm.mp3）接入，叠在很轻的风声底床之上。
-     声音按钮起停、角落滑块调音量——不再有零散合成铃音。 */
+/* Full-screen canopy with navigation, local audio and mobile controls. Reduced motion or unavailable WebGL uses the static poster.
+   全屏花廊包含导航、本地音频与移动端控件；减少动效或 WebGL 不可用时使用静态海报。 */
 export function CanopyHero() {
   const heroRef = useRef<HTMLElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
@@ -55,13 +18,15 @@ export function CanopyHero() {
   const [mode, setMode] = useState<CanopyMode | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
+  const soundRequest = useRef(0);
+  const soundWanted = useRef(false);
   const [volume, setVolume] = useState(0.55);
   // Mobile navigation drawer / 移动端导航抽屉
   const [menuOpen, setMenuOpen] = useState(false);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
 
-  // Canopy engine lifecycle
+  // Canopy engine lifecycle / 花廊引擎生命周期
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
@@ -90,6 +55,7 @@ export function CanopyHero() {
         controllerRef.current = controller;
       })
       .catch(() => {
+        if (!cancelled) setMode("fallback");
         reveal();
       });
     return () => {
@@ -100,7 +66,7 @@ export function CanopyHero() {
     };
   }, []);
 
-  // Lock scroll while hero is mounted
+  // Lock scroll while hero is mounted / 花廊挂载时锁定页面滚动
   useEffect(() => {
     const root = document.documentElement;
     const body = document.body;
@@ -116,38 +82,27 @@ export function CanopyHero() {
   // BGM player lifecycle — BGM_URL is the only music integration point (src/hero/bgm.ts).
   // BGM 生命周期：BGM_URL 是音乐唯一接入点（见 src/hero/bgm.ts）。
   useEffect(() => {
-    bgmRef.current = createBgm(BGM_URL);
+    bgmRef.current = createBgm(asset(BGM_URL));
     return () => {
+      soundRequest.current++;
+      soundWanted.current = false;
       bgmRef.current?.dispose();
       bgmRef.current = null;
     };
   }, []);
 
-  // Unlock BGM on first user gesture (autoplay policy)
-  useEffect(() => {
-    const unlock = () => {
-      bgmRef.current?.unlock();
-      document.removeEventListener("pointerdown", unlock);
-      document.removeEventListener("keydown", unlock);
-      document.removeEventListener("wheel", unlock);
-    };
-    document.addEventListener("pointerdown", unlock);
-    document.addEventListener("keydown", unlock);
-    document.addEventListener("wheel", unlock);
-    return () => {
-      document.removeEventListener("pointerdown", unlock);
-      document.removeEventListener("keydown", unlock);
-      document.removeEventListener("wheel", unlock);
-    };
-  }, []);
-
-  const toggleSound = useCallback(() => {
-    // Two sound layers: the finished BGM track (src/media/bgm.mp3) plus a very light wind
-    // ambience bed. BGM only decodes when the deployed file is present and non-empty.
-    // 双层声音：成品背景音乐（src/media/bgm.mp3）+ 很轻的风声底床；BGM 仅在文件存在且非空时解码播放。
-    const ambientOn = controllerRef.current?.toggleSound() ?? false;
-    const bgmPlaying = bgmRef.current?.toggle() ?? false;
-    setSoundOn(ambientOn || bgmPlaying);
+  const toggleSound = useCallback(async () => {
+    const enabled = !soundWanted.current;
+    soundWanted.current = enabled;
+    const request = ++soundRequest.current;
+    const results = await Promise.all([
+      controllerRef.current?.setSound(enabled) ?? Promise.resolve(false),
+      bgmRef.current?.setPlaying(enabled) ?? Promise.resolve(false),
+    ]);
+    if (request !== soundRequest.current) return;
+    const active = results.some(Boolean);
+    soundWanted.current = active;
+    setSoundOn(active);
   }, []);
 
   // Drawer behaviour: scroll lock, Esc to dismiss, focus return, close on wide screens.
@@ -188,7 +143,8 @@ export function CanopyHero() {
     bgmRef.current?.setVolume(v);
   }, []);
 
-  const hover = (active: boolean) => () => controllerRef.current?.setHover(active);
+  const hover = (active: boolean) => () =>
+    controllerRef.current?.setHover(active);
   const links = site.nav.filter((link) => link.page);
 
   return (
@@ -199,7 +155,7 @@ export function CanopyHero() {
       data-revealed={revealed ? "yes" : "no"}
       aria-labelledby="canopy-title"
     >
-      {/* Breathing loader */}
+      {/* Breathing loader / 呼吸加载动画 */}
       <div
         className="canopy-loader"
         data-hidden={revealed ? "yes" : "no"}
@@ -233,7 +189,7 @@ export function CanopyHero() {
           </a>
           <nav className="canopy-nav" aria-label={site.ui.navigation}>
             {links.map((link) => (
-              <a key={link.href} href={pageUrl(link.page!)} onClick={() => undefined}>
+              <a key={link.href} href={pageUrl(link.page!)}>
                 {link.label}
               </a>
             ))}
@@ -267,7 +223,8 @@ export function CanopyHero() {
             </span>
           </button>
         </header>
-        {/* Mobile navigation drawer / 移动端导航抽屉 */}        <div
+        {/* Mobile navigation drawer / 移动端导航抽屉 */}{" "}
+        <div
           className="canopy-drawer"
           id="canopy-drawer"
           ref={drawerRef}
@@ -356,7 +313,9 @@ export function CanopyHero() {
                 </svg>
                 <span>{site.hero.envSound}</span>
               </button>
-              <span className="canopy-drawer__pending">{site.hero.bgmLabel}</span>
+              <span className="canopy-drawer__pending">
+                {site.hero.bgmLabel}
+              </span>
             </div>
             <a
               className="canopy-pill canopy-drawer__cta"
@@ -410,11 +369,14 @@ export function CanopyHero() {
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z" />
-              <path className="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />
+              <path
+                className="w"
+                d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"
+              />
               <path className="x" d="m16 10 4 4m0-4-4 4" />
             </svg>
           </button>
-          {/* Volume slider */}
+          {/* Volume slider / 音量滑块 */}
           <label className="canopy-volume" aria-label={site.hero.volumeLabel}>
             <input
               type="range"
