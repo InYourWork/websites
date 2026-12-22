@@ -1,0 +1,27 @@
+{
+  "assets": [
+    {
+      "paths": [
+        "public/models/*.glb",
+        "public/products/*.png",
+        "public/images/*.webp"
+      ],
+      "source": "https://github.com/VisionMCS/websites/tree/templates/ember-wick-3d-react",
+      "permission": {
+        "en": "The adopting maintainer confirmed on 2026-12-22 that the included models, rendered product images and embedded editorial images may be publicly redistributed and used in user websites. No additional attribution requirements were supplied.",
+        "zh": "采纳维护者于 2026-12-22 确认，内置模型、商品渲染图和内嵌文章图片允许公开分发并用于用户建站，未提供额外署名要求。"
+      }
+    },
+    {
+      "names": [
+        "Lora",
+        "Geist"
+      ],
+      "source": "https://fonts.google.com/",
+      "delivery": {
+        "en": "Fonts are requested from Google Fonts at runtime, with local and system fallbacks. Font binaries are not included in this repository.",
+        "zh": "字体在运行时从 Google Fonts 请求，提供本地字体和系统字体回退。本仓库不包含字体二进制。"
+      }
+    }
+  ]
+}

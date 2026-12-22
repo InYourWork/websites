@@ -1,17 +1,10 @@
-// Standalone product viewer for the React detail page. It intentionally does NOT
-// touch the imperative home hero (src/three/HeroScene.ts): it spins up its own
-// tiny three.js renderer that mirrors the hero's look (same RoomEnvironment IBL,
-// light rig, tone mapping and framing) so the product renders identically to the
-// home scene while the home canvas stays mounted-and-hidden. Models come from the
-// inlined base64 GLBs (MODEL_URLS) and are cached module-wide so re-entering the
-// page never refetches. Callers create once and call setProduct(key) on change.
+import { assetHref } from '../static-routing';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { MODEL_URLS } from './models';
 
-// Parsed GLB root scenes, keyed by product id. Shared across viewer instances.
 const modelCache: Record<string, THREE.Group> = {};
 
 export interface ProductViewer {
@@ -19,7 +12,7 @@ export interface ProductViewer {
   dispose(): void;
 }
 
-export function createProductViewer(canvas: HTMLCanvasElement): ProductViewer {
+export function createProductViewer(canvas: HTMLCanvasElement, onFailure: () => void = () => {}): ProductViewer {
   let disposed = false;
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -32,7 +25,6 @@ export function createProductViewer(canvas: HTMLCanvasElement): ProductViewer {
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envMap = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envMap;
-  // environmentIntensity landed after r0.160; harmless where unsupported.
   (scene as unknown as { environmentIntensity: number }).environmentIntensity = 0.3;
   scene.add(new THREE.AmbientLight(0xfff0e0, 0.35));
   const k1 = new THREE.DirectionalLight(0xfff3e6, 1.4); k1.position.set(2, 3, 4); scene.add(k1);
@@ -58,10 +50,6 @@ export function createProductViewer(canvas: HTMLCanvasElement): ProductViewer {
     camera.updateProjectionMatrix();
   }
 
-  // Reed sticks for the diffuser, ported from the hero so the detail page matches.
-  // Two-part per reed (vertical insert to the bottom + outward-fanning top) sharing a
-  // mouth pivot. Projections use the model's own body height/radius in place of the
-  // hero's calibration. Marked userData.isReed so framing ignores them.
   function buildReeds(obj: THREE.Object3D, bodyH: number, bodyR: number) {
     const N = 9;
     const mouthY = bodyH * 0.82;
@@ -87,8 +75,6 @@ export function createProductViewer(canvas: HTMLCanvasElement): ProductViewer {
     }
   }
 
-  // Bounding box over real meshes only, skipping reed sticks (userData.isReed) so
-  // the fan never shifts the bottle's framing centre. Mirrors the hero's bottleBox.
   function bodyBox(root: THREE.Object3D) {
     root.updateWorldMatrix(true, true);
     const box = new THREE.Box3();
@@ -106,8 +92,6 @@ export function createProductViewer(canvas: HTMLCanvasElement): ProductViewer {
     return box;
   }
 
-  // Centre the model on the world origin (spin axis through its own centre) and
-  // pull the camera back to fit it, matching the hero's detail framing.
   function mount(obj: THREE.Object3D, key: string) {
     obj.traverse((c) => {
       c.visible = true;
@@ -118,8 +102,6 @@ export function createProductViewer(canvas: HTMLCanvasElement): ProductViewer {
         if (mat && 'envMapIntensity' in mat) mat.envMapIntensity = key === 'votive' ? 1.6 : 0.95 * 0.3;
       }
     });
-    // For the reed diffuser, seat the bottle base on y=0 and add the fanned reeds
-    // before framing, so the viewer matches the home hero exactly.
     if (key === 'reed') {
       const bb = bodyBox(obj);
       const bSize = bb.getSize(new THREE.Vector3());
@@ -149,15 +131,14 @@ export function createProductViewer(canvas: HTMLCanvasElement): ProductViewer {
     if (!url) return; // no GLB (e.g. pillar) -> caller shows the photo instead
     if (modelCache[key]) { wrap = mount(modelCache[key].clone(true), key); scene.add(wrap); return; }
     loader.load(
-      url,
+      assetHref(url),
       (gltf) => {
         if (disposed) return;
         modelCache[key] = gltf.scene;
-        // Only attach if the user is still on this product.
         if (curKey === key && !wrap) { wrap = mount(gltf.scene.clone(true), key); scene.add(wrap); }
       },
       undefined,
-      () => { /* load failure -> photo fallback handles it */ }
+      () => { if (!disposed && curKey === key) onFailure(); }
     );
   }
 

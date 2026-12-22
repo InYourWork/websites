@@ -1,15 +1,13 @@
-// Reactive hash-router hook. The imperative router in ../router.ts stays the
-// source of truth for parsing/formatting; this hook just re-renders a component
-// whenever the route changes so React owns the "which page is mounted" decision.
 import { useEffect, useState } from 'react';
-import { parseHash, type Route } from '../router';
+import type { Route } from '../router';
+import { currentRoute } from '../static-routing';
 
 export function useRoute(): Route {
-  const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
+  const [route, setRoute] = useState<Route>(() => currentRoute());
   useEffect(() => {
-    const onChange = () => setRoute(parseHash(window.location.hash));
-    window.addEventListener('hashchange', onChange);
-    return () => window.removeEventListener('hashchange', onChange);
+    const onChange = () => setRoute(currentRoute());
+    window.addEventListener('popstate', onChange);
+    return () => window.removeEventListener('popstate', onChange);
   }, []);
   return route;
 }

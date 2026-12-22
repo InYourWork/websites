@@ -13,7 +13,7 @@ export interface SdkOrderPayload {
   items?: SdkOrderItem[];
   subtotal?: number;
   currency?: string;
-  customer?: { email?: string; name?: string; address?: string };
+  customer?: { email?: string; name?: string; address?: string; city?: string; postalCode?: string };
   totals?: { subtotal?: number; shipping?: number; tax?: number; total?: number };
   [k: string]: unknown;
 }

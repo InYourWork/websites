@@ -1,30 +1,12 @@
-// Backend integration seam for the Ember & Wick storefront.
-//
-// This site is intentionally FRONTEND-ONLY: orders, cart events and page views are
-// captured by this adapter but NEVER sent anywhere and NEVER persisted while
-// `sdkConfig.enabled` is false / `sdkConfig.endpoint` is null (the default).
-//
-// To connect a real backend later, change only the constants below:
-//   1. Set `enabled` to true.
-//   2. Set `endpoint` to your order/telemetry API base URL.
-//   3. (Optional) Put your key/token in `sessionStorage['iyw-sdk-token']`; it is sent
-//      as `X-Auth-Token` and is never written into this file or the bundle.
-// Then wire `getSdk()` into a server client, or leave the fetch calls here as-is.
-//
-// Until then every call resolves a structured, honest result so the UI can show a
-// clear state instead of pretending an order was placed through the backend.
-//
-// Backend integration seam: this site is intentionally frontend-only. Cart
-// events and order intent are captured here, but under the default config they
-// are never sent to any server and never persisted. To connect a backend later,
-// edit only the constants above.
+// Optional order API adapter; disabled until configured. Never use service credentials here.
+// 可选订单 API 适配器，配置前保持禁用。此处不得使用服务端凭据。
 
 export const sdkConfig = {
   // No backend configured yet -> all requests stay local / memory-only.
   enabled: false,
   endpoint: null,
   // Auth token lives in sessionStorage, not in source or the built bundle.
-  tokenKey: 'iyw-sdk-token',
+  tokenKey: 'ember-wick-customer-token',
 };
 
 const EVENTS_LIMIT = 200;

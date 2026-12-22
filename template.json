@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "ember-wick-3d-react",
+  "category": "commerce",
+  "name": {"en-US": "Ember & Wick · 3D Storefront", "zh-CN": "Ember & Wick · 3D 香氛商店", "ko-KR": "Ember & Wick · 3D 스토어"},
+  "description": {"en-US": "A warm fragrance storefront with 3D products, static multilingual pages and demo checkout.", "zh-CN": "暖色香氛电商模板，包含 3D 商品、多语言静态页面与演示结算。", "ko-KR": "3D 상품, 다국어 정적 페이지와 데모 결제를 갖춘 따뜻한 향기 스토어."},
+  "repository": "https://github.com/InYourWork/websites",
+  "branch": "templates/ember-wick-3d-react",
+  "stack": "react-vite",
+  "contentEntry": "src/content/locales/",
+  "styleEntry": "src/styles/global.css",
+  "outputDirectory": "dist",
+  "localeConfig": "src/content/config.json",
+  "rendering": "static-generation",
+  "features": ["3d-product-scene", "product-collection", "product-detail", "search", "persistent-cart", "demo-checkout", "multilingual"],
+  "requiredRuntimeCapabilities": [],
+  "pages": {"home": "/", "collection": "/shop/", "content": "/product/{id}/"}
+}

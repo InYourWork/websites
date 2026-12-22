@@ -1,0 +1,10 @@
+{
+  "brand": "Ember & Wick",
+  "defaultLocale": "en-US",
+  "locales": [
+    "en-US",
+    "zh-CN",
+    "ko-KR"
+  ],
+  "cartStorageKey": "ember-wick-cart"
+}

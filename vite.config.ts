@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // base './' so the built site runs from any sub-directory (preview/versions path).
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   base: './',
   plugins: [react()],
   build: {
@@ -13,11 +13,11 @@ export default defineConfig({
       output: {
         // Split heavy vendors so no single chunk dominates the initial bundle
         // and the build emits clean output.
-        manualChunks: {
+        manualChunks: isSsrBuild ? undefined : {
           three: ['three'],
           react: ['react', 'react-dom'],
         },
       },
     },
   },
-});
+}));
