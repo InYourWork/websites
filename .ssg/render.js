@@ -15,11 +15,621 @@ var __exportAll = (all, no_symbols) => {
 //#endregion
 //#region src/content/locales/en-US.json
 var en_US_exports = /* @__PURE__ */ __exportAll({
+	about: () => about$2,
+	booking: () => booking$2,
+	brand: () => brand$2,
+	contact: () => contact$2,
+	default: () => en_US_default,
+	faq: () => faq$2,
+	hero: () => hero$2,
+	meta: () => meta$2,
+	nav: () => nav$2,
+	process: () => process$2,
+	services: () => services$2,
+	story: () => story$2,
+	ui: () => ui$2,
+	vineyard: () => vineyard$2,
+	visit: () => visit$2,
+	work: () => work$2
+});
+var brand$2 = {
+	"name": "Wisteria",
+	"english": "紫藤花园",
+	"mark": "W",
+	"descriptor": "Cultural tourism · Horticulture · Flower corridor",
+	"copyright": "Wisteria 紫藤花园 (fictional demo brand)"
+};
+var nav$2 = [
+	{
+		"label": "Home",
+		"href": "#top",
+		"page": "home"
+	},
+	{
+		"label": "Garden Story",
+		"href": "#story",
+		"page": "story"
+	},
+	{
+		"label": "The Garden",
+		"href": "#vineyard",
+		"page": "vineyard"
+	},
+	{
+		"label": "Experiences",
+		"href": "#visit",
+		"page": "visit"
+	},
+	{
+		"label": "Book a Visit",
+		"href": "#contact",
+		"page": "contact"
+	},
+	{
+		"label": "Case Studies",
+		"href": "#work",
+		"page": "projects"
+	}
+];
+var hero$2 = {
+	"eyebrow": "Cultural tourism · Horticulture · Flower corridor",
+	"logo": "Wisteria",
+	"display": "Draped in light.",
+	"cap": ["A breathing wisteria corridor, born from century-old vines.", "Cultivation · Design · Tourism — bringing wisteria back to city life."],
+	"visitLabel": "Book bloom season",
+	"title": ["Where the wisteria hangs", "Draped in light"],
+	"description": "Wisteria Garden is a cultural tourism and horticulture space anchored by century-old wisteria vines. From rescued mountain stumps, hand-built corridors, and three years of root cultivation to the first bloom — racemes cascade overhead and the whole corridor sways like a sea.",
+	"primary": "Book bloom season",
+	"secondary": "Explore the garden",
+	"image": "images/canopy-poster.svg",
+	"imageAlt": "Night illustration of a wisteria flower corridor (demo artwork)",
+	"caption": "Racemes hang like a corridor; the light waits at the end.",
+	"scrollHint": "Scroll to roam",
+	"soundLabel": "Toggle ambient sound",
+	"loading": "The canopy is blooming"
+};
+var services$2 = {
+	"eyebrow": "01 / Services",
+	"title": "From a single vine\nto a sea of purple.",
+	"intro": "Full-lifecycle wisteria services spanning cultivation, garden design, flower-season tourism, and long-term care. The following are demo business lines.",
+	"items": [
+		{
+			"id": "vine-cultivation",
+			"title": "Heritage Vine Cultivation (sample)",
+			"description": "Rescue century-old wisteria stumps from the wild, acclimate them in our nursery, and cultivate umbrella-shaped canopies through patient root care.",
+			"tags": [
+				"heritage rescue",
+				"3-year rooting",
+				"sample"
+			]
+		},
+		{
+			"id": "garden-design",
+			"title": "Garden Design (sample)",
+			"description": "Custom wisteria trellis and climbing structures for courtyards, rooftops, corridors, and facades — balancing beauty, load-bearing, and maintenance access.",
+			"tags": [
+				"space planning",
+				"structural safety",
+				"sample"
+			]
+		},
+		{
+			"id": "flower-tourism",
+			"title": "Bloom-Season Tourism (sample)",
+			"description": "Design garden openings, night-light tours, themed markets, and guided routes around peak bloom — turning wisteria corridors into destinations.",
+			"tags": [
+				"peak-season events",
+				"guided tours",
+				"sample"
+			]
+		},
+		{
+			"id": "maintenance",
+			"title": "Horticulture Care (sample)",
+			"description": "Seasonal pruning, fertilisation, pest management and trellis upkeep to keep vines healthy, flowering abundant, and ornamental lifespan long.",
+			"tags": [
+				"four-season care",
+				"bloom guarantee",
+				"sample"
+			]
+		},
+		{
+			"id": "cultural-products",
+			"title": "Wisteria Creative (sample)",
+			"description": "Floral installations, dried-flower products, themed tea ceremonies and visual content inspired by wisteria — bringing it into everyday city life.",
+			"tags": [
+				"floral art",
+				"content creation",
+				"sample"
+			]
+		}
+	]
+};
+var work$2 = {
+	"eyebrow": "02 / Projects",
+	"title": "From trellis\nto flower sea.",
+	"intro": "The projects below are fictional demo records used to show collection and detail pages. They do not represent real projects, data, or partnerships.",
+	"allLabel": "All",
+	"pageTitle": "Projects",
+	"items": [
+		{
+			"id": "urban-pergola",
+			"name": "Urban Wisteria Corridor",
+			"category": "Public space",
+			"summary": "A 120-metre wisteria pergola in a city park — flowers in spring, shade in summer.",
+			"image": "images/project-urban.jpg",
+			"imageAlt": "Urban wisteria corridor (stock photo)",
+			"detail": "Demo project: a lightweight steel frame designed over an existing walkway, planted with multi-flora and Japanese wisteria in mixed rows. After three years, spring flower coverage reaches 85%. Replace with actual length, varieties, and survival data for real projects.",
+			"deliverables": [
+				"Corridor structural plan",
+				"Climbing and pruning guide",
+				"3-year maintenance schedule (sample)"
+			],
+			"vintage": "2023 (sample)",
+			"region": "City park (sample)",
+			"notes": [
+				"Steel + treated wood (sample)",
+				"Mixed wisteria species (sample)",
+				"Spring bloom · summer shade (sample)"
+			]
+		},
+		{
+			"id": "private-courtyard",
+			"name": "Private Courtyard Wisteria",
+			"category": "Residential garden",
+			"summary": "An entrance arch and climbing wall designed for a detached home, creating a private flower-viewing space.",
+			"image": "images/project-courtyard.jpg",
+			"imageAlt": "Courtyard wisteria on a white wall (stock photo)",
+			"detail": "Demo project: using the courtyard wall as a climbing surface with a small arch feature, planted with dwarf wisteria kept under 4 metres. For real projects, fill in actual varieties, area, and design specs.",
+			"deliverables": [
+				"Courtyard wisteria design",
+				"Plant supply and planting",
+				"Year-one care guide (sample)"
+			],
+			"vintage": "2024 (sample)",
+			"region": "Private residence (sample)",
+			"notes": [
+				"Dwarf variety · compact size (sample)",
+				"Wall-climb + arch combo (sample)",
+				"Flowering April–May (sample)"
+			]
+		},
+		{
+			"id": "flower-valley",
+			"name": "Flower Valley Resort",
+			"category": "Cultural tourism",
+			"summary": "A thousand-vine wisteria valley in a scenic area, built around bloom-season tourism.",
+			"image": "images/project-valley.jpg",
+			"imageAlt": "Hanging wisteria flower valley (stock photo)",
+			"detail": "Demo project: terraced hillside converted into zoned wisteria sea, with walkways, viewing platforms, and market spaces. The site never states volumes because figures are fictional.",
+			"deliverables": [
+				"Valley master plan",
+				"Bloom-event programming (sample)",
+				"Infrastructure recommendations"
+			],
+			"vintage": "2022 (sample)",
+			"region": "Valley scenic area (sample)",
+			"notes": [
+				"1000+ vines planted (sample)",
+				"Day tours + night lighting (sample)",
+				"Estimated 50,000 annual visitors (sample)"
+			]
+		},
+		{
+			"id": "art-installation",
+			"name": "Wisteria Art Installation",
+			"category": "Public art",
+			"summary": "Living wisteria woven through sculptural steel, creating a growing public artwork.",
+			"image": "images/project-installation.jpg",
+			"imageAlt": "Wisteria bloom as an art installation (stock photo)",
+			"detail": "Demo project: stainless-steel armature shaped like a frozen waterfall, trained with wisteria that transforms the piece over time. Real collaborations need artist credit, dimensions, and care protocols.",
+			"deliverables": [
+				"Structural design",
+				"Plant training scheme",
+				"Annual maintenance plan (sample)"
+			],
+			"vintage": "2024 (sample)",
+			"region": "Commercial plaza (sample)",
+			"notes": [
+				"Steel frame + living vines (sample)",
+				"Seasonal visual changes (sample)",
+				"Night lighting integration (sample)"
+			]
+		},
+		{
+			"id": "vertical-garden",
+			"name": "Vertical Wisteria Facade",
+			"category": "Vertical greening",
+			"summary": "Wisteria growing up building roofs and facades, cooling and greening the city.",
+			"image": "images/project-vertical.jpg",
+			"imageAlt": "Vertical wisteria facade curtain (stock photo)",
+			"detail": "Demo project: structural load assessment paired with planter troughs and wire-mesh trellis, using drought-tolerant shallow-root wisteria lines for seasonal flower curtains on building exteriors.",
+			"deliverables": [
+				"Load assessment support",
+				"Vertical greening system design",
+				"Irrigation and care plan (sample)"
+			],
+			"vintage": "2025 (sample)",
+			"region": "Urban building (sample)",
+			"notes": [
+				"Trough + wire trellis (sample)",
+				"Drought-tolerant cultivars (sample)",
+				"Summer shade and energy saving (sample)"
+			]
+		}
+	]
+};
+var process$2 = {
+	"eyebrow": "03 / From one vine to a sea",
+	"title": "Six steps to a wisteria bloom.",
+	"items": [
+		{
+			"title": "Select & Propagate",
+			"description": "Choose wisteria varieties matched to site conditions; source heritage stumps from the wild or propagate from our nursery stock."
+		},
+		{
+			"title": "Build & Train",
+			"description": "Design and construct trellis structures, complete planting and initial training to guide the main vine along the intended path."
+		},
+		{
+			"title": "Shape the Canopy",
+			"description": "Years of winter pruning and tying to build an umbrella or corridor-shaped crown, establishing a stable flowering framework."
+		},
+		{
+			"title": "Promote Bloom",
+			"description": "Scientific water and nutrient management, NPK balance adjustment, and pruning to trigger dense flower racemes and reliable bloom timing."
+		},
+		{
+			"title": "Peak-Season Operations",
+			"description": "Plan garden openings, guided tours, photo spots, and market events — converting the bloom window into a cultural tourism experience."
+		},
+		{
+			"title": "Long-Term Care",
+			"description": "Post-flower pruning, winter sanitation, pest control, and soil improvement to guarantee next year's bloom and vine health."
+		}
+	]
+};
+var about$2 = {
+	"eyebrow": "04 / The garden",
+	"title": "One old vine came\nbefore the garden.",
+	"description": "Wisteria Garden is a fictional demo brand: century-old stumps rescued from the mountains, a first hand-built corridor, the first bloom after three years of patient root work, and then a walkable sea of purple. We believe a corridor of flowers can transform a space, so everything starts with the vine.",
+	"principles": [
+		"Care for the vine first; talk about flowers later",
+		"Label data honestly; invent no awards or figures",
+		"Open the garden for people to walk through, not view from a fence"
+	]
+};
+var story$2 = {
+	"pageTitle": "Garden story",
+	"eyebrow": "OUR STORY · demo brand",
+	"lead": "Wisteria Garden was not built overnight. It began with a single seed found in the mountains, went through trellis-building and three years of root cultivation, earned its first bloom, grew into a flower sea, and is now reaching into the city.",
+	"timeline": [
+		{
+			"year": "2015",
+			"title": "A single seed: rescuing heritage stumps",
+			"description": "Sample year: wisteria stumps brought back from the mountains, a nursery plot cleared on the slope, acclimatisation begins.",
+			"image": "images/story-act1.jpg",
+			"imageAlt": "wisteria raceme close-up (stock)"
+		},
+		{
+			"year": "2017",
+			"title": "Building the frame: first corridor",
+			"description": "A twelve-metre corridor assembled from local timber, with the main vine trained overhead — the foundation for shaping.",
+			"image": "images/story-act2.jpg",
+			"imageAlt": "heritage vine trained onto a frame (stock)"
+		},
+		{
+			"year": "2020",
+			"title": "Shaping the canopy: three years of pruning",
+			"description": "After three consecutive winters of structural pruning, the old vine forms an umbrella canopy; roots anchor firmly beneath the trellis.",
+			"image": "images/story-act4.jpg",
+			"imageAlt": "corridor structure taking shape (stock)"
+		},
+		{
+			"year": "2021",
+			"title": "First bloom: the corridor appears",
+			"description": "The heritage vine flowers for the first time — a dozen racemes hang overhead. Small in quantity, but it confirms the direction.",
+			"image": "images/story-act3.jpg",
+			"imageAlt": "first-bloom racemes (stock)"
+		},
+		{
+			"year": "2023",
+			"title": "A sea of flowers: garden expansion",
+			"description": "Nursery grows to over a thousand plants; the garden expands from one corridor to walkable flower valleys. Visitors begin arriving.",
+			"image": "images/story-kawachi.jpg",
+			"imageAlt": "flower tunnel in full bloom (stock)"
+		},
+		{
+			"year": "2025",
+			"title": "Into the city: design and operations",
+			"description": "Wisteria Garden starts exporting garden design and cultural tourism operations, bringing wisteria to city courtyards, rooftops, and public spaces.",
+			"image": "images/project-urban.jpg",
+			"imageAlt": "city flower viewing (stock)"
+		}
+	],
+	"quote": "During the weeks the wisteria is in bloom, nobody under the corridor needs to talk; when the wind passes, the whole sea of purple sways like breathing.",
+	"signature": "— fictional founder, demo quotation",
+	"hero": {
+		"image": "images/story-hero.jpg",
+		"imageAlt": "Wisteria corridor entrance path (stock photo)"
+	},
+	"acts": [
+		{
+			"image": "images/story-act2.jpg",
+			"imageAlt": "heritage wisteria stump climbing a trellis (stock photo)",
+			"title": "A single stump, rooting in unfamiliar soil",
+			"body": "At first it was just one gnarled stump rescued from a mountainside — thick, twisted, showing no sign of future flowers. We built the simplest frame, watered it through the first year, and waited for it to root in unfamiliar soil."
+		},
+		{
+			"image": "images/story-act4.jpg",
+			"imageAlt": "wisteria corridor walkway (stock photo)",
+			"title": "A twelve-metre corridor, learning to prune",
+			"body": "In the second year, the frame became a twelve-metre corridor, and the main vine finally reached the far end. We started learning to prune: which side branches to keep as structure, which vigorous shoots to cut to trigger flower buds. The real craft came only after the third-year first bloom."
+		},
+		{
+			"image": "images/story-act3.jpg",
+			"imageAlt": "close-up of hanging wisteria racemes (stock photo)",
+			"title": "The first bloom, looking up beneath the beams",
+			"body": "That first flowering produced barely a dozen racemes, sparsely strung overhead. But standing beneath them and looking up, we knew this was worth continuing — the old vine had come alive, and the corridor had its shadow."
+		},
+		{
+			"image": "images/project-urban.jpg",
+			"imageAlt": "visitors beneath blooming wisteria (stock photo)",
+			"title": "A sea of flowers, reaching into the city",
+			"body": "Then came expansion: the nursery grew to over a thousand seedlings, the garden spread from one corridor to several hundred metres of flower valley. We began receiving visitors, and started bringing wisteria to city courtyards, rooftops, and parks — so it no longer only grows wild in the mountains."
+		}
+	],
+	"quoteBg": {
+		"image": "images/story-act1.jpg",
+		"imageAlt": "Soft-lit wisteria racemes (stock photo)"
+	}
+};
+var vineyard$2 = {
+	"pageTitle": "Garden Zones & Bloom Calendar",
+	"eyebrow": "01 / Garden Zones & Bloom Calendar",
+	"title": "Zones, flowering\nand vine archives.",
+	"intro": "The figures below are placeholders that show what a garden page can hold; they are not real operating data.",
+	"facts": [
+		{
+			"label": "Total area",
+			"value": "45 mu (sample)"
+		},
+		{
+			"label": "Heritage vines",
+			"value": "120 plants (sample)"
+		},
+		{
+			"label": "Corridor length",
+			"value": "680 m total (sample)"
+		},
+		{
+			"label": "Annual visitors",
+			"value": "80,000 (fictional)"
+		},
+		{
+			"label": "Peak bloom",
+			"value": "April – May (sample)"
+		},
+		{
+			"label": "Second flush",
+			"value": "August – September (sparse rebloom)"
+		}
+	],
+	"terraces": [
+		{
+			"title": "Heritage Zone",
+			"description": "The core conservation area where century-plus stumps are rehabilitated; foot traffic is restricted for observation and research."
+		},
+		{
+			"title": "Corridor Zone",
+			"description": "Over 600 metres of wisteria corridor winding through the garden — the main flower walk and photography scene, reaching 90% canopy coverage at peak."
+		},
+		{
+			"title": "Flower Valley Zone",
+			"description": "A sunken valley planted with mixed wisteria varieties to extend the viewing window, suited for strolling and family activities."
+		},
+		{
+			"title": "Nursery Zone",
+			"description": "The propagation and acclimatisation base supplying plants and hosting horticulture education; not open to the public."
+		}
+	],
+	"hero": {
+		"image": "images/vineyard-hero.jpg",
+		"imageAlt": "Wisteria-lined garden path (stock photo)"
+	}
+};
+var visit$2 = {
+	"pageTitle": "Garden Experiences",
+	"eyebrow": "02 / Experiences",
+	"title": "Come when\nthe flowers are out.",
+	"intro": "The experiences below are fictional samples used to demonstrate content structure; prices, capacity and dates are deliberately not configured.",
+	"note": "Demo note: this static site has no booking or form backend, so nothing is submitted, stored or sent.",
+	"experiences": [
+		{
+			"id": "flower-tour",
+			"title": "Bloom-Season Tour (sample)",
+			"duration": "About 90 minutes (sample)",
+			"description": "A horticulturist leads a walk through the Corridor Zone and Flower Valley, explaining wisteria species, growth habits, and bloom management.",
+			"includes": [
+				"Expert garden commentary",
+				"Wisteria species field guide",
+				"Photo spot recommendations"
+			],
+			"image": "images/visit-hero.jpg",
+			"imageAlt": "guided bloom walk (stock photo)"
+		},
+		{
+			"id": "night-wisteria",
+			"title": "Night Wisteria Walk (sample)",
+			"duration": "Evening to night (sample)",
+			"description": "The corridor lights up and wisteria reveals another face after dark — night tours paired with ambient sound and floral light art.",
+			"includes": [
+				"Illuminated corridor walk",
+				"Night-time guided commentary",
+				"Limited drinks (sample)"
+			],
+			"image": "images/story-kawachi.jpg",
+			"imageAlt": "night wisteria sea (stock photo)"
+		},
+		{
+			"id": "family-garden",
+			"title": "Family Gardening Class (sample)",
+			"duration": "About 2 hours (sample)",
+			"description": "Children try wisteria cuttings, potting, and plant identification in the Nursery Zone, then take home a small wisteria seedling they planted.",
+			"includes": [
+				"Cutting starter kit",
+				"Horticulture mentor guidance",
+				"Take home a wisteria seedling (sample)"
+			],
+			"image": "images/story-act2.jpg",
+			"imageAlt": "family vine training (stock photo)"
+		},
+		{
+			"id": "photo-experience",
+			"title": "Photo Walk (sample)",
+			"duration": "Self-guided (sample)",
+			"description": "Recommended shooting spots and check-in markers set throughout during peak bloom. Tripod rental and professional photo sessions available by reservation.",
+			"includes": [
+				"Photo spot map",
+				"Tripod rental (sample)",
+				"Professional session (extra)"
+			],
+			"image": "images/story-act3.jpg",
+			"imageAlt": "photo spot under the vines (stock photo)"
+		},
+		{
+			"id": "wisteria-tea",
+			"title": "Wisteria Tea Ceremony (sample)",
+			"duration": "About 60 minutes (sample)",
+			"description": "A Chinese-style tea seating at the corridor's end, with wisteria-inspired flower teas and seasonal confections for a slow moment.",
+			"includes": [
+				"Flower tea tasting (sample)",
+				"Seasonal tea pastries",
+				"Floral keepsake (sample)"
+			],
+			"image": "images/story-act1.jpg",
+			"imageAlt": "wisteria tea setting racemes (stock photo)"
+		}
+	],
+	"hero": {
+		"image": "images/visit-hero.jpg",
+		"imageAlt": "Wisteria pergola walkway (stock photo)"
+	}
+};
+var booking$2 = {
+	"pageTitle": "Bloom Booking",
+	"eyebrow": "05 / Bloom Booking",
+	"title": "Book a visit",
+	"description": "Bloom-season visits require advance booking. The address, phone number and email below are obvious placeholders.",
+	"addressLabel": "Address (sample)",
+	"phoneLabel": "Phone (sample)",
+	"hoursLabel": "Opening hours (sample)",
+	"hours": [
+		{
+			"label": "Peak bloom (Apr–May)",
+			"value": "9:00 – 21:00 (sample)"
+		},
+		{
+			"label": "Regular days",
+			"value": "9:00 – 17:30 (sample)"
+		},
+		{
+			"label": "Monday",
+			"value": "Closed for care (sample)"
+		}
+	],
+	"note": "This is a demo page: contact details are placeholders and do not form a real booking channel or business promise. Best viewing period is generally mid-April to early May, subject to weather."
+};
+var faq$2 = {
+	"title": "Before you come",
+	"items": [
+		{
+			"question": "How many years before wisteria flowers?",
+			"answer": "From cutting to first bloom typically takes 3–5 years; grafted plants may flower in 2–3 years. Our heritage vines bloomed for the first time after three years of root cultivation. Bloom management demands patience — which is why we offer long-term care services."
+		},
+		{
+			"question": "How long does the bloom last?",
+			"answer": "A single raceme lasts about 10–15 days; the full corridor viewing period is typically 3–4 weeks. Some varieties produce a sparse second flush in August–September, but volume is far below spring. Exact timing varies with climate and variety."
+		},
+		{
+			"question": "Is the garden wheelchair accessible?",
+			"answer": "Main corridor paths are about 1.8 m wide and wheelchair-friendly; the Flower Valley has some steps and slopes — flat shoes are recommended. Night sessions have dim lighting; visitors with mobility challenges should bring an escort."
+		},
+		{
+			"question": "Can I adopt a wisteria vine?",
+			"answer": "Wisteria Garden runs corporate and family vine adoption programmes in the Nursery Zone (sample). Adopters receive a nameplate, regular care reports, and priority bloom-season access. Details are announced seasonally."
+		},
+		{
+			"question": "How do we start a corporate or courtyard project?",
+			"answer": "Email us the site size, light conditions, and your vision. Our horticulturist will schedule a site visit and return a design proposal. Courtyard projects typically take 2–4 weeks; public-space projects need 1–3 months for planning."
+		}
+	]
+};
+var contact$2 = {
+	"eyebrow": "LET'S MEET UNDER THE VINES",
+	"title": "Come when\nthe flowers are out.",
+	"description": "Write and tell us when you would like to come and how many of you there are. This demo has no booking system and the address is an example.",
+	"emailLabel": "Send an email",
+	"placeholder": "Contact email not configured",
+	"note": "This site presents the fictional brand Wisteria 紫藤花园 as a demo. All business data, experiences, opening hours and contact details are placeholder examples, not real business information."
+};
+var ui$2 = {
+	"menu": "Open menu",
+	"closeMenu": "Close menu",
+	"viewProject": "View project",
+	"projectLabel": "Sample project",
+	"closeProject": "Close project detail",
+	"deliverables": "This project includes",
+	"skip": "Skip to main content",
+	"backTop": "Back to top",
+	"navigation": "Main navigation",
+	"categories": "Project types",
+	"language": "Choose language",
+	"home": "Home",
+	"allProjects": "All projects",
+	"backProjects": "Back to projects",
+	"notFound": "Project not found",
+	"projectIntro": "About this project",
+	"languageCurrent": "Current language",
+	"experienceDuration": "Duration",
+	"experienceIncludes": "Includes",
+	"vineyardFacts": "Garden at a glance",
+	"storyTimeline": "Garden timeline (sample)",
+	"demoLabel": "Demo content",
+	"wineVintage": "Completed",
+	"wineRegion": "Location",
+	"wineStyle": "Type",
+	"wineNotes": "Project notes (sample)"
+};
+var meta$2 = {
+	"title": "Wisteria 紫藤花园 · Cultural tourism and wisteria corridors",
+	"description": "A fictional demo brand: the multi-page website of Wisteria Garden, with garden story, services, project cases, garden experiences and bloom-season booking."
+};
+var en_US_default = {
+	brand: brand$2,
+	nav: nav$2,
+	hero: hero$2,
+	services: services$2,
+	work: work$2,
+	process: process$2,
+	about: about$2,
+	story: story$2,
+	vineyard: vineyard$2,
+	visit: visit$2,
+	booking: booking$2,
+	faq: faq$2,
+	contact: contact$2,
+	ui: ui$2,
+	meta: meta$2
+};
+//#endregion
+//#region src/content/locales/ko-KR.json
+var ko_KR_exports = /* @__PURE__ */ __exportAll({
 	about: () => about$1,
 	booking: () => booking$1,
 	brand: () => brand$1,
 	contact: () => contact$1,
-	default: () => en_US_default,
+	default: () => ko_KR_default,
 	faq: () => faq$1,
 	hero: () => hero$1,
 	meta: () => meta$1,
@@ -33,450 +643,579 @@ var en_US_exports = /* @__PURE__ */ __exportAll({
 	work: () => work$1
 });
 var brand$1 = {
-	"name": "Lilac Arbor",
-	"english": "紫藤酒庄",
-	"mark": "L",
-	"descriptor": "Hillside vineyard · Wisteria pergola",
-	"copyright": "Lilac Arbor (fictional demo brand)"
+	"name": "등나무 정원",
+	"english": "WISTERIA",
+	"mark": "藤",
+	"descriptor": "문화관광 · 원예 · 등꽃 터널",
+	"copyright": "Wisteria 등나무 정원 (가상 데모 브랜드)"
 };
 var nav$1 = [
 	{
-		"label": "Home",
+		"label": "홈",
 		"href": "#top",
 		"page": "home"
 	},
 	{
-		"label": "Story",
+		"label": "정원 이야기",
 		"href": "#story",
 		"page": "story"
 	},
 	{
-		"label": "Vineyard",
+		"label": "정원 · 개화기",
 		"href": "#vineyard",
 		"page": "vineyard"
 	},
 	{
-		"label": "Wines",
-		"href": "#work",
-		"page": "projects"
-	},
-	{
-		"label": "Visit",
+		"label": "관람 체험",
 		"href": "#visit",
 		"page": "visit"
 	},
 	{
-		"label": "Book a visit",
+		"label": "예약 · 문의",
 		"href": "#contact",
 		"page": "contact"
+	},
+	{
+		"label": "프로젝트 사례",
+		"href": "#work",
+		"page": "projects"
 	}
 ];
 var hero$1 = {
-	"eyebrow": "Hillside vineyard · Wisteria pergola",
-	"logo": "Lilac Arbor",
-	"display": "Hung with light.",
-	"cap": ["Wine and wisteria on the hill.", "Open for long summer nights."],
-	"visitLabel": "Plan your visit",
-	"title": ["Where the wisteria hangs", "Lilac Arbor"],
-	"description": "In June the racemes drop from the wooden pergola and leave a clear path down the slope; the last light catches the leaves and the cellar door stays open. Lilac Arbor is a fictional brand — the flowers, the light and the wine are placeholder material for this demo.",
-	"primary": "Book a visit",
-	"secondary": "See the wines",
+	"eyebrow": "문화관광 · 원예 · 등꽃 터널",
+	"logo": "Wisteria",
+	"display": "Draped in light.",
+	"cap": ["숨 쉬는 등꽃 터널은, 수령 수백 년의 오래된 덩굴에서 시작됩니다.", "재배 · 디자인 · 문화관광 — 등나무를 도시의 삶으로 다시 데려옵니다."],
+	"visitLabel": "개화기 예약",
+	"title": ["늘어져 빛이 되다", "Draped in light"],
+	"description": "등나무 정원은 수령 수백 년의 오래된 덩굴을 중심에 둔 문화관광·원예 공간입니다. 산야에서 되찾아온 오래된 그루, 직접 세운 긴 회랑, 3년간 뿌리를 기른 뒤 처음 맞이한 개화까지—꽃송이들이 머리 위로 쏟아지고, 바람이 불면 회랑 전체가 바다처럼 출렁입니다.",
+	"primary": "개화기 예약",
+	"secondary": "정원 둘러보기",
 	"image": "images/canopy-poster.svg",
-	"imageAlt": "Night illustration of a wisteria pergola over a hillside vineyard (demo artwork)",
-	"caption": "Racemes hang like a corridor; the light waits at the end.",
-	"scrollHint": "Scroll to walk the pergola",
-	"soundLabel": "Toggle ambient sound"
+	"imageAlt": "등꽃 터널의 밤 풍경 일러스트 (데모 소재)",
+	"caption": "꽃송이들이 늘어 회랑을 이루고, 빛은 그 끝에서 당신을 기다립니다.",
+	"scrollHint": "스크롤로 거닐기",
+	"soundLabel": "배경 소리 전환",
+	"loading": "등꽃 터널이 피어나는 중"
 };
 var services$1 = {
-	"eyebrow": "01 / Slopes and parcels",
-	"title": "Every slope keeps\nits own temper.",
-	"intro": "Aspect, pitch and soil depth are written down at every harvest. The parcels below are demo records.",
+	"eyebrow": "01 / 등나무 비즈니스",
+	"title": "한 그루의 오래된 덩굴에서\n보랏빛 꽃바다까지.",
+	"intro": "등나무의 전 생애주기에 걸쳐 재배, 디자인, 문화관광 운영, 장기 관리를 제공합니다. 아래는 데모용 서비스 영역입니다.",
 	"items": [
 		{
-			"id": "west-slope",
-			"title": "West slope (sample)",
-			"description": "The longest afternoon light on the property; it ripens fast and gives direct aromatics for the fresher white.",
+			"id": "vine-cultivation",
+			"title": "노목 재배 (예시)",
+			"description": "산야에서 되찾아온 수령 100년의 등나무 노목을 묘목 기지에서 활착·수형·순화하여, 이식이 가능한 우산형 꽃 수관(화개)의 노목으로 점차 길러냅니다.",
 			"tags": [
-				"gravel topsoil",
-				"afternoon sun",
-				"sample"
+				"노목 순화",
+				"3년간 뿌리 기르기",
+				"예시"
 			]
 		},
 		{
-			"id": "terrace",
-			"title": "Stone terraces (sample)",
-			"description": "Three steps cut into an old retaining wall. Night wind comes up the valley and keeps acidity intact.",
+			"id": "garden-design",
+			"title": "가든 디자인 (예시)",
+			"description": "마당, 옥상, 회랑 또는 외벽 공간에 맞춰 등나무 넝쿨 계획과 화가(花架) 구조를 맞춤 설계하고, 미관·하중·후기 관리를 함께 고려합니다.",
 			"tags": [
-				"three steps",
-				"night breeze",
-				"sample"
+				"공간 계획",
+				"구조 안전",
+				"예시"
 			]
 		},
 		{
-			"id": "pergola",
-			"title": "Pergola strip (sample)",
-			"description": "A narrow band under the wisteria corridor, dappled with shade, picked a few days later than the rest and kept for rosé.",
+			"id": "flower-tourism",
+			"title": "개화기 문화관광 (예시)",
+			"description": "만개 시기에 맞춰 정원 개방, 야간 조명 투어, 테마 마켓, 안내 동선을 기획해 등꽃 터널을 목적지형 관광 체험으로 만듭니다.",
 			"tags": [
-				"trellis shade",
-				"late pick",
-				"sample"
+				"만개 운영",
+				"테마 해설 투어",
+				"예시"
+			]
+		},
+		{
+			"id": "maintenance",
+			"title": "원예 관리 (예시)",
+			"description": "등나무의 사계절 전정, 시비, 병해충 방제, 지주 보수를 제공해 덩굴을 건강하게 유지하고 꽃량을 안정시키며 관상 수명을 늘립니다.",
+			"tags": [
+				"사계절 관리",
+				"꽃량 보장",
+				"예시"
+			]
+		},
+		{
+			"id": "cultural-products",
+			"title": "등나무 문화상품 (예시)",
+			"description": "등나무에서 영감을 받아 플라워 설치, 프리저브드 제품, 테마 다도(茶席), 시각 콘텐츠를 개발해 등나무를 일상과 도시 공간으로 옮깁니다.",
+			"tags": [
+				"플라워 설치",
+				"콘텐츠 제작",
+				"예시"
 			]
 		}
 	]
 };
 var work$1 = {
-	"eyebrow": "02 / Current wines",
-	"title": "From the pergola\nto the glass.",
-	"intro": "The wines below are fictional demo records used to show the collection and detail pages. They do not represent real vintages, volumes, prices or sales.",
-	"allLabel": "All",
-	"pageTitle": "Wines",
+	"eyebrow": "02 / 프로젝트 사례",
+	"title": "화가에서\n꽃바다로의 실천.",
+	"intro": "아래는 가상 데모 사례로, 프로젝트 목록 페이지와 상세 페이지의 구조를 보여주기 위한 것이며 실제 프로젝트·데이터·협업을 나타내지 않습니다.",
+	"allLabel": "전체",
+	"pageTitle": "프로젝트 사례",
 	"items": [
 		{
-			"id": "canopy-white",
-			"name": "Canopy White",
-			"category": "White",
-			"summary": "Chardonnay-led, with the cool of the slope early in the morning and a note of white blossom.",
-			"image": "images/wine-canopy-white.svg",
-			"imageAlt": "Canopy White · sample label artwork",
-			"detail": "Demo wine: built for freshness rather than oak. Fermentation runs cool and the wine is bottled unfiltered so a hint of the hillside stays in the glass. Replace with the real blend, winemaking and ageing.",
+			"id": "urban-pergola",
+			"name": "도시 등꽃 터널",
+			"category": "공공 공간",
+			"summary": "도시 공원 안에 120m 길이의 등꽃 터널을 조성해, 세 계절에는 꽃을, 네 계절에는 풍경을 담습니다.",
+			"image": "images/project-urban.jpg",
+			"imageAlt": "도시 등꽃 터널 (스톡 사진)",
+			"detail": "데모 프로젝트: 기존 산책로 위에 경량 강구조를 설계하고 다화성 등나무와 일본 등나무를 혼식하여, 3년 후 형태가 잡히면 봄철 꽃송이 덮는 비율이 85%에 달합니다. 실제 프로젝트에서는 실제 길이, 품종, 활착 데이터를 채워 넣으세요.",
 			"deliverables": [
-				"Two current whites (sample)",
-				"A seat under the pergola",
-				"25-minute estate walk (sample)"
+				"터널 구조 계획",
+				"넝쿨 유인 및 전정 안내",
+				"3년 관리 계획 (예시)"
 			],
-			"vintage": "2023 (sample)",
-			"region": "West slope and terraces (sample)",
+			"vintage": "2023 (예시)",
+			"region": "도시 공원 (예시)",
 			"notes": [
-				"Green apple, white flower, wet slate (sample)",
-				"Crisp acidity, short finish (sample)",
-				"Serve at 10–12°C (sample)"
+				"강구조 + 방부목 (예시)",
+				"다화성 등나무 · 일본 등나무 혼식 (예시)",
+				"봄 만개 · 여름 짙은 그늘 (예시)"
 			]
 		},
 		{
-			"id": "canopy-red",
-			"name": "Hillside Red",
-			"category": "Red",
-			"summary": "Pinot Noir: light, with dried petals and a trace of spice.",
-			"image": "images/wine-canopy-red.svg",
-			"imageAlt": "Hillside Red · sample label artwork",
-			"detail": "Demo wine: a low whole-bunch ratio and a short maceration, aiming for clarity of colour and aroma rather than depth. Only neutral old barrels are used so the fruit stays in front.",
+			"id": "private-courtyard",
+			"name": "개인 마당의 등나무",
+			"category": "마당 정원",
+			"summary": "단독 주택의 입구 화가와 마당 등나무 경관을 설계해 아늑한 감상 공간을 만듭니다.",
+			"image": "images/project-courtyard.jpg",
+			"imageAlt": "하얀 담장의 등나무 (스톡 사진)",
+			"detail": "데모 프로젝트: 마당의 담장을 넝쿨 면으로 활용하고 소형 화가를 더해, 왜성 등나무 품종을 선별해 4m 이내로 크기를 제어합니다. 실제 프로젝트로 교체할 때는 실제 품종·면적·수형을 입력하세요.",
 			"deliverables": [
-				"Two current reds (sample)",
-				"Cellar room walkthrough",
-				"Bread and cheese (sample)"
+				"마당 등나무 설계안",
+				"묘목 공급 및 식재",
+				"첫해 관리 안내 (예시)"
 			],
-			"vintage": "2021 (sample)",
-			"region": "Stone terraces (sample)",
+			"vintage": "2024 (예시)",
+			"region": "개인 마당 (예시)",
 			"notes": [
-				"Cherry, dried rose, orange peel (sample)",
-				"Fine tannin, medium body (sample)",
-				"Slight chill helps (sample)"
+				"왜성 등나무 · 수형 제어 (예시)",
+				"담장 넝쿨 + 화가 조합 (예시)",
+				"개화기 4–5월 (예시)"
 			]
 		},
 		{
-			"id": "long-night-rose",
-			"name": "Long Night Rosé",
-			"category": "Rosé",
-			"summary": "A small late pick from the pergola strip — the glass for a summer evening.",
-			"image": "images/wine-long-night-rose.svg",
-			"imageAlt": "Long Night Rosé · sample label artwork",
-			"detail": "Demo wine: direct press, cool fermentation, bright pink. The site never states volumes because the figures are fictional; a real record needs annual production and release details.",
+			"id": "flower-valley",
+			"name": "문화관광 꽃골짜기",
+			"category": "문화관광 운영",
+			"summary": "계곡 관광지에 천 그루의 등나무 골짜기를 만들어, 개화기 관광을 핵심으로 하는 목적지로 운영합니다.",
+			"image": "images/project-valley.jpg",
+			"imageAlt": "늘어진 등꽃 골짜기 (스톡 사진)",
+			"detail": "데모 프로젝트: 폐경된 다랑이 지형을 활용해 구역별로 등나무 꽃바다를 심고, 산책로·전망대·임시 마켓 공간을 곁들입니다. 생산량은 가상 데이터이므로 페이지 어디에도 수확량으로 표기하지 않습니다.",
 			"deliverables": [
-				"A glass and a walk of the corridor",
-				"Evening session, 8 people (sample)",
-				"Non-alcoholic option (sample)"
+				"꽃골짜기 종합 계획",
+				"개화기 행사 기획 (예시)",
+				"부대 인프라 제안"
 			],
-			"vintage": "2023 (sample)",
-			"region": "Pergola strip (sample)",
-			"notes": ["Strawberry, watermelon rind, blossom (sample)", "Light and easy (sample)"]
+			"vintage": "2022 (예시)",
+			"region": "계곡 관광지 (예시)",
+			"notes": [
+				"천 그루 등나무 연접 식재 (예시)",
+				"개화기 투어 + 야간관람 (예시)",
+				"연간 방문객 예상 5만 명 (예시)"
+			]
 		},
 		{
-			"id": "lilac-sparkling",
-			"name": "Lilac Sparkling",
-			"category": "Sparkling",
-			"summary": "Base wine takes its second fermentation in the bottle and opens the visit.",
-			"image": "images/wine-lilac-sparkling.svg",
-			"imageAlt": "Lilac Sparkling · sample label artwork",
-			"detail": "Demo wine: dosage and ageing months are left out on purpose. A real product record should add disgorgement date, residual sugar range and storage advice.",
+			"id": "art-installation",
+			"name": "등나무 예술 설치",
+			"category": "예술 설치",
+			"summary": "살아 있는 등나무와 금속 조각을 결합해, 자라나는 공공 아트워크를 만듭니다.",
+			"image": "images/project-installation.jpg",
+			"imageAlt": "등나무 예술 꽃목걸이 (스톡 사진)",
+			"detail": "데모 프로젝트: 스테인리스 골격으로 폭포 형태를 구현하고 등나무가 구조를 따라 자라게 유도해, 시간이 흐를수록 작품 자체가 변합니다. 실제 협업에서는 작가·크기·생육 관리를 보완해야 합니다.",
 			"deliverables": [
-				"First glass on arrival (sample)",
-				"Pergola path tour",
-				"15-minute winemaking note (sample)"
+				"설치 구조 설계",
+				"등나무 식재 및 유인 계획",
+				"연간 유지 계획 (예시)"
 			],
-			"vintage": "Non-vintage (sample)",
-			"region": "Mixed lots (sample)",
-			"notes": ["Citrus peel, yeast bread (sample)", "Fine bubbles (sample)"]
+			"vintage": "2024 (예시)",
+			"region": "상업 광장 (예시)",
+			"notes": [
+				"스테인리스 골격 + 산 등나무 (예시)",
+				"사계절 외관 변화 (예시)",
+				"조명 연계 야간 감상 (예시)"
+			]
 		},
 		{
-			"id": "pergola-dessert",
-			"name": "Pergola Late Harvest",
-			"category": "Late harvest",
-			"summary": "The fruit left on the vine under the trellis for the last few weeks of the year.",
-			"image": "images/wine-pergola-dessert.svg",
-			"imageAlt": "Pergola Late Harvest · sample label artwork",
-			"detail": "Demo wine: tiny yields that depend on the weather, so no vintage or release date is promised here. A real entry needs sugar levels, how fermentation stopped and ageing.",
+			"id": "vertical-garden",
+			"name": "옥상·외벽 수직 등나무",
+			"category": "수직 녹화",
+			"summary": "건물 옥상과 외벽에 수직 등나무 시스템을 만들어, 도시에 그늘과 녹음을 더합니다.",
+			"image": "images/project-vertical.jpg",
+			"imageAlt": "외벽 등꽃 커튼 (스톡 사진)",
+			"detail": "데모 프로젝트: 건물 구조 하중에 맞춰 화분조와 유인 강철망을 설계하고, 내건성이면서 뿌리가 얕은 등나무 품종을 선정해 건물 외벽의 계절별 꽃 커튼을 구현합니다.",
 			"deliverables": [
-				"One glass with a dessert pairing (sample)",
-				"Autumn walk through the parcels",
-				"Sample bottle (sample)"
+				"하중 평가 협업",
+				"수직 녹화 시스템 설계",
+				"관수 및 관리 계획 (예시)"
 			],
-			"vintage": "2022 (sample)",
-			"region": "Pergola strip (sample)",
-			"notes": ["Honey, dried apricot, tangerine peel (sample)", "Sweet but held by acidity (sample)"]
+			"vintage": "2025 (예시)",
+			"region": "도시 건물 (예시)",
+			"notes": [
+				"화분조 + 강철 유인 (예시)",
+				"내건성 등나무 품계 (예시)",
+				"여름 차양·에너지 절약 (예시)"
+			]
 		}
 	]
 };
 var process$1 = {
-	"eyebrow": "03 / How booking works",
-	"title": "Four steps to a visit.",
+	"eyebrow": "03 / 한 그루에서 바다까지",
+	"title": "여섯 단계로, 등나무를 숲처럼 피웁니다.",
 	"items": [
 		{
-			"title": "Tell us when",
-			"description": "Write with the date, the number of people, and whether you want to see the flowers."
+			"title": "품종 선택·육묘",
+			"description": "현장 여건에 따라 등나무 품종을 선택하고, 산야에서 되찾거나 기지에서 육묘해 종원의 순수성과 묘목의 건전함을 확보합니다."
 		},
 		{
-			"title": "We confirm",
-			"description": "Sessions depend on who is on site that day (this demo never replies)."
+			"title": "지가 설치·넝쿨 유인",
+			"description": "화가 구조를 설계·설치하고 초기 식재와 유인을 마쳐, 주요 덩굴이 예정된 방향으로 타올라 자라게 합니다."
 		},
 		{
-			"title": "Walk the slope",
-			"description": "Start at the pergola entrance, pass the three sample parcels, end at the old store."
+			"title": "덩굴 육성·수형",
+			"description": "지속적인 전정과 유인 결속으로 우산형 또는 회랑형 수관 골격을 기르고, 안정된 화가 덮임 형태를 만듭니다."
 		},
 		{
-			"title": "Sit down and drink",
-			"description": "A glass at the far end of the corridor; the rest of the time belongs to the sunset."
+			"title": "유화·양화",
+			"description": "과학적인 수분·시비 관리로 질소·인·칼륨 비율을 조절하고, 전정으로 개화를 촉진해 꽃송이 밀도와 개화기를 안정시킵니다."
+		},
+		{
+			"title": "만개 운영",
+			"description": "개화기 개방 계획을 세우고 안내·촬영·마켓 등 부대 행사를 배정해, 만개 시기를 문화관광 체험으로 전환합니다."
+		},
+		{
+			"title": "장기 관리",
+			"description": "개화 후 전정, 겨울 정원 정비, 병해충 방제와 토양 개량으로 이듬해 꽃량이 줄지 않고 덩굴이 건강하도록 돕습니다."
 		}
 	]
 };
 var about$1 = {
-	"eyebrow": "04 / The estate",
-	"title": "The pergola came\nbefore the winery.",
-	"description": "Lilac Arbor is a fictional demo brand: an old stone path covered in wisteria, a small hillside vineyard, and a store converted into a tasting room. Wine tastes like a specific place, so this site talks about the slope and the flowers first.",
+	"eyebrow": "04 / 정원 이야기",
+	"title": "먼저 오래된 덩굴이 있어야,\n정원이 있습니다.",
+	"description": "등나무 정원은 가상의 데모 브랜드입니다. 산야에서 되찾아온 수령 100년의 노목에서 출발해 첫 회랑을 세우고, 3년간 뿌리를 길러 처음 개화를 맞았며, 점차 걸어서 거닐 수 있는 등꽃 바다로 확장해 왔습니다. 우리는 하나의 회랑이 공간의 결을 바꿀 수 있다고 믿기에, 모든 것을 덩굴에서 시작합니다.",
 	"principles": [
-		"Look after the land before talking about style",
-		"Say what is uncertain; invent no awards or figures",
-		"A visit is a walk, not a performance"
+		"먼저 덩굴을 돌보고, 그 다음 꽃을 말하자",
+		"데이터는 사실대로 표기하고, 영예와 규모를 지어내지 않는다",
+		"정원을 열어 사람들이 들어오게 하지, 울타리 너머로 보게 하지 않는다"
 	]
 };
 var story$1 = {
-	"pageTitle": "Estate story",
-	"eyebrow": "OUR STORY · demo brand",
-	"lead": "Lilac Arbor did not become an estate overnight. It began as an old stone path furred with wisteria, then came the first vines on the slope, and only after that a bottle we were willing to hand you.",
-	"paragraphs": [
-		"At first this was just a hillside growing other crops. The idea to plant vines came from something small — the grapes under the wisteria ripened later than anywhere else and tasted clearer. So we did not rush to rows: we set aside a single test plot beside the corridor, only to learn which vines the slope actually wanted.",
-		"The first real harvest came after the test plot proved itself. There was barely any fruit, so we borrowed a friend's small press and a few old barrels, turned the grapes into wine, and for the first time tasted the slope speak for itself — slow, tight, with a shadow of wisteria.",
-		"The stone store was converted later. Its thick walls hold their temperature, so nothing needs cooling in summer; we kept a few barrels ageing inside and built a long tasting table from replaced trellis timber, the old screw holes still in the top.",
-		"Only after that did it grow. The test plot became several small parcels; volumes stayed low; we opened bookable visits so people willing to climb the slope could walk the arch and sit down to a glass. We never turned it into a polished line — grown slowly, made in small quantity, explained plainly. That is the whole story of how Lilac Arbor developed."
-	],
+	"pageTitle": "정원 이야기",
+	"eyebrow": "OUR STORY · 데모 브랜드",
+	"lead": "등나무 정원은 하룻밤에 지어지지 않았습니다. 산야의 등나무 씨앗 하나에서 시작해 지가 설치·넝쿨 유인, 3년간의 뿌리 기르기를 거쳐 첫 개화, 꽃바다에 이르렀고, 오늘날 도시로 뻗어 나가고 있습니다.",
 	"timeline": [
 		{
-			"year": "2014",
-			"title": "The stone path and the first wisteria",
-			"description": "Sample year: the slope path is cleared and the old wisteria kept — the story starts with this arch."
+			"year": "2015",
+			"title": "씨앗 하나: 산야에서 되찾은 노목",
+			"description": "예시 연도: 산지에서 등나무 노목을 옮겨와 경사지에 육묘 기지를 내고, 순화와 뿌리 기르기를 시작했습니다.",
+			"image": "images/story-act1.jpg",
+			"imageAlt": "등꽃 송이 클로즈업 (스톡 사진)"
 		},
 		{
-			"year": "2016",
-			"title": "The slope turns to vines: first test plot",
-			"description": "A few rows are planted beside the corridor to watch how the site ripens — not winemaking yet."
-		},
-		{
-			"year": "2018",
-			"title": "The first real harvest",
-			"description": "The test plot bears fruit. There is barely enough, so we borrow a friend's press and old barrels to make wine for the first time."
+			"year": "2017",
+			"title": "가지·넝쿨 유인: 첫 회랑",
+			"description": "현지의 목재로 12m 등꽃 터널을 세우고 주요 덩굴을 지가에 올려 초기 유인을 마쳐, 수형의 기초를 닦았습니다.",
+			"image": "images/story-act2.jpg",
+			"imageAlt": "노목 넝쿨을 지가에 유인 (스톡 사진)"
 		},
 		{
 			"year": "2020",
-			"title": "The store becomes a tasting room",
-			"description": "Walls reinforced, a window cut, barrels left to age, one long table built, and friends begin to visit."
+			"title": "덩굴 수형: 3년간의 전정과 뿌리 기르기",
+			"description": "3년 연속 겨울 전정과 결속을 거쳐 노목이 우산형 꽃 수관 골격을 이루고, 뿌리가 안정되어 지가를 뒤덮었습니다.",
+			"image": "images/story-act4.jpg",
+			"imageAlt": "회랑 구조 형태 완성 (스톡 사진)"
+		},
+		{
+			"year": "2021",
+			"title": "첫 개화: 터널의 실루엣",
+			"description": "노목이 처음 피워 열 대여섯 송이가 터널 아래로 늘었습니다—수량은 적었지만 방향을 확인했고, 등나무 정원은 처음 형태를 갖추었습니다.",
+			"image": "images/story-act3.jpg",
+			"imageAlt": "첫 개화의 늘어진 꽃송이 (스톡 사진)"
 		},
 		{
 			"year": "2023",
-			"title": "First small releases",
-			"description": "The slope and the pergola are bottled and labelled — the first time we pour for others, not just ourselves."
+			"title": "꽃이 바다가 되다: 정원 확장",
+			"description": "육묘 기지가 천 그루 규모로 확장되고, 정원은 하나의 회랑에서 걸어서 거닐 수 있는 등꽃 바다로 넓어져 방문객을 맞기 시작했습니다.",
+			"image": "images/story-kawachi.jpg",
+			"imageAlt": "꽃바다 터널 만개 (스톡 사진)"
 		},
 		{
 			"year": "2025",
-			"title": "Bookable visits open",
-			"description": "The test plot grows into a few parcels and a visit route follows the arch; volumes stay small, but it is finally an estate."
+			"title": "도시로: 디자인과 운영을 전하다",
+			"description": "등나무 정원은 가든 디자인과 문화관광 운영을 외부를 위해 전하기 시작하고, 등나무를 도시의 마당·옥상·공공 공간으로 들입니다.",
+			"image": "images/project-urban.jpg",
+			"imageAlt": "도시에서 꽃 아래 거니는 사람들 (스톡 사진)"
 		}
 	],
-	"quote": "During the weeks the wisteria is in flower, nobody on the slope needs to talk; the rest of the year we spend folding that quiet into the wine.",
-	"signature": "— fictional founder, demo quotation"
+	"quote": "등나무가 피는 몇 주간, 회랑 아래에서는 말이 필요 없습니다. 바람이 지나면 보랏빛 전부가 살며시 흔들리니, 마치 바다가 숨을 쉬는 듯합니다.",
+	"signature": "—— 가상 창업자의 데모 어록",
+	"hero": {
+		"image": "images/story-hero.jpg",
+		"imageAlt": "등꽃 터널 입구 산책로 (스톡 사진)"
+	},
+	"acts": [
+		{
+			"image": "images/story-act2.jpg",
+			"imageAlt": "등나무 노목이 지가에 오르는 모습 (스톡 사진)",
+			"title": "노목 한 그루, 낯선 흙에 뿌리를 박다",
+			"body": "처음에는 그저 산에서 옮겨온 노목 한 그루였습니다—굵고 거친 뿌리, 비틀린 가지, 피울 기미는 보이지 않았죠. 우리는 가장 간단한 지가를 만들고 첫해 물을 주며, 낯선 흙에 천천히 뿌리내리기를 기다렸습니다."
+		},
+		{
+			"image": "images/story-act4.jpg",
+			"imageAlt": "등나무 회랑 산책로 (스톡 사진)",
+			"title": "12m 회랑, 전정을 배우다",
+			"body": "둘째 해, 지가는 12m 길이의 회랑으로 바뀌었고 노목의 주요 덩굴이 마침내 끝까지 닿았습니다. 우리는 전정을 배우기 시작했습니다: 골격이 될 옆가지는 남기고, 도장지(세러지)는 잘라 꽃눈을 촉진하는 일이었죠. 이 손길은 셋째 해 첫 개화 이후에야 비로소 진짜로 배웠습니다."
+		},
+		{
+			"image": "images/story-act3.jpg",
+			"imageAlt": "늘어진 등꽃 송이 클로즈업 (스톡 사진)",
+			"title": "첫 개화, 회랑 아래서 고개를 들다",
+			"body": "첫 개화는 열 대여섯 송이에 불과해, 드문드문 머리 위에 걸렸습니다. 그러나 회랑 아래 서서 고개를 든 그 순간, 우리는 이 일이 계속할 가치가 있음을 알았습니다. 노목은 되살아났고, 회랑은 그림자를 얻었습니다."
+		},
+		{
+			"image": "images/project-urban.jpg",
+			"imageAlt": "꽃 아래 관람하는 사람들 (스톡 사진)",
+			"title": "꽃이 바다가 되어, 도시로 향하다",
+			"body": "이후는 확장이었습니다: 육묘 기지에 새 묘목이 수천 그루 늘고, 정원은 12m 회랑에서 수백 미터 꽃골짜기로 뻗어 나갔습니다. 우리는 꽃을 보러 오는 이를 맞기 시작하고, 등나무를 도시의 마당·옥상·공원으로 데려가기 시작했습니다—등나무가 더 이상 산야에서만 자라지 않도록요."
+		}
+	],
+	"quoteBg": {
+		"image": "images/story-act1.jpg",
+		"imageAlt": "부드러운 빛의 등꽃 송이 (스톡 사진)"
+	}
 };
 var vineyard$1 = {
-	"pageTitle": "Vineyard",
-	"eyebrow": "01 / Vineyard",
-	"title": "Slope, stone wall\nand a wisteria corridor.",
-	"intro": "The figures below are placeholders that show what a vineyard page can hold; they are not real appellation data.",
+	"pageTitle": "정원과 개화기",
+	"eyebrow": "01 / 정원과 개화기",
+	"title": "구역, 개화기\n그리고 등나무 아카이브.",
+	"intro": "아래 수치는 데모 자리표시자로, 정원 페이지가 담을 수 있는 내용을 설명하기 위한 것이며 실제 경영 지표를 나타내지 않습니다.",
 	"facts": [
 		{
-			"label": "Altitude",
-			"value": "380 m (sample)"
+			"label": "면적",
+			"value": "예시 45무(畝)"
 		},
 		{
-			"label": "Aspect",
-			"value": "Gentle south slope (sample)"
+			"label": "노목 수",
+			"value": "예시 120그루"
 		},
 		{
-			"label": "Soil",
-			"value": "Gravel · limestone (sample)"
+			"label": "회랑 총연장",
+			"value": "예시 680m"
 		},
 		{
-			"label": "Planted area",
-			"value": "12 ha (sample)"
+			"label": "연 방문객",
+			"value": "예시 8만 명 (가상)"
 		},
 		{
-			"label": "Main varieties",
-			"value": "Chardonnay · Pinot Noir (sample)"
+			"label": "만개 시기",
+			"value": "4월 – 5월 (예시)"
 		},
 		{
-			"label": "Wisteria corridor",
-			"value": "120 m (sample)"
+			"label": "두 번째 개화",
+			"value": "8월 – 9월 (소량 재개화)"
 		}
 	],
 	"terraces": [
 		{
-			"title": "Coming up from the valley",
-			"description": "The pitch eases then steepens; wind enters from the valley mouth and nights cool down fast, which is why the whites keep their acidity."
+			"title": "노목 구역",
+			"description": "정원의 핵심 보호 구역으로, 수령 100년 이상의 노목이 여기서 뿌리를 기르고 세를 회복하며, 인원을 제한해 관상과 연구를 위주로 합니다."
 		},
 		{
-			"title": "What the old wall does",
-			"description": "The wall stores heat by day and gives it back at night; the row against it is always a few days early."
+			"title": "회랑 구역",
+			"description": "600m가 넘는 등꽃 터널이 정원을 구불구불 가로지르며, 주된 감상 산책로이자 촬영 명소로, 만개 시 꽃송이 덮임이 90%에 달할 수 있습니다."
 		},
 		{
-			"title": "Wisteria and vines",
-			"description": "The vines never climb the wisteria. There is a narrow ventilated strip in between — the one rule on this site that is fixed."
-		}
-	]
-};
-var visit$1 = {
-	"pageTitle": "Visits and tastings",
-	"eyebrow": "02 / Visit",
-	"title": "Come when\nthe flowers are out.",
-	"intro": "The experiences below are fictional samples used to demonstrate the content structure; prices, capacity and dates are deliberately not configured.",
-	"note": "Demo note: this static site has no booking or form backend, so nothing is submitted, stored or sent.",
-	"experiences": [
-		{
-			"id": "canopy-tasting",
-			"title": "Pergola tasting (sample)",
-			"duration": "About 90 minutes (sample)",
-			"description": "Start under the wisteria, walk the three sample parcels, and finish at the far end of the corridor with a current wine.",
-			"includes": [
-				"Slope walk with notes",
-				"Two current wines (sample)",
-				"Non-alcoholic option (sample)"
-			]
+			"title": "꽃골짜기 구역",
+			"description": "지형을 활용해 만든 하강식 골짜기로, 다품종 혼식으로 관상 기간을 늘렸으며 산책과 가족 활동에 적합합니다."
 		},
 		{
-			"id": "harvest-walk",
-			"title": "Harvest walk (sample)",
-			"duration": "About 2 hours (sample)",
-			"description": "Follow a picking morning: weighing at dawn, sorting, then a simple meal in the store.",
-			"includes": [
-				"Harvest floor, weather permitting",
-				"Sorting table",
-				"Simple meal (sample)"
-			]
-		},
-		{
-			"id": "night-dinner",
-			"title": "Long table dinner (sample)",
-			"duration": "Evening (sample)",
-			"description": "The table is set under the pergola; four courses, four glasses, paced by the light. Capacity and dates are placeholders.",
-			"includes": [
-				"Four courses (sample)",
-				"Four glasses (sample)",
-				"Up to 12 guests (sample)"
-			]
-		}
-	]
-};
-var booking$1 = {
-	"pageTitle": "Contact and booking",
-	"eyebrow": "04 / Contact and booking",
-	"title": "Visits and booking",
-	"description": "Visits are arranged in advance. The address, phone number and email below are obvious placeholders.",
-	"addressLabel": "Address (sample)",
-	"phoneLabel": "Phone (sample)",
-	"hoursLabel": "Opening hours (sample)",
-	"hours": [
-		{
-			"label": "Wednesday – Sunday",
-			"value": "11:00 – 19:00 (sample)"
-		},
-		{
-			"label": "Monday · Tuesday",
-			"value": "Closed (sample)"
-		},
-		{
-			"label": "June flowering",
-			"value": "Extra weekend sessions (sample)"
+			"title": "육묘 구역",
+			"description": "등나무 묘목 육성과 순화 기지로, 외부 묘목 공급과 원예 교육 기능을 담당하며, 일반에 공개하지 않습니다."
 		}
 	],
-	"note": "This is a demo page: contact details are placeholders and do not form a real booking channel or business promise."
+	"hero": {
+		"image": "images/vineyard-hero.jpg",
+		"imageAlt": "등나무가 양옆을 에운 오솔길 (스톡 사진)"
+	}
+};
+var visit$1 = {
+	"pageTitle": "관람 체험",
+	"eyebrow": "02 / 관람 체험",
+	"title": "꽃이 필 때\n안으로 들어오세요.",
+	"intro": "아래 체험은 가상 예시로 콘텐츠 구조를 시연하기 위한 것이며, 가격·정원·일정은 모두 설정되지 않았습니다.",
+	"note": "데모 안내: 본 사이트에는 예약이나 폼 백엔드가 없어, 클릭해도 어떤 정보도 제출·저장·전송되지 않습니다.",
+	"experiences": [
+		{
+			"id": "flower-tour",
+			"title": "개화기 투어 (예시)",
+			"duration": "약 90분 (예시)",
+			"description": "원예사의 인솔로 회랑 구역과 꽃골짜기 구역을 거닐며, 등나무 품종 식별·생육 습성·개화기 관리 지식을 해설합니다.",
+			"includes": [
+				"전문 원예 해설",
+				"등나무 품종 안내 소책자",
+				"촬영 스팟 추천"
+			],
+			"image": "images/visit-hero.jpg",
+			"imageAlt": "개화기 투어 산책로 (스톡 사진)"
+		},
+		{
+			"id": "night-wisteria",
+			"title": "등나무 야간관람 (예시)",
+			"duration": "저녁부터 야간 (예시)",
+			"description": "회랑에 조명이 켜지면 등나무는 빛 아래 또 다른 얼굴을 드러냅니다. 야간 투어는 배경 음악과 꽃 조형 라이팅과 어우러집니다.",
+			"includes": [
+				"조명 회랑 산책",
+				"야간 해설",
+				"한정 음료 (예시)"
+			],
+			"image": "images/story-kawachi.jpg",
+			"imageAlt": "등나무 꽃바다 야간관람 (스톡 사진)"
+		},
+		{
+			"id": "family-garden",
+			"title": "가족 원예 교실 (예시)",
+			"duration": "약 2시간 (예시)",
+			"description": "아이와 함께 등나무 꺾꽂이·분갈이·식물 인지를 체험하고, 육묘 구역에서 직접 작은 등나무 한 그루를 심어 집으로 가져갑니다.",
+			"includes": [
+				"꺾꽂이 체험 키트",
+				"원예 지도사의 안내",
+				"등나무 묘목 한 분 증정 (예시)"
+			],
+			"image": "images/story-act2.jpg",
+			"imageAlt": "가족 원예 넝쿨 유인 (스톡 사진)"
+		},
+		{
+			"id": "photo-experience",
+			"title": "포토 스팟 (예시)",
+			"duration": "자유 관람 (예시)",
+			"description": "만개 시기에 여러 추천 스팟과 포토존을 마련하고, 삼각대 대여와 전문 사진가의 동행 촬영 서비스(예약 필요)를 제공합니다.",
+			"includes": [
+				"추천 스팟 안내도",
+				"삼각대 대여 (예시)",
+				"동행 촬영 서비스 (별도 요금)"
+			],
+			"image": "images/story-act3.jpg",
+			"imageAlt": "꽃 아래 촬영 스팟 (스톡 사진)"
+		},
+		{
+			"id": "wisteria-tea",
+			"title": "등나무 다석(茶席) (예시)",
+			"duration": "약 60분 (예시)",
+			"description": "회랑 끝에 중화식 다석을 마련하고, 등나무에서 영감받은 꽃차와 계절 다과를 곁들여 느린 시간을 즐깁니다.",
+			"includes": [
+				"꽃차 시음 (예시)",
+				"제철 다과",
+				"플라워 소품 (예시)"
+			],
+			"image": "images/story-act1.jpg",
+			"imageAlt": "등나무 다석의 꽃송이 (스톡 사진)"
+		}
+	],
+	"hero": {
+		"image": "images/visit-hero.jpg",
+		"imageAlt": "등나무 지가 산책로 (스톡 사진)"
+	}
+};
+var booking$1 = {
+	"pageTitle": "개화기 예약",
+	"eyebrow": "05 / 개화기 예약",
+	"title": "꽃놀이 예약",
+	"description": "개화기 개방은 사전 예약이 필요합니다. 아래 주소·전화·이메일은 모두 분명한 예시값입니다.",
+	"addressLabel": "주소 (예시)",
+	"phoneLabel": "전화 (예시)",
+	"hoursLabel": "예시 운영 시간",
+	"hours": [
+		{
+			"label": "만개기 (4–5월)",
+			"value": "9:00 — 21:00 (예시)"
+		},
+		{
+			"label": "평일",
+			"value": "9:00 — 17:30 (예시)"
+		},
+		{
+			"label": "월요일",
+			"value": "휴원·정원 관리 (예시)"
+		}
+	],
+	"note": "본 페이지는 데모 콘텐츠로, 연락처 정보는 모두 자리표시자이며 실제 예약 창구 혹은 경영 약속을 구성하지 않습니다. 최적 감상 시기는 통상 4월 중순부터 5월 상순이며, 구체적으로는 그해의 날씨가 기준입니다."
 };
 var faq$1 = {
-	"title": "Before you come",
+	"title": "오시기 전, 궁금하실 수 있는 것",
 	"items": [
 		{
-			"question": "Is this a real winery?",
-			"answer": "No. Lilac Arbor is a fictional brand for this demo; the wines, vintages, experiences, opening hours and contact details are all placeholders."
+			"question": "등나무를 심으면 몇 년 만에 피나요?",
+			"answer": "꺾꽂이 묘목으로는 첫 개화까지 보통 3–5년, 접목 묘목은 2–3년까지 앞당겨질 수 있습니다. 등나무 정원의 노목은 3년간 뿌리를 기른 뒤에야 처음 만개했습니다. 개화기 관리에는 인내가 필요하며, 이것이 우리가 장기 관리 서비스를 하는 이유입니다."
 		},
 		{
-			"question": "Why an animated pergola on the first screen?",
-			"answer": "The hero redraws wisteria hanging down as a WebGL point cloud: the cursor pushes blossoms aside and brightens them, scrolling moves the camera deeper into the corridor, and hovering the main button scatters the clusters and lets them re-form. If WebGL is unavailable or you prefer reduced motion, a static pergola poster is shown instead."
+			"question": "등나무 개화기는 얼마나 지속되나요?",
+			"answer": "한 송이의 개화기는 약 10–15일, 회랑 전체의 만개 감상 기간은 통상 3–4주입니다. 일부 품종은 8–9월에 소량 재개화(두 번째 꽃)하지만, 꽃량은 봄에 크게 미치지 못합니다. 정확한 만개 시기는 기후와 품종에 따라 다릅니다."
 		},
 		{
-			"question": "Can I book from the page?",
-			"answer": "No. This is a static deployment without a form backend; the site only displays an example email address and never submits, stores or sends information."
+			"question": "정원이 배리어프리인가요?",
+			"answer": "회랑 구역의 주 통로는 폭이 약 1.8m로 휠체어 다닐 수 있으며, 꽃골짜기 구역에는 일부 계단과 경사가 있어 평평한 신발을 권합니다. 야간회차의 조명은 어두운 편이라, 거동이 불편하신 분은 동반인을 모시기를 권합니다."
 		},
 		{
-			"question": "When do the flowers open?",
-			"answer": "Every flowering window, session and capacity on these pages is an example used to demonstrate content structure. A real estate would confirm those against the weather and staffing."
+			"question": "등나무 한 그루를 입양할 수 있나요?",
+			"answer": "등나무 정원은 육묘 구역에 기업 또는 가족 입양 계획(예시)을 두고 있습니다. 입양자에게는 명패, 정기 관리 보고서, 만개기 우선 관람권이 제공됩니다. 구체적 방안은 그해의 공고에 따릅니다."
+		},
+		{
+			"question": "기업 또는 마당 협업은 어떻게 시작하나요?",
+			"answer": "이메일로 부지 크기, 채광 조건, 기대 효과를 알려주시면 원예사를 파견해 현장 답사 후 설계안을 회신합니다. 마당 프로젝트는 통상 2–4주에 안을 나오고, 공공 공간 프로젝트는 1–3개월의 계획 기간이 필요합니다."
 		}
 	]
 };
 var contact$1 = {
-	"eyebrow": "LET'S MEET ON THE HILL",
-	"title": "Come when\nthe flowers are out.",
-	"description": "Write and tell us when you would like to come and how many of you there are. This demo has no booking system and the address is an example.",
-	"emailLabel": "Send an email",
-	"placeholder": "Contact email not configured",
-	"note": "This site presents the fictional brand Lilac Arbor as a demo. Wines, vintages, experiences, opening hours and contact details are placeholder examples, not real business information."
+	"eyebrow": "LET'S MEET UNDER THE VINES",
+	"title": "꽃이 필 때\n한 번 만나요.",
+	"description": "편지로 오시는 시기와 인원수를 알려주세요. 데모 사이트에는 예약 시스템이 없으며, 이메일 주소는 예시입니다.",
+	"emailLabel": "이메일로 연락",
+	"placeholder": "연락 이메일 설정 예정",
+	"note": "본 사이트는 가상 브랜드 'Wisteria 등나무 정원'의 데모 사이트로, 모든 경영 데이터·체험 항목·운영 시간·연락처는 자리표시자 예시이며 실제 경영 정보를 구성하지 않습니다."
 };
 var ui$1 = {
-	"menu": "Open menu",
-	"closeMenu": "Close menu",
-	"viewProject": "View wine",
-	"projectLabel": "Sample wine",
-	"closeProject": "Close wine detail",
-	"deliverables": "This tasting includes",
-	"skip": "Skip to main content",
-	"backTop": "Back to top",
-	"navigation": "Main navigation",
-	"categories": "Wine styles",
-	"language": "Choose language",
-	"home": "Home",
-	"allProjects": "All wines",
-	"backProjects": "Back to wines",
-	"notFound": "Wine not found",
-	"projectIntro": "About this wine",
-	"languageCurrent": "Current language",
-	"experienceDuration": "Duration",
-	"experienceIncludes": "Includes",
-	"vineyardFacts": "Vineyard at a glance",
-	"storyTimeline": "Estate timeline (sample)",
-	"demoLabel": "Demo content",
-	"wineVintage": "Vintage",
-	"wineRegion": "Parcel",
-	"wineStyle": "Style",
-	"wineNotes": "Tasting notes (sample)"
+	"menu": "메뉴 열기",
+	"closeMenu": "메뉴 닫기",
+	"viewProject": "사례 보기",
+	"projectLabel": "데모 사례",
+	"closeProject": "사례 상세 닫기",
+	"deliverables": "이 사례에 포함된 것",
+	"skip": "본문으로 건너뛰기",
+	"backTop": "맨 위로",
+	"navigation": "주요 내비게이션",
+	"categories": "사례 유형",
+	"language": "언어 선택",
+	"home": "홈",
+	"allProjects": "모든 사례 보기",
+	"backProjects": "사례 목록으로",
+	"notFound": "이 사례를 찾을 수 없습니다",
+	"projectIntro": "이 사례에 대하여",
+	"languageCurrent": "현재 언어",
+	"experienceDuration": "권장 소요 시간",
+	"experienceIncludes": "포함 항목",
+	"vineyardFacts": "정원 한눈에",
+	"storyTimeline": "정원 연표 (예시)",
+	"demoLabel": "데모 콘텐츠",
+	"wineVintage": "완성 연도",
+	"wineRegion": "프로젝트 위치",
+	"wineStyle": "유형",
+	"wineNotes": "프로젝트 설명 (예시)"
 };
 var meta$1 = {
-	"title": "Lilac Arbor 紫藤酒庄 · Hillside vineyard and wisteria pergola",
-	"description": "A fictional demo brand: the multi-page website of Lilac Arbor, with estate story, vineyard, sample wines, visits and placeholder booking details."
+	"title": "Wisteria 등나무 정원 · 문화관광 원예와 등꽃 터널",
+	"description": "가상 데모 브랜드: 등나무 정원 다페이지 공식 사이트로 정원 이야기, 등나무 비즈니스, 프로젝트 사례, 관람 체험, 개화기 예약 정보를 담습니다."
 };
-var en_US_default = {
+var ko_KR_default = {
 	brand: brand$1,
 	nav: nav$1,
 	hero: hero$1,
@@ -514,11 +1253,11 @@ var zh_CN_exports = /* @__PURE__ */ __exportAll({
 	work: () => work
 });
 var brand = {
-	"name": "紫藤酒庄",
-	"english": "LILAC ARBOR",
+	"name": "紫藤花园",
+	"english": "WISTERIA",
 	"mark": "紫",
-	"descriptor": "山坡葡萄园 · 紫藤花廊",
-	"copyright": "Lilac Arbor 紫藤酒庄（虚构演示品牌）"
+	"descriptor": "文旅 · 园艺 · 花廊",
+	"copyright": "Wisteria 紫藤花园（虚构演示品牌）"
 };
 var nav = [
 	{
@@ -527,435 +1266,564 @@ var nav = [
 		"page": "home"
 	},
 	{
-		"label": "酒庄故事",
+		"label": "花园故事",
 		"href": "#story",
 		"page": "story"
 	},
 	{
-		"label": "葡萄园",
+		"label": "园区花期",
 		"href": "#vineyard",
 		"page": "vineyard"
 	},
 	{
-		"label": "酒款",
-		"href": "#work",
-		"page": "projects"
-	},
-	{
-		"label": "参观体验",
+		"label": "园区体验",
 		"href": "#visit",
 		"page": "visit"
 	},
 	{
-		"label": "联系预订",
+		"label": "预约联系",
 		"href": "#contact",
 		"page": "contact"
+	},
+	{
+		"label": "项目案例",
+		"href": "#work",
+		"page": "projects"
 	}
 ];
 var hero = {
-	"eyebrow": "山坡葡萄园 · 紫藤花廊",
-	"logo": "Lilac Arbor",
-	"display": "Hung with light.",
-	"cap": ["山坡上的葡萄与紫藤，", "长夏夜里，酒窖常开。"],
-	"visitLabel": "规划一次到访",
-	"title": ["紫藤垂落处", "Hung with light"],
-	"description": "六月，花穗自头顶的木廊垂落，中央空出一条往坡下走的路；傍晚的叶片被最后一点光点亮，酒窖的门开着。这是一座虚构的酒庄——花、光与酒，都是留给演示的占位。",
-	"primary": "预订参观",
-	"secondary": "看看酒款",
+	"eyebrow": "文旅 · 园艺 · 花廊",
+	"logo": "Wisteria",
+	"display": "Draped in light.",
+	"cap": ["一片会呼吸的紫藤花廊，从百年老藤开始。", "培育 · 设计 · 文旅 —— 让紫藤回到城市生活。"],
+	"visitLabel": "预约花期",
+	"title": ["垂落成光", "Draped in light"],
+	"description": "紫藤花园是一座以百年老藤为核心的文旅园艺空间。从山野寻回的老桩、亲手搭建的长廊、三年养根后第一次盛放——花穗自头顶倾泻而下，风过时整条花廊像海。",
+	"primary": "预约花期",
+	"secondary": "看看园区",
 	"image": "images/canopy-poster.svg",
-	"imageAlt": "紫藤花廊与坡地葡萄园的夜色插画（演示素材）",
+	"imageAlt": "紫藤花廊夜色插画（演示素材）",
 	"caption": "花穗垂落成廊，光在尽头等你。",
-	"scrollHint": "向下滚动，穿过花廊",
-	"soundLabel": "切换环境音"
+	"scrollHint": "向下漫游",
+	"soundLabel": "切换环境音",
+	"loading": "花廊正在盛开"
 };
 var services = {
-	"eyebrow": "01 / 坡地与地块",
-	"title": "每一块坡地，\n都有自己的脾气。",
-	"intro": "朝向、坡度与土层厚度的差别，被记进每一次采收。以下为演示地块。",
+	"eyebrow": "01 / 紫藤业务体系",
+	"title": "从一株老藤到\n一片紫色花海。",
+	"intro": "围绕紫藤的全生命周期提供培育、设计、文旅运营与长期养护服务。以下为演示业务板块。",
 	"items": [
 		{
-			"id": "west-slope",
-			"title": "西坡地块（示例）",
-			"description": "午后光照最长的一片，成熟快，香气直接，用来做清爽型的白葡萄酒。",
+			"id": "vine-cultivation",
+			"title": "老藤培育（示例）",
+			"description": "从山野寻回百年紫藤老桩，在育苗基地完成定根、养冠与驯化，逐步培育出适合移植的伞状花盖老藤。",
 			"tags": [
-				"砾石表土",
-				"下午光照",
+				"老桩驯化",
+				"养根三年",
 				"示例"
 			]
 		},
 		{
-			"id": "terrace",
-			"title": "石阶地块（示例）",
-			"description": "依着老石墙改成的三层台阶，风从谷口上来，夜里凉，保留酸度。",
+			"id": "garden-design",
+			"title": "花园设计（示例）",
+			"description": "根据庭院、屋顶、长廊或立面空间，定制紫藤攀援方案与花架结构，兼顾美学、承重与后期养护需求。",
 			"tags": [
-				"三层台阶",
-				"夜风",
+				"空间规划",
+				"结构安全",
 				"示例"
 			]
 		},
 		{
-			"id": "pergola",
-			"title": "花廊地块（示例）",
-			"description": "紫藤长廊下方的窄条地，叶影斑驳，采收比别处晚几天，留作桃红。",
+			"id": "flower-tourism",
+			"title": "花期文旅（示例）",
+			"description": "围绕盛花期策划园区开放、夜游灯光、主题市集与导览线路，将紫藤花廊打造为目的地文旅体验。",
 			"tags": [
-				"藤架遮阴",
-				"晚采",
+				"盛放运营",
+				"主题导览",
+				"示例"
+			]
+		},
+		{
+			"id": "maintenance",
+			"title": "园艺养护（示例）",
+			"description": "提供紫藤四季修剪、施肥、病虫害防治与支架维护，确保藤体健康、花量稳定，延长观赏寿命。",
+			"tags": [
+				"四季管理",
+				"花量保障",
+				"示例"
+			]
+		},
+		{
+			"id": "cultural-products",
+			"title": "紫藤文创（示例）",
+			"description": "以紫藤为灵感开发花艺装置、干花制品、主题茶席与视觉内容，让紫藤走进日常与城市空间。",
+			"tags": [
+				"花艺装置",
+				"内容创作",
 				"示例"
 			]
 		}
 	]
 };
 var work = {
-	"eyebrow": "02 / 当前酒款",
-	"title": "从花廊到\n杯中的季节。",
-	"intro": "以下为虚构的演示酒款，用来展示集合页与详情页结构，不代表真实年份、产量、价格或销售。",
+	"eyebrow": "02 / 项目案例",
+	"title": "从花架到\n花海的实践。",
+	"intro": "以下为虚构演示案例，用于展示项目集合页与详情页结构，不代表真实项目、数据或合作。",
 	"allLabel": "全部",
-	"pageTitle": "酒款",
+	"pageTitle": "项目案例",
 	"items": [
 		{
-			"id": "canopy-white",
-			"name": "花廊白",
-			"category": "白葡萄酒",
-			"summary": "霞多丽为主，带一点清晨坡地的凉意与白花气息。",
-			"image": "images/wine-canopy-white.svg",
-			"imageAlt": "花廊白 · 示例酒标插画",
-			"detail": "演示酒款：以清爽为主，不强调橡木。发酵在低温下完成，装瓶前不过滤，让酒保留一点坡地的矿物感。替换为真实酒款时，请填写实际的品种比例、发酵与陈酿方式。",
+			"id": "urban-pergola",
+			"name": "城市紫藤长廊",
+			"category": "公共空间",
+			"summary": "在城市公园内搭建 120 米紫藤长廊，三季有花、四季有景。",
+			"image": "images/project-urban.jpg",
+			"imageAlt": "城市紫藤长廊（图库实拍）",
+			"detail": "演示项目：在原有步道上方设计轻型钢架，引种多花紫藤与日本紫藤混植，三年成型后春季花穗覆盖率达 85%。真实项目请补充实际长度、品种与成活数据。",
 			"deliverables": [
-				"两款当期白葡萄酒",
-				"花廊下的座位",
-				"25 分钟庄园讲解（示例）"
+				"长廊结构方案",
+				"引藤与修剪指导",
+				"三年养护计划（示例）"
 			],
 			"vintage": "2023（示例）",
-			"region": "西坡与石阶地块（示例）",
+			"region": "城市公园（示例）",
 			"notes": [
-				"青苹果、白花、湿石板（示例）",
-				"酸度清爽、收口短（示例）",
-				"适饮温度 10–12℃（示例）"
+				"钢架 + 防腐木（示例）",
+				"多花紫藤 · 日本紫藤混植（示例）",
+				"春季盛放 · 夏季浓荫（示例）"
 			]
 		},
 		{
-			"id": "canopy-red",
-			"name": "坡地红",
-			"category": "红葡萄酒",
-			"summary": "黑皮诺，轻盈、带干花瓣与一点点香料。",
-			"image": "images/wine-canopy-red.svg",
-			"imageAlt": "坡地红 · 示例酒标插画",
-			"detail": "演示酒款：整串比例不高，浸皮时间短，追求的是颜色和香气的清楚，而不是浓度。木桶只用中性旧桶，避免盖过果香。",
+			"id": "private-courtyard",
+			"name": "私家庭院紫藤",
+			"category": "庭院花园",
+			"summary": "为独栋住宅设计入口花架与庭院紫藤景墙，打造私密赏花空间。",
+			"image": "images/project-courtyard.jpg",
+			"imageAlt": "庭院白墙紫藤（图库实拍）",
+			"detail": "演示项目：利用庭院围墙做攀援面，搭配小型花架，选用矮生紫藤品种控制在 4 米以内。替换为真实项目时请填写实际品种、面积与造型。",
 			"deliverables": [
-				"两款当期红葡萄酒",
-				"酒窖旧库房讲解",
-				"佐酒面包与奶酪（示例）"
+				"庭院紫藤设计方案",
+				"苗木供应与定植",
+				"首年养护指导（示例）"
 			],
-			"vintage": "2021（示例）",
-			"region": "石阶地块（示例）",
+			"vintage": "2024（示例）",
+			"region": "私家庭院（示例）",
 			"notes": [
-				"樱桃、干玫瑰、橙皮（示例）",
-				"单宁细、酒体中等（示例）",
-				"可略微冰镇后饮用（示例）"
+				"矮生紫藤 · 控制体量（示例）",
+				"围墙攀援 + 花架组合（示例）",
+				"花期 4–5 月（示例）"
 			]
 		},
 		{
-			"id": "long-night-rose",
-			"name": "长夜桃红",
-			"category": "桃红",
-			"summary": "花廊地块晚采的少量桃红，夏日傍晚的那一杯。",
-			"image": "images/wine-long-night-rose.svg",
-			"imageAlt": "长夜桃红 · 示例酒标插画",
-			"detail": "演示酒款：直接压榨、低温发酵，保留明亮的粉色与果香。产量在页面里从不标注，因为这是虚构数据；真实酒款请补充年份产量与发售方式。",
+			"id": "flower-valley",
+			"name": "文旅花谷",
+			"category": "文旅运营",
+			"summary": "在山谷景区打造千株紫藤花谷，以花期文旅为核心运营目的地。",
+			"image": "images/project-valley.jpg",
+			"imageAlt": "垂挂紫藤花谷（图库实拍）",
+			"detail": "演示项目：利用废弃梯田地形，分区种植紫藤花海，配套步道、观景台与临时市集空间。产量在页面里从不标注，因为这是虚构数据。",
 			"deliverables": [
-				"一杯桃红与一段长廊",
-				"傍晚场次限 8 人（示例）",
-				"无酒精气泡替代（示例）"
-			],
-			"vintage": "2023（示例）",
-			"region": "花廊地块（示例）",
-			"notes": ["草莓、西瓜皮、花香（示例）", "轻盈、易饮（示例）"]
-		},
-		{
-			"id": "lilac-sparkling",
-			"name": "紫藤气泡",
-			"category": "气泡",
-			"summary": "基础酒液在瓶中完成二次发酵，作为开场的迎宾酒。",
-			"image": "images/wine-lilac-sparkling.svg",
-			"imageAlt": "紫藤气泡 · 示例酒标插画",
-			"detail": "演示酒款：不标注残糖与陈酿月份，只提供结构示例。真实产品需要补充 disgorgement 日期、残糖区间与储存建议。",
-			"deliverables": [
-				"到店第一杯（示例）",
-				"花廊步道导览",
-				"15 分钟酿造说明（示例）"
-			],
-			"vintage": "无年份（示例）",
-			"region": "混批（示例）",
-			"notes": ["柑橘皮、酵母面包（示例）", "气泡细密（示例）"]
-		},
-		{
-			"id": "pergola-dessert",
-			"name": "廊下晚收",
-			"category": "晚收甜白",
-			"summary": "藤架下最后几周留下的果，甜度与酸度一起收尾。",
-			"image": "images/wine-pergola-dessert.svg",
-			"imageAlt": "廊下晚收 · 示例酒标插画",
-			"detail": "演示酒款：小批量、依赖当年天气，因此页面不承诺年份与发售时间。真实酒款请填写含糖量、发酵终止方式与陈酿时长。",
-			"deliverables": [
-				"一杯晚收与甜点搭配（示例）",
-				"秋收步道讲解",
-				"样品小瓶装（示例）"
+				"花谷整体规划",
+				"花期活动策划（示例）",
+				"配套基础设施建议"
 			],
 			"vintage": "2022（示例）",
-			"region": "花廊地块（示例）",
-			"notes": ["蜂蜜、杏干、橘皮（示例）", "甜度明显但酸度支撑（示例）"]
+			"region": "山谷景区（示例）",
+			"notes": [
+				"千株紫藤连片种植（示例）",
+				"花期导览 + 夜游（示例）",
+				"年接待预估 5 万人次（示例）"
+			]
+		},
+		{
+			"id": "art-installation",
+			"name": "紫藤艺术装置",
+			"category": "艺术装置",
+			"summary": "将活体紫藤与金属雕塑结合，打造生长型公共艺术作品。",
+			"image": "images/project-installation.jpg",
+			"imageAlt": "紫藤艺术花串（图库实拍）",
+			"detail": "演示项目：以不锈钢骨架模拟瀑布形态，引导紫藤沿结构生长，随时间推移作品本身在变化。真实合作需补充艺术家、尺寸与存活管理。",
+			"deliverables": [
+				"装置结构设计",
+				"紫藤定植与引导方案",
+				"年度维护计划（示例）"
+			],
+			"vintage": "2024（示例）",
+			"region": "商业广场（示例）",
+			"notes": [
+				"不锈钢骨架 + 活体紫藤（示例）",
+				"四季外观变化（示例）",
+				"配合灯光夜间观赏（示例）"
+			]
+		},
+		{
+			"id": "vertical-garden",
+			"name": "屋顶立面垂直紫藤",
+			"category": "垂直绿化",
+			"summary": "在建筑屋顶和立面搭建垂直紫藤系统，为城市降温增绿。",
+			"image": "images/project-vertical.jpg",
+			"imageAlt": "立面紫藤花幕（图库实拍）",
+			"detail": "演示项目：结合建筑结构荷载设计种植槽与牵引钢丝网，选用耐旱、根系浅的紫藤品系，实现建筑外立面的季节性花幕。",
+			"deliverables": [
+				"荷载评估配合",
+				"垂直绿化系统设计",
+				"灌溉与养护方案（示例）"
+			],
+			"vintage": "2025（示例）",
+			"region": "城市建筑（示例）",
+			"notes": [
+				"种植槽 + 钢丝牵引（示例）",
+				"耐旱紫藤品系（示例）",
+				"夏季遮阳节能（示例）"
+			]
 		}
 	]
 };
 var process = {
-	"eyebrow": "03 / 预订方式",
-	"title": "四步，把一次到访安排好。",
+	"eyebrow": "03 / 从一株藤到一片海",
+	"title": "六步，让紫藤成片盛放。",
 	"items": [
 		{
-			"title": "说明时间",
-			"description": "写信告诉我们你想来的日期与人数，以及是否想看花开。"
+			"title": "选种育苗",
+			"description": "根据场地条件选择紫藤品种，从山野寻回或基地育苗，确保种源纯正、苗株健壮。"
 		},
 		{
-			"title": "确认场次",
-			"description": "按当日人手回复可安排的时段与路线（演示站点不会真正回复）。"
+			"title": "搭架引藤",
+			"description": "设计并搭建花架结构，完成定植与初始牵引，让主藤沿预定方向攀爬生长。"
 		},
 		{
-			"title": "走一遍坡地",
-			"description": "从花廊入口出发，经过三块示例地块到旧库房。"
+			"title": "养藤定型",
+			"description": "通过持续修剪与绑缚，培养伞状或廊状树冠骨架，形成稳定的花架覆盖形态。"
 		},
 		{
-			"title": "坐下来喝",
-			"description": "在长廊尽头喝一杯，剩下的时间留给晚霞。"
+			"title": "催花养花",
+			"description": "科学水肥管理，调控氮磷钾比例，配合修剪促花，确保花穗密度与花期稳定。"
+		},
+		{
+			"title": "盛放运营",
+			"description": "制定花期开放方案，安排导览、摄影、市集等配套活动，将盛放期转化为文旅体验。"
+		},
+		{
+			"title": "长期养护",
+			"description": "花后修剪、冬季清园、病虫害防治与土壤改良，确保来年花量不减、藤体健康。"
 		}
 	]
 };
 var about = {
-	"eyebrow": "04 / 酒庄故事",
-	"title": "先有花廊，\n后有酒庄。",
-	"description": "紫藤酒庄是一个虚构的演示品牌：一条被紫藤覆盖的老石径、坡地上的小片葡萄园、一间改成品鉴室的库房。我们相信酒的味道来自一个具体的地方，所以页面先讲坡地与花廊，再讲酒。",
+	"eyebrow": "04 / 花园故事",
+	"title": "先有一棵老藤，\n才有一座花园。",
+	"description": "紫藤花园是一个虚构的演示品牌：从山野寻回的百年老桩出发，搭起第一道花廊，三年养根后第一次盛放，再一步步扩展成可漫步的紫藤花海。我们相信一片花廊能改变一个空间的气质，所以一切从藤开始。",
 	"principles": [
-		"先照顾土地，再谈风格",
-		"讲清楚不确定的事，不编造荣誉与数字",
-		"把到访当作一次散步，而不是一场表演"
+		"先照顾藤，再谈花",
+		"数据如实标注，不编造荣誉与规模",
+		"把花园打开让人走进来，而不是隔着围栏看"
 	]
 };
 var story = {
-	"pageTitle": "酒庄故事",
+	"pageTitle": "花园故事",
 	"eyebrow": "OUR STORY · 演示品牌",
-	"lead": "紫藤酒庄不是一夜之间成为酒庄的。它先是一条长满紫藤的老石径，然后是坡地上第一批葡萄藤，再然后，才是一瓶被我们敢递到你手里的酒。",
-	"paragraphs": [
-		"最初这里只是坡地，种着别的作物。改种葡萄的念头来自一件小事——花廊下的葡萄熟得比别处晚，风味却更清楚。于是我们没有急着成片种植，先在长廊旁辟出一小片试验地，只为弄明白这片坡到底适合哪种藤。",
-		"第一次认真采收是在试验地见收成之后。那年量很少，我们借朋友的小型压榨和几只旧桶，把葡萄变成了酒，也第一次尝到「这片地自己说话」的味道——慢、紧、带着紫藤的影子。",
-		"库房是后来才改的。石墙厚、温度稳，夏天不必额外降温，于是我们留了几只桶在里面陈年，用换下的藤架木料做了张品鉴长桌，桌面还留着当年的钉孔。",
-		"再往后才是发展：试验地扩成几小片坡地，量依旧不大；开放了预约参观，让愿意上山的人顺着花廊走一趟、坐下喝一杯。我们没有把它做成精致的流水线，种得慢、做得少、讲得直白——这正是紫藤酒庄一路走来的样子。"
-	],
+	"lead": "紫藤花园不是一夜之间建成的。它从一粒山野里的紫藤种子开始，经过搭架引藤、三年养根，才有了第一次花开、成片花海，直到今天走向城市。",
 	"timeline": [
 		{
-			"year": "2014",
-			"title": "老石径与第一架紫藤",
-			"description": "示例年份：清理出一条可通行的坡地步道，保留原有的紫藤——故事从这条花廊开始。"
+			"year": "2015",
+			"title": "一粒种子：山野寻回老桩",
+			"description": "示例年份：从山区移回紫藤老桩，在坡地上辟出育苗基地，开始驯化与养根。",
+			"image": "images/story-act1.jpg",
+			"imageAlt": "紫藤花串特写（图库实拍）"
 		},
 		{
-			"year": "2016",
-			"title": "坡地改种葡萄：第一片试验地",
-			"description": "在花廊旁种下少量苗木，只为观察这片坡的成熟节奏，暂时还谈不上酿酒。"
-		},
-		{
-			"year": "2018",
-			"title": "第一次认真采收",
-			"description": "试验地见了收成。量很小，我们借朋友的小压榨和旧木桶，把葡萄第一次变成了酒。"
+			"year": "2017",
+			"title": "搭架引藤：第一道长廊",
+			"description": "用本地木料搭起十二米紫藤长廊，完成主藤上架与初步牵引，为造型打基础。",
+			"image": "images/story-act2.jpg",
+			"imageAlt": "老桩引藤上棚（图库实拍）"
 		},
 		{
 			"year": "2020",
-			"title": "库房改成品鉴室",
-			"description": "加固石墙、开窗，留桶陈年，用换下的藤架木料做了一张长桌，开始接待朋友。"
+			"title": "养藤定型：三年修剪养根",
+			"description": "经过连续三年冬季修剪与绑缚，老藤形成伞状花盖骨架，根系稳固覆盖廊架。",
+			"image": "images/story-act4.jpg",
+			"imageAlt": "长廊结构成型（图库实拍）"
+		},
+		{
+			"year": "2021",
+			"title": "第一次花开：花廊初现",
+			"description": "老藤首花，十几穗花垂落廊下——量不大但确认了方向，紫藤花园有了最初的模样。",
+			"image": "images/story-act3.jpg",
+			"imageAlt": "首花花穗垂落（图库实拍）"
 		},
 		{
 			"year": "2023",
-			"title": "以小批量第一次出品",
-			"description": "把坡地与花廊的酒装成几瓶，写下第一个演示酒标——从自家喝到愿意递给别人。"
+			"title": "花开成海：园区扩展",
+			"description": "育苗基地扩至千株规模，园区从一道长廊扩展为可漫步的紫藤花海，开始接待访客。",
+			"image": "images/story-kawachi.jpg",
+			"imageAlt": "花海隧道盛放（图库实拍）"
 		},
 		{
 			"year": "2025",
-			"title": "开放预约参观",
-			"description": "试验地扩成几片坡地，顺着花廊修了参观动线；量依旧不大，但酒庄终于成了酒庄。"
+			"title": "走向城市：输出设计与运营",
+			"description": "紫藤花园开始输出花园设计与文旅运营，让紫藤走进城市庭院、屋顶与公共空间。",
+			"image": "images/project-urban.jpg",
+			"imageAlt": "城市花下赏游（图库实拍）"
 		}
 	],
-	"quote": "紫藤开花的那几周，坡地上不需要说话；剩下的时间，我们用来把它慢慢酿进酒里。",
-	"signature": "—— 虚构创始人的演示语录"
+	"quote": "紫藤开花的那几周，花廊下不需要说话；风过去，整片紫色轻轻摇，像大海在呼吸。",
+	"signature": "—— 虚构创始人的演示语录",
+	"hero": {
+		"image": "images/story-hero.jpg",
+		"imageAlt": "紫藤花廊入口步道（图库实拍）"
+	},
+	"acts": [
+		{
+			"image": "images/story-act2.jpg",
+			"imageAlt": "紫藤老桩攀上棚架（图库实拍）",
+			"title": "一粒老桩，扎进陌生的土",
+			"body": "最初只是一株从山里移回的老桩——根盘粗粝、枝干虬曲，看不出会开花的迹象。我们给它搭了最简单的架子，浇了第一年的水，等它慢慢在陌生的土里扎下根。"
+		},
+		{
+			"image": "images/story-act4.jpg",
+			"imageAlt": "紫藤长廊步道（图库实拍）",
+			"title": "十二米长廊，学着修剪",
+			"body": "第二年，架子换成了一条十二米的长廊，老藤的主蔓终于爬到了尽头。我们开始学着修剪：留下哪些侧枝做骨架、剪掉哪些徒长枝促花芽。这些手艺是在第三年第一次开花之后才真正学会的。"
+		},
+		{
+			"image": "images/story-act3.jpg",
+			"imageAlt": "紫藤花串垂落特写（图库实拍）",
+			"title": "第一次花开，廊下抬头",
+			"body": "第一次花开只有十几穗，稀稀拉拉挂在头顶。但站在廊下抬头看的那一刻，我们知道这件事值得继续做下去。老藤活了过来，花廊有了影子。"
+		},
+		{
+			"image": "images/project-urban.jpg",
+			"imageAlt": "花下赏游的人群（图库实拍）",
+			"title": "花开成海，走进城市",
+			"body": "之后是扩展：育苗基地里多了上千株小苗，园区从十二米长廊铺到了几百米花谷。我们开始接待来赏花的人，开始把紫藤带到城市的庭院、屋顶和公园里——让紫藤不再只长在山野里。"
+		}
+	],
+	"quoteBg": {
+		"image": "images/story-act1.jpg",
+		"imageAlt": "柔光紫藤花串（图库实拍）"
+	}
 };
 var vineyard = {
-	"pageTitle": "葡萄园",
-	"eyebrow": "01 / 葡萄园",
-	"title": "坡地、石墙\n与一条紫藤长廊。",
-	"intro": "下面的数字是演示占位，用来说明葡萄园页面能承载什么内容，不代表真实产区指标。",
+	"pageTitle": "园区与花期",
+	"eyebrow": "01 / 园区与花期",
+	"title": "分区、花期\n与紫藤档案。",
+	"intro": "下面的数字是演示占位，用来说明园区页面能承载什么内容，不代表真实经营指标。",
 	"facts": [
 		{
-			"label": "海拔",
-			"value": "示例 380 米"
+			"label": "占地面积",
+			"value": "示例 45 亩"
 		},
 		{
-			"label": "坡向",
-			"value": "南向缓坡（示例）"
+			"label": "老藤数量",
+			"value": "示例 120 株"
 		},
 		{
-			"label": "土壤",
-			"value": "砾石 · 石灰岩（示例）"
+			"label": "长廊总长",
+			"value": "示例 680 米"
 		},
 		{
-			"label": "种植面积",
-			"value": "示例 12 公顷"
+			"label": "年接待量",
+			"value": "示例 8 万人次（虚构）"
 		},
 		{
-			"label": "主要品种",
-			"value": "霞多丽 · 黑皮诺（示例）"
+			"label": "盛花期",
+			"value": "4 月 – 5 月（示例）"
 		},
 		{
-			"label": "紫藤长廊",
-			"value": "示例 120 米"
+			"label": "二季花",
+			"value": "8 月 – 9 月（少量复花）"
 		}
 	],
 	"terraces": [
 		{
-			"title": "从谷口上来",
-			"description": "坡度先缓后陡，风从谷口灌进来，夜里降温快，白葡萄酒的酸度因此留得住。"
+			"title": "老藤区",
+			"description": "园区核心保护区，百年以上老桩在此养根复壮，限制人流，以观赏与研究为主。"
 		},
 		{
-			"title": "老石墙的作用",
-			"description": "墙白天吸热、夜里放热，紧贴墙根的一行总是先成熟几天。"
+			"title": "长廊区",
+			"description": "六百多米紫藤长廊蜿蜒穿过园区，是主要的赏花步道与摄影场景，盛花期花穗覆盖率可达 90%。"
 		},
 		{
-			"title": "花廊与葡萄",
-			"description": "紫藤不攀附葡萄架，两者之间有窄窄的通风带——这是页面里唯一写死的规则。"
+			"title": "花谷区",
+			"description": "利用地形打造的下沉式花谷，多品种混植延长观赏期，适合漫步与亲子活动。"
+		},
+		{
+			"title": "育苗区",
+			"description": "紫藤苗木培育与驯化基地，承担对外供应苗木与园艺教学功能，不对公众开放。"
 		}
-	]
+	],
+	"hero": {
+		"image": "images/vineyard-hero.jpg",
+		"imageAlt": "紫藤夹道小径（图库实拍）"
+	}
 };
 var visit = {
-	"pageTitle": "参观体验",
-	"eyebrow": "02 / 参观体验",
-	"title": "在花开的时候\n来一次。",
+	"pageTitle": "园区体验",
+	"eyebrow": "02 / 园区体验",
+	"title": "在花开的时候\n走进来。",
 	"intro": "以下体验为虚构示例，用于演示内容结构；价格、名额与档期均未配置。",
 	"note": "演示说明：本站没有预订或表单后端，点击不会提交、保存或发送任何信息。",
 	"experiences": [
 		{
-			"id": "canopy-tasting",
-			"title": "花廊品鉴（示例）",
+			"id": "flower-tour",
+			"title": "花期导览（示例）",
 			"duration": "约 90 分钟（示例）",
-			"description": "从紫藤长廊出发，走过三块示例地块，最后在长廊尽头坐下喝一杯当期酒款。",
+			"description": "由园艺师带队走过长廊区与花谷区，讲解紫藤品种辨识、生长习性与花期管理知识。",
 			"includes": [
-				"坡地步道讲解",
-				"两款当期酒（示例）",
-				"无酒精替代（示例）"
-			]
+				"专业园艺讲解",
+				"紫藤品种科普手册",
+				"摄影机位推荐"
+			],
+			"image": "images/visit-hero.jpg",
+			"imageAlt": "花期导览步道（图库实拍）"
 		},
 		{
-			"id": "harvest-walk",
-			"title": "采收季步行（示例）",
-			"duration": "约 2 小时（示例）",
-			"description": "在采收周跟着团队走一遍：清晨称重、分拣，然后在库房里吃一顿简餐。",
-			"includes": [
-				"采收现场（视天气）",
-				"分拣台体验",
-				"库房简餐（示例）"
-			]
-		},
-		{
-			"id": "night-dinner",
-			"title": "长桌夜宴（示例）",
+			"id": "night-wisteria",
+			"title": "夜游紫藤（示例）",
 			"duration": "傍晚至夜间（示例）",
-			"description": "长桌摆在花廊下，几道菜配几杯酒，节奏跟着晚霞走。名额与日期均为占位。",
+			"description": "花廊亮起灯光，紫藤在光下呈现另一面。夜间导览配合环境音乐与花艺光影。",
 			"includes": [
-				"四道菜（示例）",
-				"配酒四杯（示例）",
-				"限 12 人（示例）"
-			]
+				"灯光花廊漫步",
+				"夜间讲解",
+				"限定饮品（示例）"
+			],
+			"image": "images/story-kawachi.jpg",
+			"imageAlt": "夜游紫藤花海（图库实拍）"
+		},
+		{
+			"id": "family-garden",
+			"title": "亲子园艺课（示例）",
+			"duration": "约 2 小时（示例）",
+			"description": "带孩子体验紫藤扦插、盆栽制作与植物认知，在育苗区动手种下一棵小紫藤带回家。",
+			"includes": [
+				"扦插体验材料包",
+				"园艺导师指导",
+				"带走一盆紫藤苗（示例）"
+			],
+			"image": "images/story-act2.jpg",
+			"imageAlt": "亲子园艺引藤（图库实拍）"
+		},
+		{
+			"id": "photo-experience",
+			"title": "摄影打卡（示例）",
+			"duration": "自由游览（示例）",
+			"description": "盛花期设多个推荐机位与打卡点，提供三脚架租赁与专业摄影师跟拍服务（需预约）。",
+			"includes": [
+				"推荐机位导览图",
+				"三脚架租赁（示例）",
+				"跟拍服务（另计）"
+			],
+			"image": "images/story-act3.jpg",
+			"imageAlt": "花下摄影机位（图库实拍）"
+		},
+		{
+			"id": "wisteria-tea",
+			"title": "紫藤茶席（示例）",
+			"duration": "约 60 分钟（示例）",
+			"description": "在花廊尽头布置中式茶席，以紫藤为灵感搭配花茶与时令茶点，享受慢时光。",
+			"includes": [
+				"花茶品鉴（示例）",
+				"时令茶点",
+				"花艺小物（示例）"
+			],
+			"image": "images/story-act1.jpg",
+			"imageAlt": "紫藤茶席花串（图库实拍）"
 		}
-	]
+	],
+	"hero": {
+		"image": "images/visit-hero.jpg",
+		"imageAlt": "紫藤棚架步道（图库实拍）"
+	}
 };
 var booking = {
-	"pageTitle": "联系与预订",
-	"eyebrow": "04 / 联系与预订",
-	"title": "到访与预订",
-	"description": "参观需要提前安排。下面的地址、电话与邮箱都是明显的示例值。",
+	"pageTitle": "花期预约",
+	"eyebrow": "05 / 花期预约",
+	"title": "预约赏花",
+	"description": "花期开放需提前预约。下面的地址、电话与邮箱都是明显的示例值。",
 	"addressLabel": "地址（示例）",
 	"phoneLabel": "电话（示例）",
 	"hoursLabel": "示例开放时间",
 	"hours": [
 		{
-			"label": "周三 — 周日",
-			"value": "11:00 — 19:00（示例）"
+			"label": "盛花期（4–5 月）",
+			"value": "9:00 — 21:00（示例）"
 		},
 		{
-			"label": "周一 · 周二",
-			"value": "不开放（示例）"
+			"label": "平日",
+			"value": "9:00 — 17:30（示例）"
 		},
 		{
-			"label": "六月花季",
-			"value": "周末加开场次（示例）"
+			"label": "周一",
+			"value": "闭园养护（示例）"
 		}
 	],
-	"note": "本页为演示内容，联系信息均为占位，不构成真实的预订渠道或经营承诺。"
+	"note": "本页为演示内容，联系信息均为占位，不构成真实的预约渠道或经营承诺。最佳观赏期一般为 4 月中旬至 5 月上旬，具体以当年天气为准。"
 };
 var faq = {
 	"title": "来之前，你可能想问",
 	"items": [
 		{
-			"question": "这是真的酒庄吗？",
-			"answer": "不是。Lilac Arbor 紫藤酒庄是一个虚构的演示品牌，站内的酒款、年份、体验、开放时间与联系方式都是占位示例。"
+			"question": "紫藤种下去几年能开花？",
+			"answer": "从扦插苗到第一次开花通常需要 3–5 年，嫁接苗可能提前至 2–3 年。紫藤花园的老藤经过三年养根后才首次盛放。花期管理需要耐心，这也是我们做长期养护服务的原因。"
 		},
 		{
-			"question": "为什么首页要做一个会动的花廊？",
-			"answer": "首屏用 WebGL 点云重画了「紫藤垂落」这件事：光标推开花簇、向下滚动会让镜头往花廊深处走、悬停主按钮时花穗会散开再聚回。若你的设备不支持 WebGL 或开启了「减少动态效果」，首屏会自动改用静态花廊海报。"
+			"question": "紫藤花期持续多久？",
+			"answer": "单穗花期约 10–15 天，整片花廊的盛放观赏期通常为 3–4 周。部分品种在 8–9 月会少量复花（二季花），但花量远不及春季。具体盛放时间因气候与品种而异。"
 		},
 		{
-			"question": "可以在页面上直接预订吗？",
-			"answer": "不能。当前部署是纯静态站点，没有表单后端；页面只会把邮件地址显示出来，不会提交、保存或发送任何信息。"
+			"question": "园区是否无障碍？",
+			"answer": "长廊区主通道宽度约 1.8 米，轮椅可通行；花谷区有部分台阶与坡道，建议穿平底鞋。夜游场次灯光较暗，行动不便者建议有人陪同。"
 		},
 		{
-			"question": "花开的时间怎么定？",
-			"answer": "页面里所有花季、场次与名额都是示例，用来演示内容结构。真实酒庄需要按当年天气与人力另行确认。"
+			"question": "能否认养一棵紫藤？",
+			"answer": "紫藤花园在育苗区设有企业或家庭认养计划（示例）。认养者可获铭牌、定期养护报告与盛花期优先参观权。具体方案以当年公告为准。"
+		},
+		{
+			"question": "企业或庭院合作怎么开始？",
+			"answer": "可以通过邮件告诉我们场地大小、光照条件与预期效果，我们会安排园艺师现场勘察后出具方案。庭院项目通常 2–4 周出方案，公共空间项目需 1–3 个月规划期。"
 		}
 	]
 };
 var contact = {
-	"eyebrow": "LET'S MEET ON THE HILL",
+	"eyebrow": "LET'S MEET UNDER THE VINES",
 	"title": "在花开的时候\n见一面。",
 	"description": "写信告诉我们你想来的时间与人数。演示站点没有预订系统，邮件地址为示例。",
 	"emailLabel": "通过邮件联系",
 	"placeholder": "联系邮箱待配置",
-	"note": "本站为虚构品牌「Lilac Arbor 紫藤酒庄」的演示站点，酒款、年份、体验、开放时间与联系方式均为占位示例，不构成真实经营信息。"
+	"note": "本站为虚构品牌「Wisteria 紫藤花园」的演示站点，所有经营数据、体验项目、开放时间与联系方式均为占位示例，不构成真实经营信息。"
 };
 var ui = {
 	"menu": "打开导航",
 	"closeMenu": "关闭导航",
-	"viewProject": "查看酒款",
-	"projectLabel": "示例酒款",
-	"closeProject": "关闭酒款详情",
-	"deliverables": "这次品鉴包含",
+	"viewProject": "查看案例",
+	"projectLabel": "演示案例",
+	"closeProject": "关闭案例详情",
+	"deliverables": "这个案例包含",
 	"skip": "跳到主要内容",
 	"backTop": "回到顶部",
 	"navigation": "主要导航",
-	"categories": "酒款类型",
+	"categories": "案例类型",
 	"language": "选择语言",
 	"home": "首页",
-	"allProjects": "查看全部酒款",
-	"backProjects": "返回酒款列表",
-	"notFound": "未找到这款酒",
-	"projectIntro": "关于这款酒",
+	"allProjects": "查看全部案例",
+	"backProjects": "返回案例列表",
+	"notFound": "未找到这个案例",
+	"projectIntro": "关于这个案例",
 	"languageCurrent": "当前语言",
 	"experienceDuration": "建议时长",
 	"experienceIncludes": "包含",
-	"vineyardFacts": "葡萄园速览",
-	"storyTimeline": "酒庄年表（示例）",
+	"vineyardFacts": "园区速览",
+	"storyTimeline": "花园大事记（示例）",
 	"demoLabel": "演示内容",
-	"wineVintage": "年份",
-	"wineRegion": "产区",
+	"wineVintage": "完成年份",
+	"wineRegion": "项目地点",
 	"wineStyle": "类型",
-	"wineNotes": "品鉴笔记（示例）"
+	"wineNotes": "项目说明（示例）"
 };
 var meta = {
-	"title": "Lilac Arbor 紫藤酒庄 · 山坡葡萄园与紫藤花廊",
-	"description": "虚构演示品牌：紫藤酒庄多页官网，包含酒庄故事、葡萄园、示例酒款、参观体验与示例预订信息。"
+	"title": "Wisteria 紫藤花园 · 文旅园艺与紫藤花廊",
+	"description": "虚构演示品牌：紫藤花园多页官网，包含花园故事、紫藤业务、项目案例、园区体验与花期预约信息。"
 };
 var zh_CN_default = {
 	brand,
@@ -976,20 +1844,28 @@ var zh_CN_default = {
 };
 var config_default = {
 	defaultLocale: "zh-CN",
-	locales: [{
-		"code": "zh-CN",
-		"label": "简体中文",
-		"prefix": "zh"
-	}, {
-		"code": "en-US",
-		"label": "English",
-		"prefix": "en"
-	}]
+	locales: [
+		{
+			"code": "zh-CN",
+			"label": "简体中文",
+			"prefix": "zh"
+		},
+		{
+			"code": "en-US",
+			"label": "English",
+			"prefix": "en"
+		},
+		{
+			"code": "ko-KR",
+			"label": "한국어",
+			"prefix": "ko"
+		}
+	]
 };
 var business_default = {
-	email: "hello@lilac-arbor.example",
+	email: "hello@wisteria-garden.example",
 	phone: "+00 000 0000 000",
-	address: "示例市示例区山坡路 0 号（虚构地址，仅作演示）"
+	address: "示例市示例区花藤路 0 号（虚构地址，仅作演示）"
 };
 //#endregion
 //#region src/pages/registry.json
@@ -1002,13 +1878,13 @@ var registry_default = [
 	},
 	{
 		"id": "projects",
-		"path": "wines/",
+		"path": "projects/",
 		"component": "ProjectsPage",
 		"title": "work.pageTitle"
 	},
 	{
 		"id": "project",
-		"path": "wines/{id}/",
+		"path": "projects/{id}/",
 		"component": "ProjectPage",
 		"collection": "work.items",
 		"title": "name",
@@ -1072,6 +1948,7 @@ function rootPrefix(path) {
 }
 var dictionaries = Object.fromEntries(Object.entries(/* @__PURE__ */ Object.assign({
 	"./locales/en-US.json": en_US_exports,
+	"./locales/ko-KR.json": ko_KR_exports,
 	"./locales/zh-CN.json": zh_CN_exports
 })).map(([path, module]) => [path.slice(10, -5), module.default]));
 var business = business_default;
@@ -1369,37 +2246,40 @@ var hash2 = (x, y, seed) => {
 	h = (h ^ h >>> 13) * 1274126177;
 	return ((h ^ h >>> 16) >>> 0) / 4294967296;
 };
-function valueNoise(x, y, seed = 7) {
+function valueNoiseTiledY(x, y, period, seed = 7) {
 	const xi = Math.floor(x);
 	const yi = Math.floor(y);
 	const xf = x - xi;
 	const yf = y - yi;
 	const u = xf * xf * (3 - 2 * xf);
 	const v = yf * yf * (3 - 2 * yf);
-	const a = hash2(xi, yi, seed);
-	const b = hash2(xi + 1, yi, seed);
-	const c = hash2(xi, yi + 1, seed);
-	const d = hash2(xi + 1, yi + 1, seed);
+	const y0 = (yi % period + period) % period;
+	const y1 = (y0 + 1) % period;
+	const a = hash2(xi, y0, seed);
+	const b = hash2(xi + 1, y0, seed);
+	const c = hash2(xi, y1, seed);
+	const d = hash2(xi + 1, y1, seed);
 	return lerp(lerp(a, b, u), lerp(c, d, u), v);
 }
-function fbm(x, y, seed = 7) {
+function fbmTiledY(x, y, period, seed = 7) {
 	let total = 0;
 	let amplitude = .5;
 	let frequency = 1;
 	for (let octave = 0; octave < 4; octave += 1) {
-		total += valueNoise(x * frequency, y * frequency, seed + octave * 31) * amplitude;
+		total += valueNoiseTiledY(x * frequency, y * frequency, Math.max(1, Math.round(period * frequency)), seed + octave * 31) * amplitude;
 		amplitude *= .5;
-		frequency *= 2.03;
+		frequency *= 2;
 	}
 	return total / .9375;
 }
+var OMEGA = 2 * Math.PI / 132;
 function floorY(u, z) {
 	const across = 1 - .86 * Math.pow(clamp(Math.abs(u), 0, 1.25), 1.25);
-	const swell = .1 * Math.sin(z * .055 + u * 1.7) + .06 * Math.sin(z * .019 - u);
+	const swell = .1 * Math.sin(z * OMEGA * 3 + u * 1.7) + .06 * Math.sin(z * OMEGA - u);
 	return -(.74 * across + swell);
 }
 var pathY = (z) => floorY(0, z) + .3;
-var pathX = (z) => .17 * Math.sin(z * .031) + .07 * Math.sin(z * .012 + 1.3);
+var pathX = (z) => .17 * Math.sin(z * OMEGA * 2) + .07 * Math.sin(z * OMEGA + 1.3);
 var CELL_W = 187.5;
 var CELL_H = 187.4;
 var SHEET_W = 1500;
@@ -1713,16 +2593,24 @@ function buildTerrainMap(width = 100, height = 129) {
 	const c = canvas(width, height);
 	const ctx = c.getContext("2d");
 	const image = ctx.createImageData(width, height);
+	const random = rng(20261222);
+	const sstep = (a, b, x) => {
+		const t = Math.max(0, Math.min(1, (x - a) / (b - a)));
+		return t * t * (3 - 2 * t);
+	};
 	for (let y = 0; y < height; y += 1) for (let x = 0; x < width; x += 1) {
 		const nx = x / width * 6;
 		const ny = y / height * 6;
-		const field = fbm(nx, ny, 21);
-		const lanes = fbm(nx * .55 + 4.2, ny * .55 - 2.1, 5);
+		const field = fbmTiledY(nx, ny, 6, 21);
+		const lanes = fbmTiledY(nx * .55 + 4.2, ny * .5, 3, 5);
 		const across = x / width - .5;
+		const flowerProb = .42 + .58 * sstep(.436, .644, field);
+		const darkProb = .1 + .45 * sstep(.42, .28, field);
+		const archProb = sstep(.48, .58, lanes) * sstep(.4, .14, Math.abs(across));
 		let pool = -1;
-		if (lanes > .52 && Math.abs(across) < .4) pool = 1;
-		else if (field > .6) pool = 0;
-		else if (field < .36) pool = 2;
+		if (random() < archProb) pool = 1;
+		else if (random() < flowerProb) pool = 0;
+		else if (random() < darkProb) pool = 2;
 		const i = (y * width + x) * 4;
 		const rgb = pool >= 0 ? POOL_COLORS[pool] : [
 			12,
@@ -1768,16 +2656,20 @@ function buildGodRays(width = 128, height = 512) {
 }
 //#endregion
 //#region src/canopy/engine.js
-var DEPTH = 56;
+var BACK = 10;
 var ENTRY_Z = 22;
 var HALF_WIDTH = 15;
 var HEIGHT = 9;
 var CEILING_HANG = 6;
 var FOG_NEAR = 10;
-var FOG_FAR = 77;
-var SCALE_TO_PIXELS = .86;
+var FOG_FAR = 86;
+var SCALE_TO_PIXELS = 1.02;
+var WHEEL_TRAVEL = .028;
+var CAMERA_SMOOTH = .3;
+var IDLE_CRAWL = .15;
 var VERT = `${`#define HEIGHT ${HEIGHT.toFixed(1)}
-#define DEPTH ${DEPTH.toFixed(1)}
+#define DEPTH ${132 .toFixed(1)}
+#define BACK ${BACK.toFixed(1)}
 #define ENTRY_Z ${ENTRY_Z.toFixed(1)}
 #define HALF_WIDTH ${HALF_WIDTH.toFixed(1)}
 #define FOG_NEAR ${FOG_NEAR.toFixed(1)}
@@ -1820,6 +2712,12 @@ varying float vDisperse;
 
 void main() {
   vec3 p = aPos;
+  // Endless fly-through: wrap every point around the camera in DEPTH-sized
+   // tiles. The path functions share the same period, so the wrapped world
+   // looks identical cycle after cycle and forward travel never ends.
+   // 无限穿越：每点相对相机按 DEPTH 为单位回绕；路径函数同周期，
+   // 循环间无缝，前行永不停止。
+  p.z = uCamPos.z - (mod(uCamPos.z - p.z + BACK, DEPTH) - BACK);
   float seed = aMisc.x;
   float tintIndex = aMisc.y;
   float isFlower = aMisc.z;
@@ -1962,12 +2860,14 @@ void main() {
   gl_FragColor = vec4(rgb * alpha, alpha);
 }
 `;
-var POINT_VERT = `
-precision mediump float;
+var POINT_VERT = `precision mediump float;
+#define DEPTH ${132 .toFixed(1)}
+#define BACK ${BACK.toFixed(1)}
 attribute vec3 aPos;
 attribute vec2 aMisc;
 uniform mat4 uProj;
 uniform mat4 uView;
+uniform vec3 uCamPos;
 uniform float uTime;
 uniform float uDustSize;
 uniform float uViewportScale;
@@ -1975,6 +2875,9 @@ varying vec2 vSeed;
 varying float vFade;
 void main() {
   vec3 p = aPos;
+  // Dust shares the canopy's wrap band so the motes stay endless too.
+  // 尘埃与花廊共用回绕带，同样无限延伸。
+  p.z = uCamPos.z - (mod(uCamPos.z - p.z + BACK, DEPTH) - BACK);
   p.y += sin(uTime * 0.11 + aMisc.y * 6.2831) * 1.4;
   p.x += cos(uTime * 0.08 + aMisc.x * 6.2831) * 1.8;
   vec4 mv = uView * vec4(p, 1.0);
@@ -2261,7 +3164,7 @@ function buildCloud(mapCanvas, target) {
 			if (Math.abs(data[i] - r) < 28 && Math.abs(data[i + 1] - g) < 28 && Math.abs(data[i + 2] - b) < 28) pool = p;
 		}
 		const u = tx / width * 2 - 1;
-		const forward = ty / height * DEPTH;
+		const forward = ty / height * 132;
 		const lane = pathX(forward);
 		const lateral = lane + u * HALF_WIDTH;
 		const depth = -(ENTRY_Z + forward);
@@ -2328,7 +3231,7 @@ function buildDust(count) {
 	for (let i = 0; i < count; i += 1) {
 		pos[i * 3] = (random() * 2 - 1) * HALF_WIDTH * 1.15;
 		pos[i * 3 + 1] = -2 + random() * 12;
-		pos[i * 3 + 2] = -(ENTRY_Z + random() * DEPTH);
+		pos[i * 3 + 2] = -(ENTRY_Z + random() * 132);
 		misc[i * 2] = random();
 		misc[i * 2 + 1] = random();
 	}
@@ -2381,8 +3284,8 @@ function createEngine({ container, sheetA, sheetB, terrain, rayCanvases, reduced
 			[1, "rgba(0,0,0,0)"]
 		]));
 		const rayTexes = rayCanvases.map((source) => imageTexture(gl, source));
-		const cloud = buildCloud(terrain, reducedMotion ? 9e3 : 62e3);
-		const dust = buildDust(reducedMotion ? 260 : 900);
+		const cloud = buildCloud(terrain, reducedMotion ? 13e3 : 84e3);
+		const dust = buildDust(reducedMotion ? 360 : 1100);
 		const buffers = {};
 		const bindData = (name, data) => {
 			const buffer = gl.createBuffer();
@@ -2423,8 +3326,7 @@ function createEngine({ container, sheetA, sheetB, terrain, rayCanvases, reduced
 			introShown: false,
 			scrollRaw: 0,
 			scrollRange: 1,
-			steps: 1,
-			easedProgress: 0,
+			easedPhase: 0,
 			velocity: 0,
 			driftEase: pageMode ? 0 : 1,
 			autoScroll: pageMode ? 0 : 1,
@@ -2464,13 +3366,8 @@ function createEngine({ container, sheetA, sheetB, terrain, rayCanvases, reduced
 			const bh = Math.max(2, Math.round(height / 4));
 			blurA = createTarget(gl, bw, bh, false);
 			blurB = createTarget(gl, bw, bh, false);
-			if (pageMode) {
-				state.scrollRange = 1e3;
-				state.steps = 1;
-			} else {
-				state.scrollRange = Math.min(15 * Math.max(window.innerWidth, window.innerHeight), 2e4);
-				state.steps = clamp(state.scrollRange / 1200, 1, 20);
-			}
+			if (pageMode) state.scrollRange = 1e3;
+			else state.scrollRange = 116 / WHEEL_TRAVEL;
 			split = .18 + .16 * clamp((window.innerWidth - 768) / 672, 0, 1);
 		}
 		const on = (target, type, handler, options) => {
@@ -2502,18 +3399,22 @@ function createEngine({ container, sheetA, sheetB, terrain, rayCanvases, reduced
 			gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 		}
 		function advanceScroll(delta) {
-			state.scrollRaw = (state.scrollRaw + delta) % state.scrollRange;
-			if (state.scrollRaw < 0) state.scrollRaw += state.scrollRange;
+			state.scrollRaw += delta;
+		}
+		const WHEEL_LINE = 33;
+		function wheelPixels(event) {
+			if (event.deltaMode === 1) return event.deltaY * WHEEL_LINE;
+			if (event.deltaMode === 2) return event.deltaY * window.innerHeight;
+			return event.deltaY;
 		}
 		function update(dt) {
 			state.driftEase = lerp(state.driftEase, state.autoScroll, clamp(dt * 2.5, 0, 1));
-			if (!reducedMotion) advanceScroll(-(-5 * state.driftEase * clamp(dt * 1e3 / 16.67, 0, 10) / state.steps));
+			if (!reducedMotion && state.driftEase > .001) state.scrollRaw += state.driftEase * (IDLE_CRAWL / 116 * state.scrollRange) * dt;
 			const target = state.scrollRaw / state.scrollRange;
-			const previous = state.easedProgress;
-			state.easedProgress = lerp(state.easedProgress, target, clamp(.15 * dt * 60, 0, 1));
-			if (state.easedProgress < .1 && previous > .9) state.easedProgress = previous - (1 - state.easedProgress);
-			let diff = state.easedProgress - previous;
-			state.velocity = lerp(state.velocity, Math.abs(diff) * 60, clamp(dt * 8, 0, 1));
+			const previous = state.easedPhase;
+			state.easedPhase += (target - state.easedPhase) * (1 - Math.pow(1 - CAMERA_SMOOTH, clamp(dt * 60, .2, 4)));
+			let diff = state.easedPhase - previous;
+			state.velocity = lerp(state.velocity, Math.abs(diff) * state.scrollRange / 220, clamp(dt * 8, 0, 1));
 			if (state.velocity > 10) state.velocity = 10;
 			state.disperse = lerp(state.disperse, state.disperseTarget, clamp(dt * (state.disperseTarget > state.disperse ? 2.5 : 3), 0, 1));
 			state.gust = lerp(state.gust, state.disperseTarget, clamp(dt * 2.5, 0, 1));
@@ -2531,8 +3432,9 @@ function createEngine({ container, sheetA, sheetB, terrain, rayCanvases, reduced
 		function render() {
 			const breath = reducedMotion ? 0 : Math.sin(state.time * .19) * .5 + Math.sin(state.time * .071) * .3;
 			const introLift = lerp(-2.6, 0, smoothstep(clamp(state.intro / .7, 0, 1)));
-			const forward = 8 + state.easedProgress * (DEPTH - 16);
-			const z = -(ENTRY_Z + forward);
+			const forward = 8 + (state.easedPhase % 1 + 1) % 1 * 116;
+			const tile = Math.floor(state.easedPhase);
+			const z = -(ENTRY_Z + forward) - tile * 132;
 			const laneX = pathX(forward);
 			const laneY = pathY(forward) * HEIGHT * .9 + .9 + breath * .1;
 			const eye = [
@@ -2612,6 +3514,7 @@ function createEngine({ container, sheetA, sheetB, terrain, rayCanvases, reduced
 			gl.useProgram(dustProgram.handle);
 			gl.uniformMatrix4fv(u.uProj, false, proj);
 			gl.uniformMatrix4fv(u.uView, false, viewMatrix);
+			gl.uniform3fv(u.uCamPos, eye);
 			gl.uniform1f(u.uTime, state.time);
 			gl.uniform1f(u.uDustSize, 72);
 			gl.uniform1f(u.uViewportScale, height / 900);
@@ -2632,7 +3535,7 @@ function createEngine({ container, sheetA, sheetB, terrain, rayCanvases, reduced
 			for (let i = 0; i < rayTexes.length; i += 1) {
 				gl.bindTexture(gl.TEXTURE_2D, rayTexes[i]);
 				gl.uniform1f(u.uAlpha, (.16 - i * .04) * (1 - state.disperse * .5));
-				gl.uniform1f(u.uOffset, Math.sin(state.time * .05 + i) * .06 + state.easedProgress * .2);
+				gl.uniform1f(u.uOffset, Math.sin(state.time * .05 + i) * .06 + (state.easedPhase % 1 + 1) % 1 * .2);
 				fullscreen(rayProgram);
 			}
 			disableAttributes(rayProgram);
@@ -2690,7 +3593,7 @@ function createEngine({ container, sheetA, sheetB, terrain, rayCanvases, reduced
 		const onWheel = (event) => {
 			if (pageMode) return;
 			event.preventDefault();
-			advanceScroll(event.deltaY);
+			advanceScroll(wheelPixels(event));
 		};
 		let touchY = null;
 		const onTouchStart = (event) => {
@@ -2700,7 +3603,7 @@ function createEngine({ container, sheetA, sheetB, terrain, rayCanvases, reduced
 			if (event.touches.length !== 1 || touchY === null) return;
 			event.preventDefault();
 			const y = event.touches[0].clientY;
-			advanceScroll((touchY - y) * 20);
+			advanceScroll((touchY - y) * 6);
 			touchY = y;
 			state.mouse.x = event.touches[0].clientX / window.innerWidth;
 			state.mouse.y = 1 - event.touches[0].clientY / window.innerHeight;
@@ -2710,8 +3613,8 @@ function createEngine({ container, sheetA, sheetB, terrain, rayCanvases, reduced
 		};
 		const onKeyDown = (event) => {
 			if (pageMode) return;
-			if (event.key === "ArrowDown" || event.key === "PageDown") advanceScroll(120);
-			else if (event.key === "ArrowUp" || event.key === "PageUp") advanceScroll(-120);
+			if (event.key === "ArrowDown" || event.key === "PageDown") advanceScroll(300);
+			else if (event.key === "ArrowUp" || event.key === "PageUp") advanceScroll(-300);
 			else return;
 			event.preventDefault();
 		};
@@ -3260,6 +4163,49 @@ function CanopyHero() {
 		"data-revealed": revealed ? "yes" : "no",
 		"aria-labelledby": "canopy-title",
 		children: [
+			/* @__PURE__ */ jsxs("div", {
+				className: "canopy-loader",
+				"data-hidden": revealed ? "yes" : "no",
+				"aria-hidden": revealed ? "true" : "false",
+				role: "status",
+				children: [/* @__PURE__ */ jsx("span", {
+					className: "canopy-loader__mark",
+					"aria-hidden": "true",
+					children: /* @__PURE__ */ jsxs("svg", {
+						viewBox: "0 0 44 78",
+						children: [
+							/* @__PURE__ */ jsx("circle", {
+								cx: "22",
+								cy: "11",
+								r: "9"
+							}),
+							/* @__PURE__ */ jsx("circle", {
+								cx: "22",
+								cy: "31",
+								r: "7.5"
+							}),
+							/* @__PURE__ */ jsx("circle", {
+								cx: "22",
+								cy: "49",
+								r: "5.5"
+							}),
+							/* @__PURE__ */ jsx("circle", {
+								cx: "22",
+								cy: "63",
+								r: "3.6"
+							}),
+							/* @__PURE__ */ jsx("circle", {
+								cx: "22",
+								cy: "73",
+								r: "2.2"
+							})
+						]
+					})
+				}), /* @__PURE__ */ jsx("p", {
+					className: "canopy-loader__text",
+					children: site.hero.loading
+				})]
+			}),
 			/* @__PURE__ */ jsx("img", {
 				className: "canopy-poster",
 				src: asset(site.hero.image),
@@ -3417,8 +4363,10 @@ function Projects({ collection = false }) {
 				}),
 				/* @__PURE__ */ jsx("div", {
 					className: "project-grid",
-					children: site.work.items.filter((item) => filter === site.work.allLabel || item.category === filter).map((item) => /* @__PURE__ */ jsx("article", {
+					children: site.work.items.filter((item) => filter === site.work.allLabel || item.category === filter).map((item, index) => /* @__PURE__ */ jsx("article", {
 						className: "project",
+						"data-reveal": "",
+						style: { "--reveal-delay": `${index % 2 * 120}ms` },
 						children: /* @__PURE__ */ jsxs("a", {
 							className: "project-open",
 							href: pageUrl("project", { id: item.id }),
@@ -3463,14 +4411,55 @@ function Projects({ collection = false }) {
 	});
 }
 //#endregion
+//#region src/components/PageHero.tsx
+function PageHero({ eyebrow, title, lead, image, imageAlt, tall = false }) {
+	return /* @__PURE__ */ jsxs("section", {
+		className: tall ? "page-hero story-hero" : "page-hero",
+		children: [
+			/* @__PURE__ */ jsx("div", {
+				className: "page-hero__media",
+				"data-parallax": "",
+				children: /* @__PURE__ */ jsx("img", {
+					className: "page-hero__img",
+					src: asset(image),
+					alt: imageAlt,
+					decoding: "async"
+				})
+			}),
+			/* @__PURE__ */ jsx("div", {
+				className: "page-hero__scrim",
+				"aria-hidden": "true"
+			}),
+			/* @__PURE__ */ jsxs("div", {
+				className: "page-hero__inner",
+				children: [
+					/* @__PURE__ */ jsx("p", {
+						className: "eyebrow",
+						children: eyebrow
+					}),
+					/* @__PURE__ */ jsx("h1", {
+						className: "page-hero__title",
+						children: title
+					}),
+					lead && /* @__PURE__ */ jsx("p", {
+						className: "page-hero__lead",
+						children: lead
+					})
+				]
+			})
+		]
+	});
+}
+//#endregion
 //#region src/pages/ProjectsPage.tsx
 function ProjectsPage() {
-	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs("div", {
-		className: "container page-title",
-		children: [/* @__PURE__ */ jsx("p", {
-			className: "eyebrow",
-			children: site.brand.name
-		}), /* @__PURE__ */ jsx("h1", { children: site.work.pageTitle })]
+	const heroItem = site.work.items.find((item) => item.id === "flower-valley") ?? site.work.items[0];
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(PageHero, {
+		eyebrow: site.work.eyebrow,
+		title: site.work.pageTitle,
+		lead: site.work.intro,
+		image: heroItem.image,
+		imageAlt: heroItem.imageAlt
 	}), /* @__PURE__ */ jsx(Projects, { collection: true })] });
 }
 //#endregion
@@ -3523,10 +4512,12 @@ function ProjectPage() {
 			/* @__PURE__ */ jsx("img", {
 				className: "detail-cover",
 				src: asset(project.image),
-				alt: project.imageAlt
+				alt: project.imageAlt,
+				"data-reveal": ""
 			}),
 			/* @__PURE__ */ jsxs("div", {
 				className: "detail-body",
+				"data-reveal": "",
 				children: [/* @__PURE__ */ jsxs("div", { children: [
 					/* @__PURE__ */ jsx("h2", { children: site.ui.projectIntro }),
 					/* @__PURE__ */ jsx("p", { children: project.detail }),
@@ -3571,55 +4562,267 @@ function About() {
 		className: "about-section",
 		children: /* @__PURE__ */ jsxs("div", {
 			className: "container about-grid",
-			children: [/* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("p", {
-				className: "eyebrow",
-				children: site.about.eyebrow
-			}), /* @__PURE__ */ jsx("h2", { children: site.about.title })] }), /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("p", {
-				className: "about-description",
-				children: site.about.description
-			}), /* @__PURE__ */ jsx("ul", { children: site.about.principles.map((value, i) => /* @__PURE__ */ jsxs("li", { children: [/* @__PURE__ */ jsxs("span", { children: ["0", i + 1] }), value] }, value)) })] })]
+			children: [/* @__PURE__ */ jsxs("div", {
+				"data-reveal": "",
+				children: [/* @__PURE__ */ jsx("p", {
+					className: "eyebrow",
+					children: site.about.eyebrow
+				}), /* @__PURE__ */ jsx("h2", { children: site.about.title })]
+			}), /* @__PURE__ */ jsxs("div", {
+				"data-reveal": "",
+				style: { ["--reveal-delay"]: "120ms" },
+				children: [/* @__PURE__ */ jsx("p", {
+					className: "about-description",
+					children: site.about.description
+				}), /* @__PURE__ */ jsx("ul", { children: site.about.principles.map((value, i) => /* @__PURE__ */ jsxs("li", { children: [/* @__PURE__ */ jsxs("span", { children: ["0", i + 1] }), value] }, value)) })]
+			})]
 		})
 	});
 }
 //#endregion
 //#region src/pages/StoryPage.tsx
+function startPetals(canvas) {
+	const host = canvas.parentElement;
+	const ctx = canvas.getContext("2d");
+	if (!host || !ctx) return () => {};
+	const dpr = Math.min(window.devicePixelRatio || 1, 2);
+	const colors = [
+		["#b7a6d6", "#e7d9f4"],
+		["#c99ab0", "#efd6e6"],
+		["#d9cdec", "#f4eefb"]
+	];
+	let w = 0;
+	let h = 0;
+	let petals = [];
+	const spawn = (init) => ({
+		x: Math.random() * w,
+		y: init ? Math.random() * h : -20 - Math.random() * h * .5,
+		r: 4 + Math.random() * 7,
+		vy: 18 + Math.random() * 26,
+		vx: (Math.random() - .5) * 10,
+		sway: Math.random() * Math.PI * 2,
+		swayAmp: 8 + Math.random() * 16,
+		rot: Math.random() * Math.PI,
+		vr: (Math.random() - .5) * 1.6,
+		c: colors[Math.floor(Math.random() * colors.length)]
+	});
+	const resize = () => {
+		w = host.clientWidth;
+		h = host.clientHeight;
+		canvas.width = Math.max(1, w * dpr);
+		canvas.height = Math.max(1, h * dpr);
+		canvas.style.width = `${w}px`;
+		canvas.style.height = `${h}px`;
+		ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+	};
+	resize();
+	petals = Array.from({ length: 16 }, () => spawn(true));
+	let raf = 0;
+	let last = performance.now();
+	const frame = (now) => {
+		const dt = Math.min((now - last) / 1e3, .05);
+		last = now;
+		ctx.clearRect(0, 0, w, h);
+		for (const p of petals) {
+			p.sway += dt;
+			p.y += p.vy * dt;
+			p.x += Math.sin(p.sway) * p.swayAmp * dt + p.vx * dt;
+			p.rot += p.vr * dt;
+			if (p.y - p.r > h) {
+				Object.assign(p, spawn(false));
+				continue;
+			}
+			ctx.save();
+			ctx.globalAlpha = .8;
+			ctx.translate(p.x, p.y);
+			ctx.rotate(p.rot);
+			const g = ctx.createLinearGradient(0, -p.r, 0, p.r);
+			g.addColorStop(0, p.c[1]);
+			g.addColorStop(1, p.c[0]);
+			ctx.fillStyle = g;
+			ctx.beginPath();
+			ctx.ellipse(0, 0, p.r * .6, p.r, 0, 0, Math.PI * 2);
+			ctx.fill();
+			ctx.restore();
+		}
+		raf = requestAnimationFrame(frame);
+	};
+	raf = requestAnimationFrame(frame);
+	window.addEventListener("resize", resize);
+	return () => {
+		cancelAnimationFrame(raf);
+		window.removeEventListener("resize", resize);
+	};
+}
 function StoryPage() {
-	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs("div", {
-		className: "container page-title",
-		children: [/* @__PURE__ */ jsx("p", {
-			className: "eyebrow",
-			children: site.story.eyebrow
-		}), /* @__PURE__ */ jsx("h1", { children: site.story.pageTitle })]
+	const vineRef = useRef(null);
+	const pathRef = useRef(null);
+	const petalsRef = useRef(null);
+	useEffect(() => {
+		if (typeof window === "undefined") return;
+		const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		const vine = vineRef.current;
+		const path = pathRef.current;
+		const svg = path ? path.ownerSVGElement : null;
+		let len = 0;
+		if (path) {
+			const svgH = svg ? svg.getBoundingClientRect().height : 0;
+			len = Math.max(path.getTotalLength(), svgH * 1.3, 1);
+			path.style.strokeDasharray = String(len);
+		}
+		const drawVine = () => {
+			if (!vine || !path) return;
+			if (reduced) {
+				path.style.strokeDashoffset = "0";
+				vine.classList.add("is-drawn");
+				return;
+			}
+			const r = vine.getBoundingClientRect();
+			const vh = window.innerHeight;
+			const start = vh * .85;
+			const end = vh * .2;
+			let p = (start - r.top) / (start - end);
+			if (r.bottom <= vh) p = 1;
+			p = Math.max(0, Math.min(1, p));
+			path.style.strokeDashoffset = String(len * (1 - p));
+			if (p > .12) vine.classList.add("is-drawn");
+		};
+		drawVine();
+		window.addEventListener("scroll", drawVine, { passive: true });
+		window.addEventListener("resize", drawVine);
+		let io = null;
+		const nodes = vine ? Array.from(vine.querySelectorAll(".story-node")) : [];
+		if (!reduced && typeof IntersectionObserver !== "undefined") {
+			io = new IntersectionObserver((entries) => {
+				for (const entry of entries) if (entry.isIntersecting) {
+					entry.target.classList.add("is-bloom");
+					io?.unobserve(entry.target);
+				}
+			}, { threshold: .4 });
+			nodes.forEach((n) => io?.observe(n));
+		} else nodes.forEach((n) => n.classList.add("is-bloom"));
+		const canvas = petalsRef.current;
+		const stopPetals = canvas && !reduced ? startPetals(canvas) : () => {};
+		return () => {
+			window.removeEventListener("scroll", drawVine);
+			window.removeEventListener("resize", drawVine);
+			io?.disconnect();
+			stopPetals();
+		};
+	}, []);
+	const delay = (i) => ({ "--reveal-delay": `${i * 90}ms` });
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(PageHero, {
+		tall: true,
+		eyebrow: site.story.eyebrow,
+		title: site.story.pageTitle,
+		lead: site.story.lead,
+		image: site.story.hero.image,
+		imageAlt: site.story.hero.imageAlt
 	}), /* @__PURE__ */ jsxs("div", {
 		className: "page-flow",
 		children: [
 			/* @__PURE__ */ jsx("section", {
-				className: "container story-lead",
-				children: /* @__PURE__ */ jsx("p", { children: site.story.lead })
-			}),
-			/* @__PURE__ */ jsx("section", {
-				className: "container section story-body",
-				children: site.story.paragraphs.map((paragraph) => /* @__PURE__ */ jsx("p", { children: paragraph }, paragraph))
+				className: "container story-acts",
+				"aria-label": site.story.pageTitle,
+				children: site.story.acts.map((act, i) => /* @__PURE__ */ jsxs("article", {
+					className: "story-act",
+					"data-reveal": "",
+					style: delay(i),
+					children: [/* @__PURE__ */ jsx("div", {
+						className: "story-act__media sb-media",
+						children: /* @__PURE__ */ jsx("img", {
+							src: asset(act.image),
+							alt: act.imageAlt,
+							loading: "lazy"
+						})
+					}), /* @__PURE__ */ jsxs("div", {
+						className: "story-act__text",
+						children: [
+							/* @__PURE__ */ jsx("p", {
+								className: "story-act__index",
+								children: String(i + 1).padStart(2, "0")
+							}),
+							/* @__PURE__ */ jsx("h3", { children: act.title }),
+							/* @__PURE__ */ jsx("p", { children: act.body })
+						]
+					})]
+				}, act.title))
 			}),
 			/* @__PURE__ */ jsxs("section", {
-				className: "container section",
+				className: "container section tint-band",
+				style: { borderRadius: "var(--radius-xl)" },
 				children: [/* @__PURE__ */ jsx("h2", {
 					className: "story-subheading",
+					"data-reveal": "",
 					children: site.ui.storyTimeline
-				}), /* @__PURE__ */ jsx("ol", {
-					className: "story-timeline",
-					children: site.story.timeline.map((entry) => /* @__PURE__ */ jsxs("li", { children: [/* @__PURE__ */ jsx("span", {
-						className: "story-year",
-						children: entry.year
-					}), /* @__PURE__ */ jsxs("div", {
-						className: "story-entry",
-						children: [/* @__PURE__ */ jsx("h3", { children: entry.title }), /* @__PURE__ */ jsx("p", { children: entry.description })]
-					})] }, entry.year))
+				}), /* @__PURE__ */ jsxs("div", {
+					className: "story-vine",
+					ref: vineRef,
+					children: [/* @__PURE__ */ jsx("svg", {
+						className: "story-vine__svg",
+						viewBox: "0 0 40 1000",
+						preserveAspectRatio: "none",
+						"aria-hidden": "true",
+						children: /* @__PURE__ */ jsx("path", {
+							ref: pathRef,
+							className: "story-vine__path",
+							vectorEffect: "non-scaling-stroke",
+							d: "M20 0 C 42 140, -2 300, 20 460 S 44 760, 20 1000"
+						})
+					}), /* @__PURE__ */ jsx("ol", {
+						className: "story-vine__list",
+						children: site.story.timeline.map((entry, i) => /* @__PURE__ */ jsxs("li", {
+							className: "story-node",
+							"data-reveal": "",
+							style: delay(i),
+							children: [
+								/* @__PURE__ */ jsx("span", {
+									className: "story-node__dot",
+									children: /* @__PURE__ */ jsx("img", {
+										src: asset(entry.image),
+										alt: entry.imageAlt,
+										loading: "lazy"
+									})
+								}),
+								/* @__PURE__ */ jsx("p", {
+									className: "story-node__year",
+									children: entry.year
+								}),
+								/* @__PURE__ */ jsx("h3", { children: entry.title }),
+								/* @__PURE__ */ jsx("p", { children: entry.description })
+							]
+						}, entry.year))
+					})]
 				})]
 			}),
 			/* @__PURE__ */ jsx("section", {
-				className: "container section story-quote",
-				children: /* @__PURE__ */ jsxs("blockquote", { children: [/* @__PURE__ */ jsx("p", { children: site.story.quote }), /* @__PURE__ */ jsx("footer", { children: site.story.signature })] })
+				className: "container",
+				children: /* @__PURE__ */ jsxs("div", {
+					className: "story-quote-visual",
+					"data-reveal": "",
+					children: [
+						/* @__PURE__ */ jsx("img", {
+							className: "story-quote-visual__bg",
+							src: asset(site.story.quoteBg.image),
+							alt: "",
+							"aria-hidden": "true"
+						}),
+						/* @__PURE__ */ jsx("canvas", {
+							className: "story-quote-visual__petals",
+							ref: petalsRef,
+							"aria-hidden": "true"
+						}),
+						/* @__PURE__ */ jsx("blockquote", {
+							className: "story-quote-visual__text",
+							style: { margin: 0 },
+							children: site.story.quote
+						}),
+						/* @__PURE__ */ jsx("p", {
+							className: "story-quote-visual__sign",
+							children: site.story.signature
+						})
+					]
+				})
 			}),
 			/* @__PURE__ */ jsx(About, {})
 		]
@@ -3631,26 +4834,37 @@ function Vineyard() {
 	return /* @__PURE__ */ jsxs("section", {
 		id: "vineyard",
 		className: "section container vineyard-section",
+		style: {
+			background: "linear-gradient(180deg, var(--wisteria-mist), #ffffff)",
+			borderRadius: "var(--radius-xl)",
+			paddingInline: "clamp(20px, 4vw, 48px)"
+		},
 		children: [
 			/* @__PURE__ */ jsx(SectionHeading, { ...site.vineyard }),
 			/* @__PURE__ */ jsx("h3", {
 				className: "vineyard-facts-label",
+				"data-reveal": "",
 				children: site.ui.vineyardFacts
 			}),
 			/* @__PURE__ */ jsx("dl", {
 				className: "vineyard-facts",
+				"data-reveal": "",
 				children: site.vineyard.facts.map((fact) => /* @__PURE__ */ jsxs("div", { children: [/* @__PURE__ */ jsx("dt", { children: fact.label }), /* @__PURE__ */ jsx("dd", { children: fact.value })] }, fact.label))
 			}),
 			/* @__PURE__ */ jsx("div", {
 				className: "vineyard-terraces",
-				children: site.vineyard.terraces.map((terrace, index) => /* @__PURE__ */ jsxs("article", { children: [
-					/* @__PURE__ */ jsxs("span", {
-						className: "vineyard-index",
-						children: ["0", index + 1]
-					}),
-					/* @__PURE__ */ jsx("h3", { children: terrace.title }),
-					/* @__PURE__ */ jsx("p", { children: terrace.description })
-				] }, terrace.title))
+				children: site.vineyard.terraces.map((terrace, index) => /* @__PURE__ */ jsxs("article", {
+					"data-reveal": "",
+					style: { "--reveal-delay": `${index * 90}ms` },
+					children: [
+						/* @__PURE__ */ jsxs("span", {
+							className: "vineyard-index",
+							children: ["0", index + 1]
+						}),
+						/* @__PURE__ */ jsx("h3", { children: terrace.title }),
+						/* @__PURE__ */ jsx("p", { children: terrace.description })
+					]
+				}, terrace.title))
 			})
 		]
 	});
@@ -3708,14 +4922,14 @@ function Faq() {
 //#endregion
 //#region src/pages/VineyardPage.tsx
 function VineyardPage() {
-	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs("div", {
-		className: "container page-title",
-		children: [/* @__PURE__ */ jsx("p", {
-			className: "eyebrow",
-			children: site.brand.name
-		}), /* @__PURE__ */ jsx("h1", { children: site.vineyard.pageTitle })]
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(PageHero, {
+		eyebrow: site.vineyard.eyebrow,
+		title: site.vineyard.pageTitle,
+		lead: site.vineyard.intro,
+		image: site.vineyard.hero.image,
+		imageAlt: site.vineyard.hero.imageAlt
 	}), /* @__PURE__ */ jsxs("div", {
-		className: "page-flow",
+		className: "page-flow vineyard-page",
 		children: [
 			/* @__PURE__ */ jsx(Vineyard, {}),
 			/* @__PURE__ */ jsx(Services, {}),
@@ -3735,7 +4949,16 @@ function VisitExperiences() {
 				className: "experience-grid",
 				children: site.visit.experiences.map((experience) => /* @__PURE__ */ jsxs("article", {
 					className: "experience",
+					"data-reveal": "",
 					children: [
+						/* @__PURE__ */ jsx("div", {
+							className: "experience__media sb-media",
+							children: /* @__PURE__ */ jsx("img", {
+								src: asset(experience.image),
+								alt: experience.imageAlt,
+								loading: "lazy"
+							})
+						}),
 						/* @__PURE__ */ jsxs("div", {
 							className: "experience-top",
 							children: [/* @__PURE__ */ jsx("h3", { children: experience.title }), /* @__PURE__ */ jsxs("span", {
@@ -3845,12 +5068,12 @@ function Process() {
 //#endregion
 //#region src/pages/VisitPage.tsx
 function VisitPage() {
-	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsxs("div", {
-		className: "container page-title",
-		children: [/* @__PURE__ */ jsx("p", {
-			className: "eyebrow",
-			children: site.visit.eyebrow
-		}), /* @__PURE__ */ jsx("h1", { children: site.visit.pageTitle })]
+	return /* @__PURE__ */ jsxs(Fragment, { children: [/* @__PURE__ */ jsx(PageHero, {
+		eyebrow: site.visit.eyebrow,
+		title: site.visit.pageTitle,
+		lead: site.visit.intro,
+		image: site.visit.hero.image,
+		imageAlt: site.visit.hero.imageAlt
 	}), /* @__PURE__ */ jsxs("div", {
 		className: "page-flow",
 		children: [
@@ -3888,7 +5111,54 @@ var components = {
 };
 //#endregion
 //#region src/App.tsx
+function useScrollFx() {
+	useEffect(() => {
+		if (typeof window === "undefined") return;
+		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		document.documentElement.classList.add("reveal-ready");
+		const reveals = Array.from(document.querySelectorAll("[data-reveal]"));
+		let io = null;
+		if (typeof IntersectionObserver !== "undefined") {
+			io = new IntersectionObserver((entries) => {
+				for (const entry of entries) if (entry.isIntersecting) {
+					entry.target.classList.add("is-visible");
+					io?.unobserve(entry.target);
+				}
+			}, {
+				threshold: .14,
+				rootMargin: "0px 0px -8% 0px"
+			});
+			reveals.forEach((el) => io?.observe(el));
+		} else reveals.forEach((el) => el.classList.add("is-visible"));
+		const parallax = Array.from(document.querySelectorAll("[data-parallax]"));
+		let raf = 0;
+		const apply = () => {
+			raf = 0;
+			const vh = window.innerHeight;
+			for (const el of parallax) {
+				const r = el.getBoundingClientRect();
+				if (r.bottom < 0 || r.top > vh) continue;
+				const progress = (r.top + r.height / 2 - vh / 2) / vh;
+				el.style.setProperty("--parallax", `${(-progress * 42).toFixed(2)}px`);
+			}
+		};
+		const onScroll = () => {
+			if (!raf) raf = requestAnimationFrame(apply);
+		};
+		apply();
+		window.addEventListener("scroll", onScroll, { passive: true });
+		window.addEventListener("resize", onScroll);
+		return () => {
+			io?.disconnect();
+			if (raf) cancelAnimationFrame(raf);
+			window.removeEventListener("scroll", onScroll);
+			window.removeEventListener("resize", onScroll);
+			document.documentElement.classList.remove("reveal-ready");
+		};
+	}, []);
+}
 function App() {
+	useScrollFx();
 	const definition = registry_default.find((item) => item.id === page);
 	const Page = definition && components[definition.component];
 	if (!Page) throw new Error(`Missing page component: ${page}`);
