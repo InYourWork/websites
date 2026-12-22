@@ -13,9 +13,9 @@ pnpm test
 pnpm preview
 ```
 
-Use `pnpm dev` for development. The Vite development server uses its fallback; validate direct links with the built output and an ordinary static server before delivery. Run `pnpm typecheck` during editing and `git diff --check` before committing. Tests inspect generated output, so build first.
+Use `pnpm dev` for development. The Vite development server uses its fallback; validate direct links with the built output and an ordinary static server before delivery. Run `pnpm typecheck` during editing and `git diff --check` before committing. `pnpm test` runs source-level behavior checks without generated output. `pnpm build` also verifies the generated static pages.
 
-开发使用 `pnpm dev`。Vite 开发服务使用页面回退；交付前须以构建产物和普通静态服务验证直接链接。修改过程中运行 `pnpm typecheck`，提交前运行 `git diff --check`。测试会检查构建产物，因此先构建再测试。
+开发使用 `pnpm dev`。Vite 开发服务使用页面回退；交付前须以构建产物和普通静态服务验证直接链接。修改过程中运行 `pnpm typecheck`，提交前运行 `git diff --check`。`pnpm test` 执行不依赖构建产物的行为检查，`pnpm build` 同时验证生成的静态页面。
 
 ## Editing map / 修改入口
 

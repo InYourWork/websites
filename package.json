@@ -6,10 +6,10 @@
   "description": "Ember & Wick \u2014 Three.js e-commerce hero site (React + TS + Vite).",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir .ssg && node scripts/prerender.mjs",
+    "build": "tsc --noEmit && vite build && vite build --ssr src/entry-server.tsx --outDir .ssg && node scripts/prerender.mjs && node --test tests/static.test.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/cart.test.mjs tests/checkout.test.mjs tests/scene-catalog.test.mjs"
   },
   "dependencies": {
     "react": "^18.2.0",
