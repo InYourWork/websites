@@ -31,6 +31,8 @@ export interface SiteContent {
     caption: string;
     scrollHint: string;
     soundLabel: string;
+    /** Accessible label for the ambience download link. / 环境音下载链接的无障碍标签。 */
+    downloadLabel: string;
     /** Text shown by the breathing loader while the canopy warms up. / 花廊加载时呼吸图标旁的提示文案。 */
     loading: string;
   };

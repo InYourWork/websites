@@ -1,7 +1,7 @@
 /* Lilac Arbor canopy hero bootstrap: loads local sprite atlases, starts the WebGL
-   engine, the 2D petal layer and the synthesised ambience, and degrades to a painted
+   engine, the 2D petal layer and the looping ambience file, and degrades to a painted
    poster whenever WebGL or motion is unavailable.
-   紫藤花廊首屏装配：加载本地精灵图集，启动 WebGL 引擎、2D 花瓣层与合成环境音；
+   紫藤花廊首屏装配：加载本地精灵图集，启动 WebGL 引擎、2D 花瓣层与循环环境音；
    当 WebGL 不可用或用户要求减少动效时，降级为静态花廊海报。
    All runtime art ships as local files (fonts are inlined in canopy.css), so the hero
    never issues an external network request. 素材全部同源，首屏不发起外部网络请求。 */
@@ -40,6 +40,10 @@ const SPRITES = [
   "canopy/sheet_b.png",
   "canopy/rays.png",
 ] as const;
+
+/** Looping ambience, also offered as a download from the hero corner. /
+ *  循环环境音，同时作为首屏右下角的下载目标。 */
+export const AMBIENT_ASSET = "audio/canopy-ambient.mp3";
 
 let sheetCache: Promise<LoadedSheets | null> | null = null;
 
@@ -114,11 +118,10 @@ export async function startCanopy(
     authored?.sheetA ?? procedural!.sheetA;
   const sheetB: HTMLCanvasElement | HTMLImageElement =
     authored?.sheetB ?? procedural!.sheetB;
-  const rayCanvases: Array<HTMLImageElement | HTMLCanvasElement> = authored?.rays
-    ? [authored.rays]
-    : buildGodRays();
+  const rayCanvases: Array<HTMLImageElement | HTMLCanvasElement> =
+    authored?.rays ? [authored.rays] : buildGodRays();
   const terrain = buildTerrainMap();
-  const ambient = createAmbient();
+  const ambient = createAmbient(`${root}${AMBIENT_ASSET}`);
   const petals: PetalLayer | null =
     petalsCanvas && typeof petalsCanvas.getContext === "function"
       ? createPetals(petalsCanvas)
@@ -131,7 +134,8 @@ export async function startCanopy(
 
   const visibility = () => {
     const rect = container.getBoundingClientRect();
-    onScreen = !document.hidden && rect.bottom > 0 && rect.top < window.innerHeight;
+    onScreen =
+      !document.hidden && rect.bottom > 0 && rect.top < window.innerHeight;
     if (running && onScreen && !raf) {
       raf = requestAnimationFrame(step);
     } else if (!onScreen && raf) {

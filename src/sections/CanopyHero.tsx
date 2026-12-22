@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { asset, site } from "../content";
 import { pageUrl } from "../content/links";
-import { startCanopy } from "../canopy";
+import { AMBIENT_ASSET, startCanopy } from "../canopy";
 import type { CanopyController, CanopyMode } from "../canopy";
 import { LanguageMenu } from "../components/LanguageMenu";
 
@@ -80,7 +80,8 @@ export function CanopyHero() {
     };
   }, []);
 
-  const hover = (active: boolean) => () => controllerRef.current?.setHover(active);
+  const hover = (active: boolean) => () =>
+    controllerRef.current?.setHover(active);
   // Every navigation entry stays reachable from the canopy bar, so the home page keeps the
   // same site map as the inner pages while looking like the reference.
   // 悬浮导航保留完整站点入口，首页与内页一致，同时沿用参考稿的构成。
@@ -131,7 +132,11 @@ export function CanopyHero() {
           </a>
           <nav className="canopy-nav" aria-label={site.ui.navigation}>
             {links.map((link) => (
-              <a key={link.href} href={pageUrl(link.page!)} onClick={() => undefined}>
+              <a
+                key={link.href}
+                href={pageUrl(link.page!)}
+                onClick={() => undefined}
+              >
                 {link.label}
               </a>
             ))}
@@ -182,14 +187,34 @@ export function CanopyHero() {
             className="canopy-sound"
             aria-pressed={soundOn}
             aria-label={site.hero.soundLabel}
-            onClick={() => setSoundOn(controllerRef.current?.toggleSound() ?? false)}
+            onClick={() =>
+              setSoundOn(controllerRef.current?.toggleSound() ?? false)
+            }
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5Z" />
-              <path className="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />
+              <path
+                className="w"
+                d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"
+              />
               <path className="x" d="m16 10 4 4m0-4-4 4" />
             </svg>
           </button>
+          {/* The ambience is a plain local file as well, so the same loop can be saved
+              straight from the corner without opening developer tools.
+              环境音同时是一个普通本地文件，可直接从右下角下载保存，无需打开开发者工具。 */}
+          <a
+            className="canopy-download"
+            href={asset(AMBIENT_ASSET)}
+            download="wisteria-canopy-ambient.mp3"
+            aria-label={site.hero.downloadLabel}
+            title={site.hero.downloadLabel}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4v11m0 0-4-4m4 4 4-4" />
+              <path d="M5 19h14" />
+            </svg>
+          </a>
         </div>
       </div>
     </section>

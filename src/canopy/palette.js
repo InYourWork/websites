@@ -48,7 +48,7 @@ export const easeTo = (current, target, rate, dt) =>
 /* Deterministic 32-bit PRNG so every reload builds the same canopy.
    确定性伪随机数：每次加载生成同一套花幕。 */
 export function rng(seed) {
-  let state = (seed >>> 0) || 1;
+  let state = seed >>> 0 || 1;
   return () => {
     state ^= state << 13;
     state ^= state >>> 17;

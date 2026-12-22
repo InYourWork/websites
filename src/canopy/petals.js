@@ -15,7 +15,14 @@ function petalPath(ctx, s) {
   ctx.beginPath();
   ctx.moveTo(0.04 * s, -0.44 * s);
   ctx.bezierCurveTo(0.36 * s, -0.3 * s, 0.34 * s, 0.28 * s, 0, 0.47 * s);
-  ctx.bezierCurveTo(-0.34 * s, 0.28 * s, -0.36 * s, -0.3 * s, -0.04 * s, -0.44 * s);
+  ctx.bezierCurveTo(
+    -0.34 * s,
+    0.28 * s,
+    -0.36 * s,
+    -0.3 * s,
+    -0.04 * s,
+    -0.44 * s,
+  );
   ctx.lineTo(0, -0.38 * s);
   ctx.closePath();
 }
@@ -129,7 +136,11 @@ export function createPetals(canvasElement, { reducedMotion = false } = {}) {
         const awayY = petal.y / Math.max(height, 1) - 0.5;
         petal.drift = lerp(
           petal.drift,
-          Math.sign(awayX) * 260 * clamp(Math.abs(awayX) * 2.2, 0.15, 1) * (0.2 + petal.z) * gust,
+          Math.sign(awayX) *
+            260 *
+            clamp(Math.abs(awayX) * 2.2, 0.15, 1) *
+            (0.2 + petal.z) *
+            gust,
           clamp(dt * 2.5, 0, 1),
         );
         petal.vertical = lerp(
@@ -154,10 +165,15 @@ export function createPetals(canvasElement, { reducedMotion = false } = {}) {
       const parallaxX = -(mx - 0.5) * 60 * (0.2 + petal.z);
       const parallaxY = -(my - 0.5) * 34 * (0.2 + petal.z);
       const flipScale = 0.25 + 0.75 * Math.abs(Math.cos(petal.flip));
-      const alpha = (0.6 + petal.z * 0.4) * (0.55 + 0.45 * Math.abs(Math.cos(petal.flip)));
+      const alpha =
+        (0.6 + petal.z * 0.4) * (0.55 + 0.45 * Math.abs(Math.cos(petal.flip)));
 
       // Recycle once a petal leaves the bottom or either side (§4).
-      if (petal.y - size > height || petal.x < -size || petal.x > width + size) {
+      if (
+        petal.y - size > height ||
+        petal.x < -size ||
+        petal.x > width + size
+      ) {
         Object.assign(petal, spawn(false));
         continue;
       }

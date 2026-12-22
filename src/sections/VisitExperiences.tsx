@@ -25,7 +25,9 @@ export function VisitExperiences() {
               </span>
             </div>
             <p>{experience.description}</p>
-            <h4 className="experience-subheading">{site.ui.experienceIncludes}</h4>
+            <h4 className="experience-subheading">
+              {site.ui.experienceIncludes}
+            </h4>
             <ul className="experience-includes">
               {experience.includes.map((item) => (
                 <li key={item}>{item}</li>

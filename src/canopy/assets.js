@@ -45,7 +45,12 @@ function raceme(ctx, size, colors, random, options = {}) {
   ctx.lineWidth = size * 0.012;
   ctx.beginPath();
   ctx.moveTo(cx, top - size * 0.03);
-  ctx.quadraticCurveTo(cx + size * curve * 0.3, top + total * 0.3, cx, top + total);
+  ctx.quadraticCurveTo(
+    cx + size * curve * 0.3,
+    top + total * 0.3,
+    cx,
+    top + total,
+  );
   ctx.stroke();
   for (let i = 0; i < rows; i += 1) {
     const t = i / (rows - 1);
@@ -54,17 +59,33 @@ function raceme(ctx, size, colors, random, options = {}) {
     const offset = Math.sin(t * 3.1) * size * curve * 0.5;
     const beads = Math.max(1, Math.round(3 - t * 2));
     for (let b = 0; b < beads; b += 1) {
-      const px = cx + offset + (beads === 1 ? 0 : (b / (beads - 1) - 0.5) * width);
+      const px =
+        cx + offset + (beads === 1 ? 0 : (b / (beads - 1) - 0.5) * width);
       const r = size * (0.028 + 0.016 * (1 - t)) * (0.8 + random() * 0.4);
       const colour =
         t < 0.25 ? colors.deep : t < 0.62 ? colors.mid : colors.light;
-      const g = ctx.createRadialGradient(px - r * 0.35, y - r * 0.4, r * 0.15, px, y, r);
+      const g = ctx.createRadialGradient(
+        px - r * 0.35,
+        y - r * 0.4,
+        r * 0.15,
+        px,
+        y,
+        r,
+      );
       g.addColorStop(0, rgba(colors.light, 0.95));
       g.addColorStop(0.45, rgba(colour, 0.9));
       g.addColorStop(1, rgba(colors.deep, 0.05));
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.ellipse(px, y + (random() - 0.5) * size * 0.01, r, r * 0.92, 0, 0, Math.PI * 2);
+      ctx.ellipse(
+        px,
+        y + (random() - 0.5) * size * 0.01,
+        r,
+        r * 0.92,
+        0,
+        0,
+        Math.PI * 2,
+      );
       ctx.fill();
     }
   }
@@ -75,7 +96,15 @@ function raceme(ctx, size, colors, random, options = {}) {
   ctx.globalCompositeOperation = "lighter";
   ctx.fillStyle = haze;
   ctx.beginPath();
-  ctx.ellipse(cx, top + total * 0.3, topWidth * size * 0.75, total * 0.42, 0, 0, Math.PI * 2);
+  ctx.ellipse(
+    cx,
+    top + total * 0.3,
+    topWidth * size * 0.75,
+    total * 0.42,
+    0,
+    0,
+    Math.PI * 2,
+  );
   ctx.fill();
   ctx.restore();
 }
@@ -89,18 +118,36 @@ function grapes(ctx, size, random) {
   ctx.lineWidth = size * 0.018;
   ctx.beginPath();
   ctx.moveTo(cx, size * 0.02);
-  ctx.quadraticCurveTo(cx + size * 0.03, top + size * 0.06, cx, top + size * 0.1);
+  ctx.quadraticCurveTo(
+    cx + size * 0.03,
+    top + size * 0.06,
+    cx,
+    top + size * 0.1,
+  );
   ctx.stroke();
   const layout = [
-    [0, 0.24, 0.115], [-0.1, 0.34, 0.11], [0.1, 0.34, 0.11],
-    [-0.17, 0.46, 0.105], [0, 0.46, 0.115], [0.17, 0.46, 0.105],
-    [-0.09, 0.58, 0.1], [0.09, 0.58, 0.1], [0, 0.7, 0.09],
+    [0, 0.24, 0.115],
+    [-0.1, 0.34, 0.11],
+    [0.1, 0.34, 0.11],
+    [-0.17, 0.46, 0.105],
+    [0, 0.46, 0.115],
+    [0.17, 0.46, 0.105],
+    [-0.09, 0.58, 0.1],
+    [0.09, 0.58, 0.1],
+    [0, 0.7, 0.09],
   ];
   for (const [dx, dy, r] of layout) {
     const px = cx + dx * size;
     const py = dy * size;
     const rad = r * size * (0.9 + random() * 0.2);
-    const g = ctx.createRadialGradient(px - rad * 0.4, py - rad * 0.45, rad * 0.12, px, py, rad);
+    const g = ctx.createRadialGradient(
+      px - rad * 0.4,
+      py - rad * 0.45,
+      rad * 0.12,
+      px,
+      py,
+      rad,
+    );
     g.addColorStop(0, rgba(PALETTE.peachLight, 0.98));
     g.addColorStop(0.5, rgba(PALETTE.peach, 0.92));
     g.addColorStop(1, rgba(PALETTE.wine, 0.55));
@@ -121,12 +168,18 @@ function spray(ctx, size, colors, random) {
   ctx.lineWidth = size * 0.012;
   ctx.beginPath();
   ctx.moveTo(cx, size * 0.05);
-  ctx.quadraticCurveTo(cx + size * 0.14, size * 0.45, cx - size * 0.04, size * 0.86);
+  ctx.quadraticCurveTo(
+    cx + size * 0.14,
+    size * 0.45,
+    cx - size * 0.04,
+    size * 0.86,
+  );
   ctx.stroke();
   const flowers = 7;
   for (let i = 0; i < flowers; i += 1) {
     const t = 0.16 + (i / (flowers - 1)) * 0.72;
-    const x = cx + Math.sin(t * 3.4) * size * 0.15 + (random() - 0.5) * size * 0.06;
+    const x =
+      cx + Math.sin(t * 3.4) * size * 0.15 + (random() - 0.5) * size * 0.06;
     const y = size * t;
     const r = size * (0.05 + 0.035 * (1 - t)) * (0.85 + random() * 0.35);
     const petals = 5;
@@ -207,11 +260,36 @@ function sparkle(ctx, size) {
 }
 
 const GROUPS = {
-  lilac: { deep: PALETTE.violet, mid: PALETTE.lilac, light: PALETTE.lilacLight, stem: PALETTE.plum },
-  violet: { deep: PALETTE.plum, mid: PALETTE.violet, light: PALETTE.lilac, stem: PALETTE.wine },
-  pink: { deep: PALETTE.rose, mid: PALETTE.pink, light: PALETTE.pinkLight, stem: PALETTE.wine },
-  peach: { deep: PALETTE.wine, mid: PALETTE.peach, light: PALETTE.peachLight, stem: PALETTE.bronze },
-  mixed: { deep: PALETTE.violet, mid: PALETTE.lilac, light: PALETTE.pinkLight, stem: PALETTE.plum },
+  lilac: {
+    deep: PALETTE.violet,
+    mid: PALETTE.lilac,
+    light: PALETTE.lilacLight,
+    stem: PALETTE.plum,
+  },
+  violet: {
+    deep: PALETTE.plum,
+    mid: PALETTE.violet,
+    light: PALETTE.lilac,
+    stem: PALETTE.wine,
+  },
+  pink: {
+    deep: PALETTE.rose,
+    mid: PALETTE.pink,
+    light: PALETTE.pinkLight,
+    stem: PALETTE.wine,
+  },
+  peach: {
+    deep: PALETTE.wine,
+    mid: PALETTE.peach,
+    light: PALETTE.peachLight,
+    stem: PALETTE.bronze,
+  },
+  mixed: {
+    deep: PALETTE.violet,
+    mid: PALETTE.lilac,
+    light: PALETTE.pinkLight,
+    stem: PALETTE.plum,
+  },
 };
 
 /* Row contents from the brief (§3.1).
@@ -219,10 +297,14 @@ const GROUPS = {
    3 粉花/紫藤，4 混色，5 叶片 + 微光，6 天花板层。 */
 const CELL_BUILDERS = [
   (ctx, size, random, col) =>
-    col % 2 === 0 ? grapes(ctx, size, random) : spray(ctx, size, GROUPS.pink, random),
+    col % 2 === 0
+      ? grapes(ctx, size, random)
+      : spray(ctx, size, GROUPS.pink, random),
   (ctx, size, random) => spray(ctx, size, GROUPS.pink, random),
   (ctx, size, random, col) =>
-    raceme(ctx, size, GROUPS.lilac, random, { topWidth: col % 3 === 0 ? 0.5 : 0.42 }),
+    raceme(ctx, size, GROUPS.lilac, random, {
+      topWidth: col % 3 === 0 ? 0.5 : 0.42,
+    }),
   (ctx, size, random, col) =>
     col % 2 === 0
       ? spray(ctx, size, GROUPS.pink, random)
@@ -231,14 +313,20 @@ const CELL_BUILDERS = [
     col % 3 === 0
       ? grapes(ctx, size, random)
       : col % 3 === 1
-        ? raceme(ctx, size, GROUPS.mixed, random, { topWidth: 0.46, length: 0.8 })
+        ? raceme(ctx, size, GROUPS.mixed, random, {
+            topWidth: 0.46,
+            length: 0.8,
+          })
         : spray(ctx, size, GROUPS.mixed, random),
   (ctx, size, random, col) =>
     col === COLS - 1 ? sparkle(ctx, size) : leafCluster(ctx, size, random),
   (ctx, size, random, col) =>
     col % 2 === 0
       ? spray(ctx, size, GROUPS.pink, random)
-      : raceme(ctx, size, GROUPS.lilac, random, { topWidth: 0.5, length: 0.96 }),
+      : raceme(ctx, size, GROUPS.lilac, random, {
+          topWidth: 0.5,
+          length: 0.96,
+        }),
 ];
 
 /* Sheet A is authored, sheet B is A mirrored (§3.1 uSpriteSheetMix).
@@ -333,7 +421,14 @@ export function buildTerrainMap(width = 100, height = 129) {
 export function buildDust(size = 96) {
   const c = canvas(size, size);
   const ctx = c.getContext("2d");
-  const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+  const g = ctx.createRadialGradient(
+    size / 2,
+    size / 2,
+    0,
+    size / 2,
+    size / 2,
+    size / 2,
+  );
   g.addColorStop(0, rgba(PALETTE.sparkle, 0.9));
   g.addColorStop(0.4, rgba(PALETTE.pinkLight, 0.28));
   g.addColorStop(1, "rgba(0,0,0,0)");

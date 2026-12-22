@@ -5,4 +5,4 @@ export interface AmbientSound {
   dispose(): void;
 }
 
-export function createAmbient(): AmbientSound;
+export function createAmbient(src: string): AmbientSound;

@@ -86,6 +86,7 @@ var hero$2 = {
 	"caption": "Racemes hang like a corridor; the light waits at the end.",
 	"scrollHint": "Scroll to roam",
 	"soundLabel": "Toggle ambient sound",
+	"downloadLabel": "Download ambient sound",
 	"loading": "The canopy is blooming"
 };
 var services$2 = {
@@ -696,6 +697,7 @@ var hero$1 = {
 	"caption": "꽃송이들이 늘어 회랑을 이루고, 빛은 그 끝에서 당신을 기다립니다.",
 	"scrollHint": "스크롤로 거닐기",
 	"soundLabel": "배경 소리 전환",
+	"downloadLabel": "배경 소리 다운로드",
 	"loading": "등꽃 터널이 피어나는 중"
 };
 var services$1 = {
@@ -1306,6 +1308,7 @@ var hero = {
 	"caption": "花穗垂落成廊，光在尽头等你。",
 	"scrollHint": "向下漫游",
 	"soundLabel": "切换环境音",
+	"downloadLabel": "下载环境音",
 	"loading": "花廊正在盛开"
 };
 var services = {
@@ -3858,109 +3861,54 @@ function createPetals(canvasElement, { reducedMotion = false } = {}) {
 }
 //#endregion
 //#region src/canopy/sound.js
-var SCALE = [
-	220,
-	261.63,
-	293.66,
-	349.23,
-	392,
-	523.25
-];
-function createAmbient() {
+function createAmbient(src) {
+	let element = null;
 	let context = null;
+	let source = null;
 	let master = null;
 	let muffle = null;
 	let enabled = false;
 	let hovering = false;
-	let nextChime = 0;
-	let frame = 0;
-	function noiseBuffer(sampleRate) {
-		const length = Math.floor(sampleRate * 2);
-		const buffer = new AudioBuffer({
-			length,
-			sampleRate,
-			numberOfChannels: 1
-		});
-		const data = buffer.getChannelData(0);
-		let lastValue = 0;
-		for (let i = 0; i < length; i += 1) {
-			const white = Math.random() * 2 - 1;
-			lastValue = (lastValue + .02 * white) / 1.02;
-			data[i] = lastValue * 3.2;
+	let pauseTimer = 0;
+	function stopSilenceTimer() {
+		if (pauseTimer) {
+			window.clearTimeout(pauseTimer);
+			pauseTimer = 0;
 		}
-		return buffer;
 	}
 	function build() {
 		const AudioContextClass = window.AudioContext || window.webkitAudioContext;
 		if (!AudioContextClass) return false;
 		context = new AudioContextClass();
+		element = new Audio(src);
+		element.loop = true;
+		element.preload = "auto";
+		source = context.createMediaElementSource(element);
 		master = context.createGain();
 		master.gain.value = 0;
 		muffle = context.createBiquadFilter();
 		muffle.type = "lowpass";
-		muffle.frequency.value = 12e3;
-		muffle.Q.value = .4;
-		muffle.connect(master);
+		muffle.frequency.value = 2e4;
+		muffle.Q.value = 1;
+		source.connect(muffle).connect(master);
 		master.connect(context.destination);
-		for (const [frequency, gain] of [
-			[55, .05],
-			[82.41, .028],
-			[110, .016]
-		]) {
-			const oscillator = context.createOscillator();
-			oscillator.type = "sine";
-			oscillator.frequency.value = frequency;
-			const level = context.createGain();
-			level.gain.value = gain;
-			oscillator.connect(level).connect(muffle);
-			oscillator.start();
-		}
-		const noise = context.createBufferSource();
-		noise.buffer = noiseBuffer(context.sampleRate);
-		noise.loop = true;
-		const band = context.createBiquadFilter();
-		band.type = "bandpass";
-		band.frequency.value = 1400;
-		band.Q.value = .7;
-		const noiseGain = context.createGain();
-		noiseGain.gain.value = .05;
-		const lfo = context.createOscillator();
-		lfo.frequency.value = .07;
-		const lfoGain = context.createGain();
-		lfoGain.gain.value = .03;
-		lfo.connect(lfoGain).connect(noiseGain.gain);
-		noise.connect(band).connect(noiseGain).connect(muffle);
-		noise.start();
-		lfo.start();
-		nextChime = context.currentTime + 1.5;
 		return true;
 	}
-	function chime(at) {
-		const oscillator = context.createOscillator();
-		oscillator.type = "triangle";
-		const fundamental = SCALE[Math.floor(Math.random() * SCALE.length)];
-		oscillator.frequency.value = fundamental * (Math.random() < .3 ? 2 : 1);
-		const level = context.createGain();
-		level.gain.setValueAtTime(1e-4, at);
-		level.gain.exponentialRampToValueAtTime(.05, at + .02);
-		level.gain.exponentialRampToValueAtTime(1e-4, at + 2.6);
-		oscillator.connect(level).connect(muffle);
-		oscillator.start(at);
-		oscillator.stop(at + 2.8);
-	}
-	function tick() {
-		if (!context || !enabled) return;
-		if (context.currentTime > nextChime) {
-			chime(nextChime);
-			nextChime += 1.6 + Math.random() * 3.4;
-		}
-		frame = requestAnimationFrame(tick);
-	}
 	function applyTarget() {
-		if (!context) return;
+		if (!context || !master || !muffle) return;
 		const target = enabled ? hovering ? .45 : 1 : 0;
 		master.gain.setTargetAtTime(target * .9, context.currentTime, .35);
-		muffle.frequency.setTargetAtTime(hovering ? 700 : 12e3, context.currentTime, .25);
+		muffle.frequency.setTargetAtTime(hovering ? 700 : 2e4, context.currentTime, .25);
+		stopSilenceTimer();
+		if (!enabled && element) pauseTimer = window.setTimeout(() => {
+			pauseTimer = 0;
+			element?.pause();
+		}, 1400);
+	}
+	function play() {
+		if (!element) return;
+		const started = element.play();
+		if (started && typeof started.catch === "function") started.catch(() => {});
 	}
 	return {
 		get muted() {
@@ -3970,9 +3918,11 @@ function createAmbient() {
 			if (!context && !build()) return false;
 			if (context.state === "suspended") context.resume();
 			enabled = !enabled;
+			if (enabled) {
+				stopSilenceTimer();
+				play();
+			}
 			applyTarget();
-			if (enabled) tick();
-			else cancelAnimationFrame(frame);
 			return enabled;
 		},
 		setHover(value) {
@@ -3980,8 +3930,21 @@ function createAmbient() {
 			applyTarget();
 		},
 		dispose() {
-			cancelAnimationFrame(frame);
+			stopSilenceTimer();
+			enabled = false;
+			if (element) {
+				element.pause();
+				element.removeAttribute("src");
+				element.load();
+			}
+			source?.disconnect();
+			muffle?.disconnect();
+			master?.disconnect();
 			context?.close();
+			element = null;
+			source = null;
+			master = null;
+			muffle = null;
 			context = null;
 		}
 	};
@@ -3993,6 +3956,9 @@ var SPRITES = [
 	"canopy/sheet_b.png",
 	"canopy/rays.png"
 ];
+/** Looping ambience, also offered as a download from the hero corner. /
+*  循环环境音，同时作为首屏右下角的下载目标。 */
+var AMBIENT_ASSET = "audio/canopy-ambient.mp3";
 var sheetCache = null;
 function loadImage(url) {
 	return new Promise((resolve) => {
@@ -4035,7 +4001,7 @@ async function startCanopy(options) {
 	const sheetB = authored?.sheetB ?? procedural.sheetB;
 	const rayCanvases = authored?.rays ? [authored.rays] : buildGodRays();
 	const terrain = buildTerrainMap();
-	const ambient = createAmbient();
+	const ambient = createAmbient(`${root}${AMBIENT_ASSET}`);
 	const petals = petalsCanvas && typeof petalsCanvas.getContext === "function" ? createPetals(petalsCanvas) : null;
 	let engine = null;
 	let raf = 0;
@@ -4310,6 +4276,18 @@ function CanopyHero() {
 											d: "m16 10 4 4m0-4-4 4"
 										})
 									]
+								})
+							}),
+							/* @__PURE__ */ jsx("a", {
+								className: "canopy-download",
+								href: asset(AMBIENT_ASSET),
+								download: "wisteria-canopy-ambient.mp3",
+								"aria-label": site.hero.downloadLabel,
+								title: site.hero.downloadLabel,
+								children: /* @__PURE__ */ jsxs("svg", {
+									viewBox: "0 0 24 24",
+									"aria-hidden": "true",
+									children: [/* @__PURE__ */ jsx("path", { d: "M12 4v11m0 0-4-4m4 4 4-4" }), /* @__PURE__ */ jsx("path", { d: "M5 19h14" })]
 								})
 							})
 						]
